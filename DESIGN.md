@@ -52,6 +52,6 @@ coral lights both and draws a dotted line between them. The scuba diver was remo
 - Stage photo: Gemini original `.claude/ref/gemini/stage.png`, exported by `.claude/ref/make_stage.py`.
 - Mascot look (approved from the user's screenshot): pale-blue dome fading to royal blue, small flat dots on the arms, painted black eyes. Do not restyle it; only HS (head size) and LEN (arm length) in hero-octo.js set the ratio.
 - The mascot's name is Octavian (octo + Davian). Page order: hero, overview, Learn, About (left aligned, large student portraits), Build, Community, FAQ, Join, shipwreck footer.
-- `og:image` in build_index.py must become a full https address once the live domain is known.
+- `og:image` uses the live address https://davhacklab.github.io/. Change it in build_index.py if the domain changes.
 - Logo: the user's supplied one-shape mark, traced to vector (`.claude/logo/trace.py`, viewBox 0 0 270.4 89.1) in `images/dhive/mark.svg`, `favicon.svg`, `images/logo.png`; 4K PNGs `images/dhive/logo-white-4k.png` and `logo-navy-4k.png`. Earlier marks in `.claude/backup/logo-v1` and `logo-v2`.
 - Cursor: the normal system cursor everywhere. No custom cursors.
