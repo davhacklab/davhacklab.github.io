@@ -63,34 +63,37 @@ async function copyRootFiles() {
     }));
 }
 
+// Copies images from a folder and every folder inside it
+async function copyImages(sourcePath, targetPath) {
+    await fs.mkdir(targetPath, { recursive: true });
+    const entries = await fs.readdir(sourcePath, { withFileTypes: true });
+
+    await Promise.all(entries.map(async (entry) => {
+        const from = path.join(sourcePath, entry.name);
+        const to = path.join(targetPath, entry.name);
+
+        if (entry.isDirectory()) {
+            await copyImages(from, to);
+            return;
+        }
+
+        if (entry.isFile() && SAFE_IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) {
+            await fs.copyFile(from, to);
+        }
+    }));
+}
+
 async function copySafeDirectories() {
     await Promise.all(SAFE_DIRECTORIES.map(async (directoryName) => {
         const sourcePath = path.join(ROOT_DIR, directoryName);
-        const targetPath = path.join(DIST_DIR, directoryName);
 
         try {
             await fs.access(sourcePath);
-            await fs.mkdir(targetPath, { recursive: true });
-            const entries = await fs.readdir(sourcePath, { withFileTypes: true });
-
-            await Promise.all(entries.map(async (entry) => {
-                if (!entry.isFile()) {
-                    return;
-                }
-
-                const extension = path.extname(entry.name).toLowerCase();
-                if (!SAFE_IMAGE_EXTENSIONS.has(extension)) {
-                    return;
-                }
-
-                await fs.copyFile(
-                    path.join(sourcePath, entry.name),
-                    path.join(targetPath, entry.name)
-                );
-            }));
         } catch {
-            // Skip directories that are not present in the repo.
+            return; // Skip directories that are not present in the repo.
         }
+
+        await copyImages(sourcePath, path.join(DIST_DIR, directoryName));
     }));
 }
 
