@@ -22,3 +22,10 @@ postman/
 !.claude/ref/mark-symbol.txt
 !.claude/ref/make_assets.py
 !.claude/ref/make_stage.py
+
+# Private: student data and database connection files. Never commit these.
+server/data/local-store.json
+tmp-secure-bundle/
+*.jks
+*.pfx
+server.*.log
