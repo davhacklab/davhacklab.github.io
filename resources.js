@@ -98,7 +98,7 @@ function renderResources() {
                 </div>
                 ${getResourceVisual(resource)}
                 <h3 class="card-title">${escapeHtml(resource.title || "Untitled resource")}</h3>
-                <p class="card-desc">${escapeHtml(resource.description || "A new HackLab resource will appear here.")}</p>
+                <p class="card-desc">${escapeHtml(resource.description || "A new DHIVE resource will appear here.")}</p>
                 <div class="resource-footer">
                     <span>${escapeHtml(resource.footerLeft || "Open now")}</span>
                     <span>${escapeHtml(resource.footerRight || "Explore")}</span>

@@ -122,7 +122,7 @@ export function normalizeCourse(course = {}, index = 0) {
     return {
         id: course.id || `video-course-${index + 1}`,
         title: course.title || "Untitled course",
-        playlistLabel: course.playlistLabel || "HackLab Playlist",
+        playlistLabel: course.playlistLabel || "DHIVE Playlist",
         lessonCount: course.lessonCount || "New course",
         accessLabel: course.accessLabel || "FREE",
         description,
@@ -133,7 +133,7 @@ export function normalizeCourse(course = {}, index = 0) {
         ctaLabel: course.ctaLabel || "Enroll for free",
         courseUrl: course.courseUrl || "course-player.html",
         playerEmbedUrl,
-        authorsLine: course.authorsLine || "By HackLab Mentors",
+        authorsLine: course.authorsLine || "By DHIVE Mentors",
         overviewParagraphs: normalizeTextLines(course.overviewParagraphs, [description]),
         sessionNotes: normalizeTextLines(course.sessionNotes),
         sections: normalizeCourseSections({

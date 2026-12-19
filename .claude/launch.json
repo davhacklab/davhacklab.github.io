@@ -1,0 +1,28 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "static",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        ".claude/serve.py",
+        "5173"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "scuba",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5174",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        ".claude/scuba"
+      ],
+      "port": 5174
+    }
+  ]
+}

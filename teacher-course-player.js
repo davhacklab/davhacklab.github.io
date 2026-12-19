@@ -90,7 +90,7 @@ let selectedCourseId = pageParams.get("courseId") || "";
 let selectedSectionId = pageParams.get("sectionId") || "";
 let selectedContentId = pageParams.get("contentId") || "";
 let activePanel = ["overview", "lesson", "notes"].includes(requestedPanel) ? requestedPanel : "overview";
-let teacherName = "HackLab Teacher";
+let teacherName = "DHIVE Teacher";
 let watcherAttached = false;
 let sectionEditorMode = "add";
 let editingSectionId = "";
@@ -481,8 +481,8 @@ overviewFormEl?.addEventListener("submit", async (event) => {
     const payload = {
         ...course,
         title: courseTitleEl?.value.trim() || "Untitled course",
-        authorsLine: courseAuthorsEl?.value.trim() || "By HackLab Mentors",
-        playlistLabel: coursePlaylistLabelEl?.value.trim() || "HackLab Playlist",
+        authorsLine: courseAuthorsEl?.value.trim() || "By DHIVE Mentors",
+        playlistLabel: coursePlaylistLabelEl?.value.trim() || "DHIVE Playlist",
         lessonCount: courseLessonCountEl?.value.trim() || "New course",
         accessLabel: courseAccessLabelEl?.value.trim() || "FREE",
         ctaLabel: courseCtaLabelEl?.value.trim() || "Enroll for free",
@@ -770,7 +770,7 @@ onAuthStateChanged(auth, async (user) => {
         return;
     }
 
-    teacherName = getDisplayName(user, "HackLab Teacher");
+    teacherName = getDisplayName(user, "DHIVE Teacher");
 
     if (!watcherAttached) {
         watcherAttached = true;

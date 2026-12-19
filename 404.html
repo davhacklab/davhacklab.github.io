@@ -3,19 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Not Found - HackLab</title>
+    <title>Page Not Found - DHIVE</title>
     <meta name="theme-color" content="#12032b" />
-    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
     <style>
       :root {
         color-scheme: dark;
-        --bg: #12032b;
-        --bg-accent: #2a0d63;
-        --panel: rgba(31, 14, 66, 0.78);
+        --bg: #061828;
+        --bg-accent: #103960;
+        --panel: rgba(14, 41, 66, 0.78);
         --line: rgba(255, 255, 255, 0.12);
-        --text: #f7f0ff;
-        --muted: rgba(247, 240, 255, 0.72);
-        --glow: rgba(98, 214, 255, 0.35);
+        --text: #f0f8ff;
+        --muted: rgba(240, 248, 255, 0.72);
+        --glow: rgba(98, 179, 255, 0.35);
       }
 
       * {
@@ -28,9 +28,9 @@
         font-family: Inter, "Segoe UI", sans-serif;
         color: var(--text);
         background:
-          radial-gradient(circle at top right, rgba(111, 75, 255, 0.28), transparent 32%),
-          radial-gradient(circle at left center, rgba(0, 201, 255, 0.16), transparent 26%),
-          linear-gradient(160deg, var(--bg) 0%, #1c0840 55%, var(--bg-accent) 100%);
+          radial-gradient(circle at top right, rgba(75, 168, 255, 0.28), transparent 32%),
+          radial-gradient(circle at left center, rgba(0, 132, 255, 0.16), transparent 26%),
+          linear-gradient(160deg, var(--bg) 0%, #0a253e 55%, var(--bg-accent) 100%);
         display: grid;
         place-items: center;
         padding: 24px;
@@ -39,10 +39,10 @@
       .shell {
         width: min(680px, 100%);
         padding: 32px;
-        border-radius: 28px;
+        border-radius: 4px;
         background: var(--panel);
         border: 1px solid var(--line);
-        box-shadow: 0 30px 90px rgba(6, 3, 22, 0.45);
+        box-shadow: 0 30px 90px rgba(4, 13, 21, 0.45);
         backdrop-filter: blur(16px);
       }
 
@@ -56,7 +56,7 @@
       .brand img {
         width: 52px;
         height: 52px;
-        border-radius: 14px;
+        border-radius: 4px;
         box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 24px var(--glow);
       }
 
@@ -65,7 +65,7 @@
         align-items: center;
         gap: 8px;
         padding: 8px 14px;
-        border-radius: 999px;
+        border-radius: 4px;
         background: rgba(255, 255, 255, 0.07);
         border: 1px solid rgba(255, 255, 255, 0.08);
         color: var(--muted);
@@ -101,7 +101,7 @@
         justify-content: center;
         min-width: 168px;
         padding: 14px 20px;
-        border-radius: 999px;
+        border-radius: 4px;
         border: 1px solid rgba(255, 255, 255, 0.12);
         color: var(--text);
         text-decoration: none;
@@ -111,12 +111,12 @@
 
       .button:hover {
         transform: translateY(-1px);
-        border-color: rgba(98, 214, 255, 0.55);
+        border-color: rgba(98, 179, 255, 0.55);
       }
 
       .button-primary {
-        background: linear-gradient(135deg, #6f4bff 0%, #5bc9ff 100%);
-        color: #14082f;
+        background: linear-gradient(135deg, #4ba8ff 0%, #5bb0ff 100%);
+        color: #081c2f;
         border: none;
       }
 
@@ -126,20 +126,22 @@
     </style>
       <link rel="stylesheet" href="page-transitions.css">
     <script src="page-transitions.js" defer></script>
-</head>
+    <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
   <body>
     <main class="shell">
       <div class="brand">
-        <img src="images/logo.png" alt="HackLab logo" />
+        <img src="images/dhive/mark.svg" alt="DHIVE logo" />
         <div>
-          <strong>HackLab</strong>
+          <strong>DHIVE</strong>
         </div>
       </div>
-      <span class="eyebrow">404 / Route Lost</span>
-      <h1>This page drifted out of the build path.</h1>
+      <span class="eyebrow">Page not found</span>
+      <h1>This page drifted out to sea.</h1>
       <p>
-        The link may be old, incomplete, or pointing to a page that is not published anymore.
-        Jump back into the main HackLab flow and continue from the home page or student dashboard.
+        The link may be old, or the page may have moved. Head back to the surface and start again from the home page.
       </p>
       <div class="actions">
         <a class="button button-primary" href="index.html">Back to home</a>

@@ -1,5 +1,5 @@
 /**
- * DAV HackLab — Instant Navigation & Pre-Fetch Engine
+ * DHIVE — Instant Navigation & Pre-Fetch Engine
  * Automatically speculative-prefetches internal pages on hover/intent
  * and coordinates smooth cross-document view transitions.
  */

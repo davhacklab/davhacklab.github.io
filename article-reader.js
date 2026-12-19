@@ -128,7 +128,7 @@ function renderArticle(article) {
 
     if (readerHeroEl) {
         readerHeroEl.innerHTML = `
-            <span class="reader-hero-kicker">${escapeHtml(isAuthority ? "HackLab authority article" : "Student article")}</span>
+            <span class="reader-hero-kicker">${escapeHtml(isAuthority ? "DHIVE authority article" : "Student article")}</span>
             <h2>${escapeHtml(article.title)}</h2>
             <p class="reader-hero-summary">${escapeHtml(article.summary)}</p>
             <div class="reader-chip-row">
@@ -170,7 +170,7 @@ function renderArticle(article) {
 
     if (readerAboutEl) {
         readerAboutEl.innerHTML = `
-            <p><strong>${escapeHtml(article.author)}</strong> published this ${escapeHtml(isAuthority ? "authority" : "student")} article for the HackLab reading lane.</p>
+            <p><strong>${escapeHtml(article.author)}</strong> published this ${escapeHtml(isAuthority ? "authority" : "student")} article for the DHIVE reading lane.</p>
             <p>The piece is filed under <strong>${escapeHtml(article.topic)}</strong> and is framed as <strong>${escapeHtml(article.meta)}</strong>.</p>
             <p>${escapeHtml(currentUserName)}, use the article tab for the full read and the outline on the right if you want to jump section by section.</p>
         `;

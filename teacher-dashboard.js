@@ -198,7 +198,7 @@ let watchersAttached = false;
 let announcementFormHydrated = false;
 let cleanupTeacherCommunity = null;
 let teacherUser = null;
-let teacherUserName = "HackLab Teacher";
+let teacherUserName = "DHIVE Teacher";
 let teacherUserAvatar = "images/avatar.png";
 let teacherCollaborationState = {
     userId: "",
@@ -268,7 +268,7 @@ function updateSummaryCard(tabName = getActiveTabName()) {
     const summaryByTab = {
         overview: {
             eyebrow: "Overview progress",
-            title: "Guide the first tasks students notice across HackLab.",
+            title: "Guide the first tasks students notice across DHIVE.",
             text: "Use this control lane to keep the opening student experience clear, balanced, and worth acting on right away.",
             chipA: "Live overview edits",
             chipB: `${formatCount(overviewTasks.length)} tasks active`,
@@ -884,7 +884,7 @@ function renderEventList() {
             </div>
             <p>${escapeHtml(eventItem.summary || "Students will see your session summary here.")}</p>
             <div class="editor-card-tags">
-                <span class="editor-tag">${escapeHtml(eventItem.mentor || "HackLab Teacher")}</span>
+                <span class="editor-tag">${escapeHtml(eventItem.mentor || "DHIVE Teacher")}</span>
                 <span class="editor-tag">${escapeHtml(formatEventDate(eventItem.date, eventItem.timeRange) || "Schedule pending")}</span>
                 ${eventItem.linkedCourseId ? `<span class="editor-tag">${escapeHtml("Linked course")}</span>` : ""}
                 ${linkedAssignment ? `<span class="editor-tag">${escapeHtml(linkedAssignment.title)}</span>` : ""}
@@ -925,7 +925,7 @@ function renderAuthorityArticleList() {
             </div>
             <p>${escapeHtml(article.summary || "Students will see this summary in the article feed.")}</p>
             <div class="editor-card-tags">
-                <span class="editor-tag">${escapeHtml(article.author || "HackLab Authority")}</span>
+                <span class="editor-tag">${escapeHtml(article.author || "DHIVE Authority")}</span>
                 <span class="editor-tag">${escapeHtml(article.topic || "General")}</span>
                 <span class="editor-tag">${escapeHtml(article.reads || "Fresh pick")}</span>
             </div>
@@ -964,7 +964,7 @@ function renderTeacherProjectList() {
             </div>
             <p>${escapeHtml(project.summary || "A public project summary will appear here.")}</p>
             <div class="editor-card-tags">
-                <span class="editor-tag">${escapeHtml(project.ownerName || "HackLab Teacher")}</span>
+                <span class="editor-tag">${escapeHtml(project.ownerName || "DHIVE Teacher")}</span>
                 <span class="editor-tag">${escapeHtml(project.category || "Student Build")}</span>
                 <span class="editor-tag">${escapeHtml(project.status || "Spotlight")}</span>
                 ${project.projectLink ? `<span class="editor-tag">${escapeHtml(project.projectLink)}</span>` : ""}
@@ -1495,12 +1495,12 @@ function bindStaticEvents() {
         const payload = {
             id: editingVideoCourseId || makeId("video-course", videoCourseTitleEl?.value || "video-course"),
             title: videoCourseTitleEl?.value.trim() || "Untitled course",
-            playlistLabel: videoCoursePlaylistLabelEl?.value.trim() || "HackLab Playlist",
+            playlistLabel: videoCoursePlaylistLabelEl?.value.trim() || "DHIVE Playlist",
             lessonCount: videoCourseLessonsEl?.value.trim() || "New course",
             accessLabel: videoCourseAccessLabelEl?.value.trim() || "FREE",
             description: videoCourseDescriptionEl?.value.trim() || "A teacher-managed video course will appear here.",
             playerEmbedUrl: nextPlayerEmbedUrl,
-            authorsLine: videoCourseAuthorsLineEl?.value.trim() || "By HackLab Mentors",
+            authorsLine: videoCourseAuthorsLineEl?.value.trim() || "By DHIVE Mentors",
             overviewParagraphs: parseOverviewParagraphs(videoCourseOverviewTextEl?.value || ""),
             imageUrl: videoCourseImageEl?.value.trim() || "images/session.png",
             mentorAvatars: [
@@ -1537,7 +1537,7 @@ function bindStaticEvents() {
         const payload = {
             id: editingEventId || makeId("event", eventTitleEl?.value || "session"),
             badge: eventBadgeEl?.value.trim() || "Live",
-            mentor: eventMentorEl?.value.trim() || "HackLab Teacher",
+            mentor: eventMentorEl?.value.trim() || "DHIVE Teacher",
             title: eventTitleEl?.value.trim() || "Untitled session",
             summary: eventSummaryEl?.value.trim() || "Students will see your session summary here.",
             date: eventDateEl?.value || "",
@@ -1572,7 +1572,7 @@ function bindStaticEvents() {
             summary: authoritySummaryEl?.value.trim() || "Students will see this summary in the article feed.",
             supportNote: authoritySupportNoteEl?.value.trim() || "State the one lesson students should carry from this article.",
             body: authorityBodyEl?.value.trim() || authoritySummaryEl?.value.trim() || "No full article body has been written yet.",
-            author: authorityAuthorEl?.value.trim() || "HackLab Authority",
+            author: authorityAuthorEl?.value.trim() || "DHIVE Authority",
             meta: authorityMetaEl?.value.trim() || "Mentor reviewed",
             topic: authorityTopicEl?.value.trim() || "General",
             readTime: authorityReadTimeEl?.value.trim() || "5 min read",
@@ -2078,7 +2078,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     teacherUser = user;
-    teacherUserName = getDisplayName(user, "HackLab Teacher");
+    teacherUserName = getDisplayName(user, "DHIVE Teacher");
     teacherUserAvatar = user.photoURL || "images/avatar.png";
 
     attachWatchers();

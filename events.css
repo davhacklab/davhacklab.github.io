@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
 :root {
-    --panel: rgba(22, 16, 49, 0.66);
+    --panel: rgba(16, 33, 49, 0.66);
     --panel-line: rgba(255, 255, 255, 0.14);
     --text-soft: rgba(255, 255, 255, 0.72);
     --text-faint: rgba(255, 255, 255, 0.48);
-    --shadow: 0 24px 60px rgba(8, 5, 24, 0.35);
+    --shadow: 0 24px 60px rgba(5, 15, 24, 0.35);
 }
 
 * {
@@ -18,14 +18,14 @@ html,
 body {
     width: 100%;
     min-height: 100%;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
     position: relative;
     background: url("images/dashboard.jpg") no-repeat center center fixed;
     background-size: cover;
-    color: #fff;
+    color: #ffffff;
     min-height: 100vh;
     overflow: hidden;
 }
@@ -35,9 +35,9 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 18% 16%, rgba(124, 58, 237, 0.22), transparent 30%),
-        radial-gradient(circle at 82% 18%, rgba(79, 209, 197, 0.12), transparent 22%),
-        linear-gradient(180deg, rgba(8, 6, 20, 0.12), rgba(8, 6, 20, 0.28));
+        radial-gradient(circle at 18% 16%, rgba(58, 150, 237, 0.22), transparent 30%),
+        radial-gradient(circle at 82% 18%, rgba(79, 146, 209, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(6, 13, 20, 0.12), rgba(6, 13, 20, 0.28));
     pointer-events: none;
 }
 
@@ -108,7 +108,7 @@ body::before {
     align-items: center;
     gap: 10px;
     padding: 10px 13px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.82);
@@ -120,13 +120,13 @@ body::before {
 
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.13);
-    color: #fff;
+    color: #ffffff;
 }
 
 .nav-item.active {
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.45);
-    color: #fff;
+    color: #ffffff;
     font-weight: 600;
 }
 
@@ -163,7 +163,7 @@ body::before {
 
 .sidebar-doubt:hover {
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
 }
 
 .sidebar-doubt-icon,
@@ -194,9 +194,9 @@ body::before {
     gap: 10px;
     background: rgba(255, 255, 255, 0.06);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
+    color: #ffffff;
     padding: 12px 16px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -206,7 +206,7 @@ body::before {
 
 .logout-btn:hover {
     background: rgba(255, 255, 255, 0.12);
-    border-color: #fff;
+    border-color: #ffffff;
 }
 
 .logout-btn-icon,
@@ -241,7 +241,7 @@ body::before {
 
 .main-content::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .glass-panel {
@@ -257,10 +257,10 @@ body::before {
     grid-template-columns: minmax(0, 1.25fr) 280px;
     gap: 20px;
     padding: 28px;
-    border-radius: 30px;
+    border-radius: 4px;
     margin-bottom: 20px;
     background:
-        linear-gradient(135deg, rgba(31, 22, 72, 0.95), rgba(91, 44, 191, 0.84) 56%, rgba(79, 209, 197, 0.22)),
+        linear-gradient(135deg, rgba(22, 48, 72, 0.95), rgba(44, 120, 191, 0.84) 56%, rgba(79, 146, 209, 0.22)),
         var(--panel);
 }
 
@@ -270,8 +270,8 @@ body::before {
 .stage-note {
     font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .eyebrow,
@@ -306,7 +306,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 9px 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.14);
     font-size: 12px;
@@ -314,9 +314,9 @@ body::before {
 }
 
 .hero-pill-accent {
-    background: rgba(255, 209, 102, 0.18);
-    border-color: rgba(255, 209, 102, 0.36);
-    color: #fff2c5;
+    background: rgba(102, 181, 255, 0.18);
+    border-color: rgba(102, 181, 255, 0.36);
+    color: #c5e3ff;
 }
 
 .hero-stats {
@@ -329,7 +329,7 @@ body::before {
     flex-direction: column;
     gap: 4px;
     padding: 18px;
-    border-radius: 22px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -357,7 +357,7 @@ body::before {
 .toggle-wrap,
 .filter-btn {
     min-height: 58px;
-    border-radius: 20px;
+    border-radius: 4px;
 }
 
 .search-wrap {
@@ -375,7 +375,7 @@ body::before {
     outline: none;
     font-size: 14px;
     font-weight: 500;
-    color: #fff;
+    color: #ffffff;
     font-family: inherit;
 }
 
@@ -390,7 +390,7 @@ body::before {
     width: 38px;
     height: 38px;
     flex-shrink: 0;
-    border-radius: 14px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.58);
@@ -416,15 +416,15 @@ body::before {
     font-weight: 700;
     color: rgba(255, 255, 255, 0.62);
     cursor: pointer;
-    border-radius: 14px;
+    border-radius: 4px;
     transition: all 0.25s ease;
     font-family: inherit;
 }
 
 .toggle-btn.active {
-    background: linear-gradient(135deg, #a78bfa, #7c3aed);
-    color: #fff;
-    box-shadow: 0 12px 24px rgba(124, 58, 237, 0.3);
+    background: linear-gradient(135deg, #8bc4fa, #3a96ed);
+    color: #ffffff;
+    box-shadow: 0 12px 24px rgba(58, 150, 237, 0.3);
 }
 
 .filter-btn {
@@ -434,11 +434,11 @@ body::before {
     padding: 0 18px;
     background: rgba(255, 255, 255, 0.08);
     border: none;
-    color: #fff;
+    color: #ffffff;
     font-size: 12px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: 0;
     cursor: pointer;
     font-family: inherit;
 }
@@ -449,7 +449,7 @@ body::before {
     justify-content: center;
     width: 34px;
     height: 34px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.72);
@@ -465,7 +465,7 @@ body::before {
 .calendar-stage,
 .agenda-card,
 .session-card {
-    border-radius: 28px;
+    border-radius: 4px;
 }
 
 .calendar-stage {
@@ -497,7 +497,7 @@ body::before {
 .calendar-container {
     width: 100%;
     height: 460px;
-    border-radius: 22px;
+    border-radius: 4px;
     overflow: hidden;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -553,7 +553,7 @@ body::before {
     grid-template-columns: 48px 1fr;
     gap: 10px;
     padding: 12px 14px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -575,9 +575,9 @@ body::before {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: rgba(22, 16, 49, 0.78);
+    background: rgba(16, 33, 49, 0.78);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px;
+    border-radius: 4px;
     padding: 14px;
     transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     min-height: 226px;
@@ -587,12 +587,12 @@ body::before {
 .session-card:hover {
     transform: translateY(-3px);
     border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 20px 44px rgba(8, 5, 24, 0.28);
+    box-shadow: 0 20px 44px rgba(5, 15, 24, 0.28);
 }
 
 .session-card.is-highlighted {
-    border-color: rgba(79, 209, 197, 0.42);
-    box-shadow: 0 24px 48px rgba(79, 209, 197, 0.12);
+    border-color: rgba(79, 146, 209, 0.42);
+    box-shadow: 0 24px 48px rgba(79, 146, 209, 0.12);
 }
 
 .session-card::before {
@@ -602,7 +602,7 @@ body::before {
     width: 180px;
     height: 180px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.24), transparent 68%);
+    background: radial-gradient(circle, rgba(58, 150, 237, 0.24), transparent 68%);
     pointer-events: none;
 }
 
@@ -612,7 +612,7 @@ body::before {
     inset: 0;
     background:
         linear-gradient(140deg, rgba(255, 255, 255, 0.05), transparent 36%),
-        linear-gradient(180deg, transparent, rgba(10, 7, 26, 0.12));
+        linear-gradient(180deg, transparent, rgba(7, 17, 26, 0.12));
     pointer-events: none;
 }
 
@@ -631,24 +631,24 @@ body::before {
     align-items: center;
     justify-content: center;
     padding: 4px 9px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.78);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .ai-badge {
     position: static;
     background: rgba(255, 255, 255, 0.86);
-    color: #24154e;
+    color: #15324e;
     font-size: 9px;
     font-weight: 800;
     padding: 4px 9px;
-    border-radius: 999px;
+    border-radius: 4px;
     letter-spacing: 0.04em;
 }
 
@@ -672,7 +672,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 4px 9px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
     color: rgba(255, 255, 255, 0.72);
@@ -709,13 +709,13 @@ body::before {
 
 .join-btn {
     align-self: flex-start;
-    background: #fff;
-    color: #563dbe;
+    background: #ffffff;
+    color: #3880c3;
     border: none;
     font-size: 10.5px;
     font-weight: 700;
     padding: 7px 14px;
-    border-radius: 50px;
+    border-radius: 4px;
     cursor: pointer;
     font-family: inherit;
     display: inline-flex;
@@ -732,8 +732,8 @@ body::before {
     width: 17px;
     height: 17px;
     border-radius: 50%;
-    background: #563dbe;
-    color: #fff;
+    background: #3880c3;
+    color: #ffffff;
 }
 
 .join-btn span svg {

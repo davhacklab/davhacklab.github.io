@@ -355,7 +355,7 @@ function getFilterHeading() {
     if (activeFilter === "student") {
         return {
             kicker: "Student writing lane",
-            heading: "Student articles published across HackLab"
+            heading: "Student articles published across DHIVE"
         };
     }
 
@@ -368,7 +368,7 @@ function getFilterHeading() {
 
     return {
         kicker: "Discover and create",
-        heading: "Articles from the live HackLab article feed"
+        heading: "Articles from the live DHIVE article feed"
     };
 }
 
@@ -418,7 +418,7 @@ function renderFeed() {
         const isAuthority = article.role === "authority";
         const isMine = article.authorId === currentUserId && article.role === "student";
         const typeClass = isAuthority ? "authority" : isMine ? "mine" : "student";
-        const typeLabel = isAuthority ? "HackLab Authority" : isMine ? "My Article" : "Student Story";
+        const typeLabel = isAuthority ? "DHIVE Authority" : isMine ? "My Article" : "Student Story";
         const cardClasses = [
             "article-card",
             isAuthority ? "is-authority" : "",

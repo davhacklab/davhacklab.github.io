@@ -137,7 +137,7 @@ export const DEFAULT_VIDEO_COURSES = [
         ctaLabel: "Start playlist",
         courseUrl: "course-player.html",
         playerEmbedUrl: "https://www.youtube.com/embed/3Y6QJ1QxtvU",
-        authorsLine: "By HackLab Design Mentors",
+        authorsLine: "By DHIVE Design Mentors",
         overviewParagraphs: [
             "This playlist is focused on visual hierarchy, spacing, and interface clarity.",
             "Students can use it to improve weak layouts without redesigning an entire screen from scratch."
@@ -168,16 +168,16 @@ export const DEFAULT_VIDEO_COURSES = [
     {
         id: "video-course-build-workflows",
         title: "Creative Build Workflows",
-        playlistLabel: "HackLab Sprint",
+        playlistLabel: "DHIVE Sprint",
         lessonCount: "7 lessons",
         accessLabel: "FREE",
-        description: "Follow the way HackLab mentors break a build into smaller checkpoints so projects feel easier to finish and review.",
+        description: "Follow the way DHIVE mentors break a build into smaller checkpoints so projects feel easier to finish and review.",
         imageUrl: "images/python.png",
         mentorAvatars: ["images/tejas.png", "images/avatar.png"],
         ctaLabel: "Open course",
         courseUrl: "course-player.html",
         playerEmbedUrl: "https://www.youtube.com/embed/zOjov-2OZ0E",
-        authorsLine: "By Tejas Sharma and HackLab Build Team",
+        authorsLine: "By Tejas Sharma and DHIVE Build Team",
         overviewParagraphs: [
             "This course shows how to split a project into checkpoints, reviews, and clear next steps.",
             "It works well for students who start strong but lose momentum before the final polish stage."
@@ -271,7 +271,7 @@ export const DEFAULT_AUTHORITY_ARTICLES = [
         id: "authority-build-logs",
         role: "authority",
         title: "How to document experiments so your next build moves faster",
-        summary: "HackLab mentors outline a repeatable way to capture ideas, tests, and lessons so every student can improve without losing context.",
+        summary: "DHIVE mentors outline a repeatable way to capture ideas, tests, and lessons so every student can improve without losing context.",
         supportNote: "A clear build log should help the next student repeat your wins and avoid your dead ends.",
         body: `## Start with the decision, not the diary
 
@@ -295,7 +295,7 @@ Do not wait for a perfect case study. A screenshot, one failed prompt, a short b
 ## Close with the next-action lesson
 
 The best article ending is not a slogan. It is a specific rule the next student can use immediately. End with one practical sentence that says what to repeat, what to avoid, and what signal to watch first during the next build cycle.`,
-        author: "HackLab Editorial Desk",
+        author: "DHIVE Editorial Desk",
         meta: "Official reading track",
         topic: "Build Systems",
         readTime: "6 min read",
@@ -330,7 +330,7 @@ The strongest student demos usually remove more than they add. Cut extra slides,
 ## Collect feedback with categories
 
 After the presentation, separate feedback into three groups: clarity, usefulness, and next-step ideas. That gives the team something actionable instead of one mixed pile of comments. It also turns demo day into a planning tool instead of a one-time performance.`,
-        author: "HackLab Authority",
+        author: "DHIVE Authority",
         meta: "Mentor reviewed",
         topic: "Presentation",
         readTime: "4 min read",
@@ -341,7 +341,7 @@ After the presentation, separate feedback into three groups: clarity, usefulness
     {
         id: "authority-review-checklist",
         role: "authority",
-        title: "The review checklist we use before any HackLab article goes live",
+        title: "The review checklist we use before any DHIVE article goes live",
         summary: "Use this editorial checklist to sharpen structure, improve readability, and keep technical writeups clear for the whole student community.",
         supportNote: "If an article is hard to scan, it will also be hard to remember.",
         body: `## Check the opening first
@@ -365,7 +365,7 @@ Replace vague phrases like "we improved the system" with direct evidence. Name t
 ## End with a reusable takeaway
 
 The closing line should give the student a rule, pattern, or checkpoint they can reuse in their own work. Good endings do not just summarize; they transfer judgment.`,
-        author: "HackLab Content Team",
+        author: "DHIVE Content Team",
         meta: "Pinned guidance",
         topic: "Writing Quality",
         readTime: "5 min read",
@@ -467,7 +467,7 @@ export const DEFAULT_PROJECTS = [
         ownerName: "Tejas Sharma",
         ownerAvatar: "images/tejas.png",
         collaboratorAvatars: ["images/tejas.png", "images/avatar.png"],
-        title: "HackLab Brand Motion Pack",
+        title: "DHIVE Brand Motion Pack",
         summary: "A reusable system of transitions, title cards, and visual elements built to help student presentations feel more refined.",
         category: "Design Journal",
         status: "New",

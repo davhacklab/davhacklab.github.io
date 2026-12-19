@@ -1,15 +1,15 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
 :root {
-    --panel: rgba(22, 16, 49, 0.72);
-    --panel-strong: rgba(28, 20, 64, 0.86);
+    --panel: rgba(16, 33, 49, 0.72);
+    --panel-strong: rgba(20, 43, 64, 0.86);
     --panel-line: rgba(255, 255, 255, 0.14);
     --text-soft: rgba(255, 255, 255, 0.74);
     --text-faint: rgba(255, 255, 255, 0.5);
-    --shadow: 0 24px 60px rgba(8, 5, 24, 0.35);
-    --accent-gold: #ffd166;
-    --accent-teal: #4fd1c5;
-    --accent-purple: #c084fc;
+    --shadow: 0 24px 60px rgba(5, 15, 24, 0.35);
+    --accent-gold: #66b5ff;
+    --accent-teal: #4f92d1;
+    --accent-purple: #84c2fc;
     --accent-coral: #ff9d7a;
 }
 
@@ -23,14 +23,14 @@ html,
 body {
     width: 100%;
     min-height: 100%;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
     position: relative;
     background: url("images/dashboard.jpg") no-repeat center center fixed;
     background-size: cover;
-    color: #fff;
+    color: #ffffff;
     min-height: 100vh;
     overflow: hidden;
 }
@@ -40,9 +40,9 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 16% 16%, rgba(124, 58, 237, 0.2), transparent 30%),
-        radial-gradient(circle at 84% 18%, rgba(79, 209, 197, 0.12), transparent 22%),
-        linear-gradient(180deg, rgba(8, 6, 20, 0.14), rgba(8, 6, 20, 0.34));
+        radial-gradient(circle at 16% 16%, rgba(58, 150, 237, 0.2), transparent 30%),
+        radial-gradient(circle at 84% 18%, rgba(79, 146, 209, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(6, 13, 20, 0.14), rgba(6, 13, 20, 0.34));
     pointer-events: none;
 }
 
@@ -94,14 +94,14 @@ body::before {
     align-items: center;
     width: fit-content;
     padding: 4px 8px;
-    border-radius: 999px;
-    background: rgba(255, 209, 102, 0.16);
-    border: 1px solid rgba(255, 209, 102, 0.26);
+    border-radius: 4px;
+    background: rgba(102, 181, 255, 0.16);
+    border: 1px solid rgba(102, 181, 255, 0.26);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #fff2c5;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #c5e3ff;
 }
 
 .sidebar-label {
@@ -134,7 +134,7 @@ body::before {
     align-items: center;
     gap: 10px;
     padding: 10px 13px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.82);
@@ -146,13 +146,13 @@ body::before {
 
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.13);
-    color: #fff;
+    color: #ffffff;
 }
 
 .nav-item.active {
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.45);
-    color: #fff;
+    color: #ffffff;
     font-weight: 600;
 }
 
@@ -189,7 +189,7 @@ body::before {
 
 .sidebar-doubt:hover {
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
 }
 
 .sidebar-doubt-icon {
@@ -214,9 +214,9 @@ body::before {
     gap: 10px;
     background: rgba(255, 255, 255, 0.06);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
+    color: #ffffff;
     padding: 12px 16px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -226,7 +226,7 @@ body::before {
 
 .logout-btn:hover {
     background: rgba(255, 255, 255, 0.12);
-    border-color: #fff;
+    border-color: #ffffff;
 }
 
 .logout-btn-icon {
@@ -254,7 +254,7 @@ body::before {
 
 .main-content::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .glass-panel {
@@ -268,8 +268,8 @@ body::before {
 .section-kicker {
     font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: 0;
     color: rgba(255, 255, 255, 0.62);
     margin-bottom: 12px;
 }
@@ -279,11 +279,11 @@ body::before {
     grid-template-columns: minmax(0, 1.2fr) 320px;
     gap: 24px;
     padding: 30px;
-    border-radius: 32px;
+    border-radius: 4px;
     margin-bottom: 24px;
     background:
         radial-gradient(circle at 85% 18%, rgba(255, 255, 255, 0.14), transparent 24%),
-        linear-gradient(135deg, rgba(86, 39, 190, 0.92), rgba(43, 82, 158, 0.74));
+        linear-gradient(135deg, rgba(39, 117, 190, 0.92), rgba(43, 102, 158, 0.74));
 }
 
 .teacher-summary-copy {
@@ -296,8 +296,8 @@ body::before {
 .teacher-summary-label {
     font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: 0;
     color: rgba(255, 255, 255, 0.7);
 }
 
@@ -325,7 +325,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 10px 16px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 12px;
@@ -334,9 +334,9 @@ body::before {
 }
 
 .teacher-summary-pill-accent {
-    background: rgba(255, 209, 102, 0.16);
-    border-color: rgba(255, 209, 102, 0.28);
-    color: #fff0c6;
+    background: rgba(102, 181, 255, 0.16);
+    border-color: rgba(102, 181, 255, 0.28);
+    color: #c6e3ff;
 }
 
 .teacher-summary-stats {
@@ -349,7 +349,7 @@ body::before {
     display: grid;
     gap: 6px;
     padding: 18px 20px;
-    border-radius: 24px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
@@ -401,10 +401,10 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 10px 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #ffffff;
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
@@ -415,7 +415,7 @@ body::before {
 }
 
 .section-link-static {
-    cursor: default;
+    cursor: inherit;
 }
 
 .teacher-subheading {
@@ -454,10 +454,10 @@ body::before {
     min-width: 42px;
     min-height: 42px;
     padding: 0 12px;
-    border-radius: 999px;
-    background: rgba(79, 209, 197, 0.16);
-    border: 1px solid rgba(79, 209, 197, 0.26);
-    color: #d7fffb;
+    border-radius: 4px;
+    background: rgba(79, 146, 209, 0.16);
+    border: 1px solid rgba(79, 146, 209, 0.26);
+    color: #d7ecff;
     font-size: 14px;
     font-weight: 700;
 }
@@ -466,7 +466,7 @@ body::before {
 .list-card,
 .info-card,
 .preview-project-card {
-    border-radius: 28px;
+    border-radius: 4px;
 }
 
 .form-card,
@@ -506,10 +506,10 @@ body::before {
 .field-group select {
     width: 100%;
     padding: 12px 14px;
-    border-radius: 16px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
     outline: none;
     font: inherit;
 }
@@ -553,7 +553,7 @@ body::before {
     justify-content: space-between;
     gap: 16px;
     padding: 16px 18px;
-    border-radius: 20px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.05);
 }
@@ -566,7 +566,7 @@ body::before {
 .toggle-copy strong {
     font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: #ffffff;
 }
 
 .toggle-copy small {
@@ -591,7 +591,7 @@ body::before {
     display: inline-flex;
     width: 60px;
     height: 34px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.14);
     border: 1px solid rgba(255, 255, 255, 0.16);
     padding: 4px;
@@ -603,14 +603,14 @@ body::before {
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 10px 24px rgba(8, 5, 24, 0.18);
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(5, 15, 24, 0.18);
     transition: transform 0.22s ease;
 }
 
 .toggle-switch-wrap input:checked + .toggle-switch {
-    background: linear-gradient(135deg, rgba(79, 209, 197, 0.72), rgba(91, 44, 191, 0.92));
-    border-color: rgba(79, 209, 197, 0.3);
+    background: linear-gradient(135deg, rgba(79, 146, 209, 0.72), rgba(44, 120, 191, 0.92));
+    border-color: rgba(79, 146, 209, 0.3);
 }
 
 .toggle-switch-wrap input:checked + .toggle-switch::after {
@@ -626,7 +626,7 @@ body::before {
 .primary-btn,
 .ghost-btn {
     padding: 11px 16px;
-    border-radius: 999px;
+    border-radius: 4px;
     font: inherit;
     font-size: 12px;
     font-weight: 700;
@@ -635,13 +635,13 @@ body::before {
 }
 
 .primary-btn {
-    border: 1px solid rgba(255, 209, 102, 0.3);
-    background: rgba(255, 209, 102, 0.18);
-    color: #fff2c5;
+    border: 1px solid rgba(102, 181, 255, 0.3);
+    background: rgba(102, 181, 255, 0.18);
+    color: #c5e3ff;
 }
 
 .primary-btn:hover {
-    background: rgba(255, 209, 102, 0.24);
+    background: rgba(102, 181, 255, 0.24);
 }
 
 .ghost-btn {
@@ -670,7 +670,7 @@ body::before {
 
 .editor-card,
 .mini-card {
-    border-radius: 22px;
+    border-radius: 4px;
     padding: 18px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -722,7 +722,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 7px 11px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 12px;
@@ -746,10 +746,10 @@ body::before {
     align-items: center;
     justify-content: center;
     padding: 9px 12px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
     font: inherit;
     font-size: 12px;
     font-weight: 700;
@@ -761,13 +761,13 @@ body::before {
 }
 
 .editor-btn.featured {
-    background: rgba(255, 209, 102, 0.12);
-    border-color: rgba(255, 209, 102, 0.24);
-    color: #fff3cd;
+    background: rgba(102, 181, 255, 0.12);
+    border-color: rgba(102, 181, 255, 0.24);
+    color: #cde7ff;
 }
 
 .editor-btn.featured:hover {
-    background: rgba(255, 209, 102, 0.2);
+    background: rgba(102, 181, 255, 0.2);
 }
 
 .editor-card-helper {
@@ -833,7 +833,7 @@ body::before {
     display: grid;
     gap: 12px;
     padding: 16px;
-    border-radius: 20px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -874,15 +874,15 @@ body::before {
 .submission-review-section-head span {
     font-size: 11px;
     color: var(--text-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .submission-review-card {
     display: grid;
     gap: 12px;
     padding: 14px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -905,23 +905,23 @@ body::before {
     justify-content: center;
     min-width: 92px;
     padding: 7px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .submission-status-chip.submitted {
-    background: rgba(255, 209, 102, 0.14);
-    border: 1px solid rgba(255, 209, 102, 0.22);
-    color: #fff2c5;
+    background: rgba(102, 181, 255, 0.14);
+    border: 1px solid rgba(102, 181, 255, 0.22);
+    color: #c5e3ff;
 }
 
 .submission-status-chip.verified {
-    background: rgba(79, 209, 197, 0.14);
-    border: 1px solid rgba(79, 209, 197, 0.22);
-    color: #cffff7;
+    background: rgba(79, 146, 209, 0.14);
+    border: 1px solid rgba(79, 146, 209, 0.22);
+    color: #cfe8ff;
 }
 
 .submission-status-chip.draft {
@@ -940,7 +940,7 @@ body::before {
 }
 
 .submission-review-link {
-    color: #fff2c5;
+    color: #c5e3ff;
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
@@ -973,10 +973,10 @@ body::before {
 .announcement-preview-glass {
     position: relative;
     padding: 24px;
-    border-radius: 28px;
+    border-radius: 4px;
     background:
         radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.12), transparent 24%),
-        linear-gradient(135deg, rgba(86, 39, 190, 0.48), rgba(43, 82, 158, 0.28));
+        linear-gradient(135deg, rgba(39, 117, 190, 0.48), rgba(43, 102, 158, 0.28));
     border: 1px solid rgba(255, 255, 255, 0.12);
     overflow: hidden;
 }
@@ -996,16 +996,16 @@ body::before {
     display: grid;
     grid-template-columns: 220px minmax(0, 1fr);
     gap: 0;
-    border-radius: 26px;
+    border-radius: 4px;
     overflow: hidden;
     background: #ffffff;
-    color: #1f1743;
-    box-shadow: 0 30px 70px rgba(8, 5, 24, 0.22);
+    color: #172e43;
+    box-shadow: 0 30px 70px rgba(5, 15, 24, 0.22);
 }
 
 .announcement-preview-media {
     min-height: 100%;
-    background: linear-gradient(180deg, #efe4ff, #d8efff);
+    background: linear-gradient(180deg, #e4f2ff, #d8ecff);
 }
 
 .announcement-preview-media img {
@@ -1025,22 +1025,22 @@ body::before {
 .announcement-preview-eyebrow {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #6d57c7;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #5191cd;
 }
 
 .announcement-preview-content h4 {
     font-size: clamp(28px, 3vw, 38px);
     line-height: 0.98;
     letter-spacing: -1.3px;
-    color: #160f3a;
+    color: #0f253a;
 }
 
 .announcement-preview-summary {
     font-size: 15px;
     line-height: 1.7;
-    color: rgba(31, 23, 67, 0.72) !important;
+    color: rgba(23, 46, 67, 0.72) !important;
 }
 
 .announcement-preview-details {
@@ -1049,7 +1049,7 @@ body::before {
 }
 
 .announcement-preview-details p {
-    color: rgba(31, 23, 67, 0.72) !important;
+    color: rgba(23, 46, 67, 0.72) !important;
 }
 
 .announcement-preview-actions {
@@ -1067,16 +1067,16 @@ body::before {
     justify-content: center;
     min-height: 44px;
     padding: 0 18px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #5b2cbf, #7c3aed);
-    color: #fff;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #2c78bf, #3a96ed);
+    color: #ffffff;
     font-size: 12px;
     font-weight: 800;
 }
 
 .announcement-preview-updated {
     font-size: 12px;
-    color: rgba(31, 23, 67, 0.54);
+    color: rgba(23, 46, 67, 0.54);
 }
 
 .notes-list {
@@ -1088,7 +1088,7 @@ body::before {
 
 
 .teacher-community-shell {
-    border-radius: 28px;
+    border-radius: 4px;
     padding: 0;
     height: calc(100vh - 78px);
     min-height: 720px;
@@ -1137,9 +1137,9 @@ body::before {
 }
 
 .teacher-community-shell .t-tab.active {
-    color: #fff;
+    color: #ffffff;
     background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 -3px 0 #fff;
+    box-shadow: inset 0 -3px 0 #ffffff;
 }
 
 .teacher-community-shell .feed-view {
@@ -1226,7 +1226,7 @@ body::before {
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     flex-shrink: 0;
@@ -1239,11 +1239,11 @@ body::before {
 }
 
 .teacher-community-shell .btn-post {
-    background: #fff;
-    color: #3b1eaa;
+    background: #ffffff;
+    color: #1e66aa;
     border: none;
     padding: 6px 10px 6px 20px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-weight: 700;
     font-size: 14px;
     display: flex;
@@ -1254,8 +1254,8 @@ body::before {
 }
 
 .teacher-community-shell .post-arrow {
-    background: #3b1eaa;
-    color: #fff;
+    background: #1e66aa;
+    color: #ffffff;
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -1294,17 +1294,17 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 5px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .teacher-community-shell .author-badge-teacher {
-    background: rgba(255, 209, 102, 0.16);
-    border: 1px solid rgba(255, 209, 102, 0.3);
-    color: #fff2c5;
+    background: rgba(102, 181, 255, 0.16);
+    border: 1px solid rgba(102, 181, 255, 0.3);
+    color: #c5e3ff;
 }
 
 .teacher-community-shell .post-bubble-container {
@@ -1315,7 +1315,7 @@ body::before {
 .teacher-community-shell .post-bubble {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 0 20px 20px 20px;
+    border-radius: 0 4px 4px 4px;
     padding: 24px;
     position: relative;
     max-width: 90%;
@@ -1327,7 +1327,7 @@ body::before {
 }
 
 .teacher-community-shell .post-media-label {
-    color: #82f4c7;
+    color: #82bdf4;
     font-size: 12px;
     margin-top: 8px;
 }
@@ -1342,7 +1342,7 @@ body::before {
     width: min(100%, 440px);
     max-height: 360px;
     object-fit: cover;
-    border-radius: 18px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
@@ -1364,7 +1364,7 @@ body::before {
     gap: 12px;
     max-width: 320px;
     padding: 14px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1379,15 +1379,15 @@ body::before {
 .teacher-community-shell .composer-attachment-label {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: rgba(255, 255, 255, 0.62);
 }
 
 .teacher-community-shell .composer-attachment-remove {
     border: none;
     background: transparent;
-    color: #c9f7ff;
+    color: #c9e5ff;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -1397,7 +1397,7 @@ body::before {
     width: 100%;
     max-height: 220px;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
@@ -1430,14 +1430,14 @@ body::before {
 .teacher-community-shell .action-btn {
     background: transparent;
     border: none;
-    color: #fff;
+    color: #ffffff;
     font-size: 14px;
     cursor: pointer;
 }
 
 .teacher-community-shell .action-btn:disabled {
     opacity: 0.7;
-    cursor: default;
+    cursor: inherit;
 }
 
 .teacher-community-shell .action-btn-secondary {
@@ -1483,9 +1483,9 @@ body::before {
     width: 100%;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #ffffff;
     font: inherit;
-    border-radius: 18px;
+    border-radius: 4px;
     padding: 12px 14px;
     outline: none;
 }
@@ -1516,10 +1516,10 @@ body::before {
 
 .teacher-community-shell .ask-question-btn,
 .teacher-community-shell .answer-submit-btn {
-    background: #fff;
-    color: #3b1eaa;
+    background: #ffffff;
+    color: #1e66aa;
     border: none;
-    border-radius: 999px;
+    border-radius: 4px;
     padding: 10px 18px;
     font: inherit;
     font-size: 13px;
@@ -1541,9 +1541,9 @@ body::before {
 .teacher-community-shell .filter-pill {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    color: #ffffff;
     padding: 8px 30px;
-    border-radius: 12px;
+    border-radius: 4px;
     font-size: 14px;
     cursor: pointer;
 }
@@ -1563,7 +1563,7 @@ body::before {
 .teacher-community-shell .question-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
+    border-radius: 4px;
     padding: 24px;
     display: flex;
     justify-content: space-between;
@@ -1596,11 +1596,11 @@ body::before {
 }
 
 .teacher-community-shell .btn-answer {
-    background: #fff;
-    color: #3b1eaa;
+    background: #ffffff;
+    color: #1e66aa;
     border: none;
     padding: 6px 24px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -1636,10 +1636,10 @@ body::before {
     width: 100%;
     height: 180px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(124, 58, 237, 0.5);
-    border-radius: 12px;
+    border: 1px solid rgba(58, 150, 237, 0.5);
+    border-radius: 4px;
     padding: 20px;
-    color: #fff;
+    color: #ffffff;
     font-family: inherit;
     font-size: 14px;
     resize: none;
@@ -1671,7 +1671,7 @@ body::before {
 .teacher-community-shell .oa-filter {
     background: transparent;
     border: none;
-    color: #fff;
+    color: #ffffff;
     padding: 8px 24px;
     font-size: 13px;
     cursor: pointer;
@@ -1690,7 +1690,7 @@ body::before {
 .teacher-community-shell .oa-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 20px;
 }
 
@@ -1725,7 +1725,7 @@ body::before {
 .teacher-community-shell .search-widget-new {
     background: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50px;
+    border-radius: 4px;
     padding: 12px 20px;
     display: flex;
     align-items: center;
@@ -1735,7 +1735,7 @@ body::before {
 .teacher-community-shell .search-input {
     background: transparent;
     border: none;
-    color: #fff;
+    color: #ffffff;
     font-size: 14px;
     outline: none;
     width: 100%;
@@ -1744,7 +1744,7 @@ body::before {
 .teacher-community-shell .premium-card {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 20px;
 }
 
@@ -1766,12 +1766,12 @@ body::before {
     align-items: flex-start;
     gap: 12px;
     padding: 13px 16px;
-    border-radius: 16px;
+    border-radius: 4px;
     margin-bottom: 0;
     max-width: 100%;
     min-width: 0;
     overflow: hidden;
-    cursor: default;
+    cursor: inherit;
     user-select: none;
     
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
@@ -1863,7 +1863,7 @@ body::before {
 
 .teacher-community-shell .notif-pill-title,
 .notif-pill-title {
-    color: #f8fafc;
+    color: #f7fafd;
     font-size: 13px;
     font-weight: 600;
     line-height: 1.35;
@@ -1889,46 +1889,46 @@ body::before {
 /* Reply: Frosted Ice-Blue Mist */
 .teacher-community-shell .notif-pill--reply,
 .notif-pill--reply {
-    background: linear-gradient(135deg, rgba(147, 197, 253, 0.08) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
-    border-color: rgba(147, 197, 253, 0.18);
-    border-top-color: rgba(191, 219, 254, 0.35);
+    background: linear-gradient(135deg, rgba(147, 202, 253, 0.08) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
+    border-color: rgba(147, 202, 253, 0.18);
+    border-top-color: rgba(191, 224, 254, 0.35);
 }
 
 .teacher-community-shell .notif-pill--reply .notif-pill-icon,
 .notif-pill--reply .notif-pill-icon {
-    color: #bfdbfe;
-    border-color: rgba(147, 197, 253, 0.25);
-    background: linear-gradient(135deg, rgba(147, 197, 253, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    color: #bfe0fe;
+    border-color: rgba(147, 202, 253, 0.25);
+    background: linear-gradient(135deg, rgba(147, 202, 253, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
 }
 
 /* Answer: Frosted Mint Glass */
 .teacher-community-shell .notif-pill--answer,
 .notif-pill--answer {
-    background: linear-gradient(135deg, rgba(110, 231, 183, 0.07) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
-    border-color: rgba(110, 231, 183, 0.18);
-    border-top-color: rgba(167, 243, 208, 0.35);
+    background: linear-gradient(135deg, rgba(110, 173, 231, 0.07) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
+    border-color: rgba(110, 173, 231, 0.18);
+    border-top-color: rgba(167, 206, 243, 0.35);
 }
 
 .teacher-community-shell .notif-pill--answer .notif-pill-icon,
 .notif-pill--answer .notif-pill-icon {
-    color: #a7f3d0;
-    border-color: rgba(110, 231, 183, 0.25);
-    background: linear-gradient(135deg, rgba(110, 231, 183, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    color: #a7cef3;
+    border-color: rgba(110, 173, 231, 0.25);
+    background: linear-gradient(135deg, rgba(110, 173, 231, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
 }
 
 /* Like / Reaction: Ethereal Frosted Violet Tint - ZERO ORANGE */
 .teacher-community-shell .notif-pill--like,
 .notif-pill--like {
-    background: linear-gradient(135deg, rgba(196, 181, 253, 0.08) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
-    border-color: rgba(196, 181, 253, 0.18);
-    border-top-color: rgba(221, 214, 254, 0.35);
+    background: linear-gradient(135deg, rgba(181, 218, 253, 0.08) 0%, rgba(255, 255, 255, 0.03) 60%, rgba(255, 255, 255, 0.01) 100%);
+    border-color: rgba(181, 218, 253, 0.18);
+    border-top-color: rgba(214, 235, 254, 0.35);
 }
 
 .teacher-community-shell .notif-pill--like .notif-pill-icon,
 .notif-pill--like .notif-pill-icon {
-    color: #ddd6fe;
-    border-color: rgba(196, 181, 253, 0.25);
-    background: linear-gradient(135deg, rgba(196, 181, 253, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+    color: #d6ebfe;
+    border-color: rgba(181, 218, 253, 0.25);
+    background: linear-gradient(135deg, rgba(181, 218, 253, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
 }
 
 /* Empty: Pure Crystalline Liquid Glass */
@@ -1961,8 +1961,8 @@ body::before {
 }
 
 .teacher-community-shell .trend-tag {
-    background: #9b2c86;
-    color: #fff;
+    background: #2c659b;
+    color: #ffffff;
     padding: 6px 12px;
     border-radius: 6px;
     font-size: 11px;
@@ -1982,7 +1982,7 @@ body::before {
 .teacher-community-shell .famous-doubt-item {
     background: rgba(255, 255, 255, 0.08);
     border: none;
-    border-radius: 12px;
+    border-radius: 4px;
     padding: 16px;
     position: relative;
     display: flex;
@@ -2016,10 +2016,10 @@ body::before {
 
 .teacher-community-shell .btn-answer-detail {
     background: #2e7d32;
-    color: #fff;
+    color: #ffffff;
     border: none;
     padding: 4px 12px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 9px;
     font-weight: 600;
     cursor: pointer;
@@ -2076,7 +2076,7 @@ body::before {
     .teacher-community-shell {
         height: auto;
         min-height: 0;
-        border-radius: 22px;
+        border-radius: 4px;
     }
 
     .field-row {

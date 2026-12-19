@@ -1,5 +1,5 @@
 /**
- * HackLab Session Room — PeerJS WebRTC
+ * DHIVE Session Room — PeerJS WebRTC
  * Role-based: host (teacher) vs student
  * Host controls: admit/deny, spotlight, screen share approval
  */
@@ -10,7 +10,7 @@
   // ====== URL PARAMS ======
   const params = new URLSearchParams(window.location.search);
   let roomId = params.get("room");
-  const sessionTitle = params.get("title") || "HackLab Session";
+  const sessionTitle = params.get("title") || "DHIVE Session";
   const userName = params.get("user") || "Participant";
   const role = params.get("role") || "student"; // "host" or "student"
   const isHost = role === "host";
@@ -56,7 +56,7 @@
 
   // Set room title
   roomTitleEl.textContent = sessionTitle;
-  roomSubtitleEl.textContent = isHost ? "You are the host" : "HackLab Meeting Room";
+  roomSubtitleEl.textContent = isHost ? "You are the host" : "DHIVE Meeting Room";
 
   // ====== INIT ======
   async function init() {

@@ -1,0 +1,362 @@
+/* DHIVE: one design system for every app page. Linked last, so it wins.
+   Inter Display for headings, Inter for everything else. Abyss blue, one aqua accent,
+   square 4px corners, plain text instead of pills. */
+
+:root {
+  --font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-display);
+
+  --abyss: #041222;
+  --ink: #eef6ff;
+  --soft: rgba(214, 233, 252, 0.74);
+  --faint: rgba(214, 233, 252, 0.52);
+  --accent: #9fd4ff;
+  --surface: rgba(170, 210, 255, 0.045);
+  --surface-up: rgba(170, 210, 255, 0.09);
+  --rule: rgba(170, 210, 255, 0.16);
+
+  --bg-primary: var(--abyss);
+  --bg-secondary: #07182d;
+  --bg-card: var(--surface);
+  --bg-card-hover: var(--surface-up);
+  --bg-glass: var(--surface);
+  --border-glass: var(--rule);
+  --border-soft: var(--rule);
+  --border-strong: rgba(170, 210, 255, 0.3);
+  --panel: var(--surface);
+  --panel-bg: var(--surface);
+  --panel-bg-strong: #07182d;
+  --panel-surface: #07182d;
+  --panel-hover: #0b2140;
+  --panel-strong: #07182d;
+  --panel-line: var(--rule);
+  --text-primary: var(--ink);
+  --text-main: var(--ink);
+  --text-soft: var(--soft);
+  --text-faint: var(--faint);
+  --text-muted: var(--faint);
+  --shadow: none;
+  --shadow-soft: none;
+  --accent-gradient: linear-gradient(0deg, var(--ink), var(--ink));
+  --accent-teal: var(--accent);
+  --accent-cyan: var(--accent);
+  --accent-purple: var(--accent);
+  --accent-violet: var(--accent);
+  --accent-pink: var(--accent);
+  --accent-gold: var(--accent);
+  --accent-coral: var(--accent);
+  --accent-ice: var(--ink);
+  --accent-teal-glow: transparent;
+  --accent-violet-glow: transparent;
+}
+
+/* ---------- ground: the same water on every page ---------- */
+html {
+  background: var(--abyss) !important;
+}
+
+html body {
+  background: linear-gradient(180deg, #0b3054 0%, #072038 320px, var(--abyss) 900px) fixed var(--abyss) !important;
+  color: var(--ink);
+  font-family: var(--font-body);
+  letter-spacing: 0;
+}
+
+body::before,
+body::after,
+#canvas-container {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body) !important;
+}
+
+/* ---------- type ---------- */
+body h1,
+body h2,
+body h3,
+body .page-title,
+body .section-title,
+body .widget-title,
+body .logo-text,
+body .nav-logo span,
+body .stat-number {
+  font-family: var(--font-display) !important;
+  font-weight: 600;
+  font-variation-settings: "opsz" 32;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.022em;
+  text-transform: none;
+}
+
+body h1,
+body h2,
+body h3,
+body .logo-text,
+body .nav-logo span,
+body .gradient-text {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--ink);
+  text-shadow: none !important;
+}
+
+body .section-kicker,
+body .eyebrow,
+body .video-meta-kicker {
+  color: var(--accent);
+  font-family: var(--font-display) !important;
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- labels: words, not coloured pills ---------- */
+body :is(.hero-pill, .hero-pill-accent, .banner-meta-chip, .resource-badge, .session-meta-chip, .reader-stat-pill,
+  .reader-chip, .live-tag, .course-tag, .trend-tag, .role-pill, .badge, .authority-tag, .assignment-pill,
+  .assignment-stage-chip, .assignment-stage-tag, .lesson-status-pill, .video-meta-pill, .card-tag, .editor-tag,
+  .submission-status-chip, .task-sync-chip, .focus-pill, .identity-pill, .teacher-summary-pill,
+  .mini-pills > span, .editor-card-tags > span, .tags > li) {
+  min-height: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--soft) !important;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body :is(.hero-pills, .mini-pills, .editor-card-tags, .tags) {
+  column-gap: 1.25rem;
+}
+
+body .badge-dot::before,
+body .badge-dot::after,
+body .label-dot,
+body .live-dot,
+body .status-dot {
+  display: none !important;
+}
+
+/* ---------- filters and tabs: underlined words ---------- */
+body :is(.filter-pill, .filter-chip, .oa-filter, .topic-chip, .t-tab, .tab, .s-tab, .panel-tab, .toggle-btn) {
+  padding-left: 0.2rem !important;
+  padding-right: 0.2rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--faint) !important;
+}
+
+body :is(.filter-pill, .filter-chip, .oa-filter, .topic-chip, .t-tab, .tab, .s-tab, .panel-tab, .toggle-btn):hover {
+  color: var(--ink) !important;
+}
+
+body :is(.filter-pill, .filter-chip, .oa-filter, .topic-chip, .t-tab, .tab, .s-tab, .panel-tab, .toggle-btn):is(.active, .selected, .is-active, [aria-selected="true"]) {
+  border-bottom-color: var(--accent) !important;
+  color: var(--ink) !important;
+}
+
+body .toggle-slider {
+  background: var(--surface-up) !important;
+}
+
+/* ---------- surfaces: flat, hairline, square ---------- */
+body :is(.glass-panel, .glass-card, .panel-card, .widget-box, .premium-card, .stat-card, .resource-card, .agenda-card,
+  .focus-card, .list-card, .form-card, .side-card, .auth-box, .course-card, .project-card, .event-card, .session-card,
+  .article-card, .writer-panel, .post-card, .question-card, .hero-stat, .flow-step, .search-bar, .search-wrap) {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body :is(.glass-panel, .glass-card, .panel-card, .widget-box, .premium-card, .stat-card, .agenda-card, .focus-card,
+  .list-card, .form-card, .side-card, .auth-box, .writer-panel, .hero-stat) {
+  border-color: var(--rule) !important;
+  background: var(--surface) !important;
+}
+
+/* ---------- sidebar: a plain index ---------- */
+body .sidebar {
+  border: 0 !important;
+  border-right: 1px solid var(--rule) !important;
+  border-radius: 0 !important;
+  background: rgba(4, 18, 34, 0.86) !important;
+  box-shadow: none !important;
+}
+
+body .sidebar :is(.nav-item, .sidebar-doubt) {
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--faint);
+}
+
+body .sidebar .nav-item:hover {
+  color: var(--ink);
+}
+
+body .sidebar .nav-item.active {
+  border-left-color: var(--accent);
+  color: var(--ink);
+}
+
+body .sidebar-logo img,
+body .nav-logo img {
+  object-fit: contain;
+  filter: none;
+}
+
+/* ---------- buttons ---------- */
+body :is(button, .button, .btn-primary, .primary-btn, .btn-social, .logout-btn, .back-btn, .load-more-btn) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+body :is(.btn-primary, .primary-btn, .button-primary, .auth-submit, .upload-submit-btn, .content-complete-btn,
+  .assignment-submit-btn, .btn-post, .ask-question-btn, .answer-submit-btn, .gc-join-btn, .project-launch-btn,
+  .projects-explore-btn) {
+  border: 1px solid var(--ink) !important;
+  border-radius: 3px !important;
+  background: var(--ink) !important;
+  box-shadow: none !important;
+  color: var(--abyss) !important;
+  font-weight: 600;
+  text-shadow: none !important;
+}
+
+body :is(.btn-primary, .primary-btn, .button-primary, .auth-submit, .upload-submit-btn, .content-complete-btn,
+  .assignment-submit-btn, .btn-post, .ask-question-btn, .answer-submit-btn, .gc-join-btn, .project-launch-btn,
+  .projects-explore-btn) * {
+  color: inherit !important;
+}
+
+body :is(.btn-primary, .primary-btn, .button-primary, .auth-submit, .upload-submit-btn, .content-complete-btn,
+  .assignment-submit-btn, .btn-post, .ask-question-btn, .answer-submit-btn, .gc-join-btn, .project-launch-btn,
+  .projects-explore-btn):hover {
+  border-color: var(--accent) !important;
+  background: var(--accent) !important;
+}
+
+/* ---------- sign-in page: a quiet two-way switch ---------- */
+body .auth-toggle {
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: none;
+}
+
+body .auth-toggle .toggle-slider {
+  display: none;
+}
+
+body .auth-toggle .toggle-btn.active {
+  border-bottom-color: var(--accent) !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* ---------- details ---------- */
+body .sidebar-logo img,
+body .nav-logo img {
+  filter: brightness(0) invert(1);
+}
+
+body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, select),
+body .input-group input {
+  border-radius: 4px !important;
+}
+
+body :is(.action-arrow, .action-meta, .action-icon, .search-icon) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--soft);
+}
+
+body :is(.action-item, .pulse-row, .upload-field) {
+  border-radius: 4px !important;
+  border-color: var(--rule) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+body :is(.action-item, .pulse-row):is(:hover, .is-active) {
+  background: var(--surface-up) !important;
+}
+
+/* ---------- last dots and gloss ---------- */
+body .badge-dot,
+body .rank-badges .badge::before {
+  display: none !important;
+}
+
+body .banner-card {
+  border: 1px solid var(--rule) !important;
+  border-radius: 4px !important;
+  background: var(--surface-up) !important;
+  box-shadow: none !important;
+}
+
+body .banner-card::before,
+body .banner-card::after {
+  display: none !important;
+}
+
+body .banner-kicker {
+  color: var(--accent);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* the stacked banner button stretched to 180px tall on phones */
+@media (max-width: 640px) {
+  body .banner-actions .btn-join {
+    flex: 0 0 auto;
+  }
+}
+
+/* ---------- final touches ---------- */
+::selection { background: rgba(159, 212, 255, 0.32); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+html { scrollbar-color: rgba(170, 210, 255, 0.28) transparent; scrollbar-width: thin; }
+* { scrollbar-color: rgba(170, 210, 255, 0.28) transparent; }
+
+/* the round back button joins the square ones */
+body .back-btn { border-radius: 4px !important; background: var(--surface) !important; border-color: var(--rule) !important; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none !important; }
+body .back-btn:hover { background: var(--surface-up) !important; }
+body .reader-hero::after { display: none !important; }
+
+/* Google only offers a white calendar: turn it to the site's night blue, keeping its event colours */
+body .calendar-container { border-radius: 4px; background: #0b2440; }
+body .calendar-container iframe { mix-blend-mode: screen; filter: invert(0.94) hue-rotate(180deg) saturate(1.15) brightness(0.98); border-radius: 4px; }
+
+/* 404 */
+body .shell .brand { display: flex; }
+body .shell .brand img { width: 64px; height: auto; border-radius: 0; box-shadow: none; filter: brightness(0) invert(1); }
+body .shell .eyebrow { padding: 0; border: 0; background: none; }
+body .shell h1 { text-wrap: balance; }
+
+/* the logo is wide and low: size it by width */
+body .logo-img { width: 56px !important; height: auto !important; }
+body .nav-logo img { width: 78px !important; height: auto !important; }
+body .shell .brand img { width: 84px; }

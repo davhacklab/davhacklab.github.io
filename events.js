@@ -186,7 +186,7 @@ function renderAgenda(visibleEvents) {
             <h3>${escapeHtml(firstEvent.title)}</h3>
             <p>${escapeHtml(firstEvent.summary)}</p>
             <div class="agenda-meta">
-                <span>Mentor: ${escapeHtml(firstEvent.mentor || "HackLab Teacher")}</span>
+                <span>Mentor: ${escapeHtml(firstEvent.mentor || "DHIVE Teacher")}</span>
                 <span>Window: ${escapeHtml(firstEvent.timeRange || "TBA")}</span>
                 ${firstEvent.linkedAssignmentId ? `<span>Linked assignment available inside the course flow</span>` : ""}
             </div>
@@ -252,7 +252,7 @@ function renderCards(visibleEvents) {
                 </div>
                 <div class="card-info">
                     <div class="session-meta-row">
-                        <span class="session-meta-chip">${escapeHtml(eventItem.mentor || "HackLab Teacher")}</span>
+                        <span class="session-meta-chip">${escapeHtml(eventItem.mentor || "DHIVE Teacher")}</span>
                         <span class="session-meta-chip">${escapeHtml(eventItem.timeRange || "TBA")}</span>
                         ${eventItem.linkedAssignmentId ? '<span class="session-meta-chip">Assignment linked</span>' : ""}
                     </div>

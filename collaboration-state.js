@@ -20,7 +20,7 @@ function createDefaultState(userId = "") {
 function normalizeIdentity(identity = {}) {
     return {
         uid: String(identity.uid || "").trim(),
-        name: String(identity.name || identity.displayName || "HackLab Member").trim() || "HackLab Member",
+        name: String(identity.name || identity.displayName || "DHIVE Member").trim() || "DHIVE Member",
         email: String(identity.email || "").trim(),
         avatar: String(identity.avatar || identity.photoURL || "images/avatar.png").trim() || "images/avatar.png",
         role: String(identity.role || "student").trim() || "student"
@@ -40,13 +40,13 @@ function buildRequestNote(fromIdentity, lane = "", projectTitle = "") {
         return `${fromIdentity.name} wants to collaborate with you on ${projectTitle}.`;
     }
 
-    return `${fromIdentity.name} wants to collaborate with you on a HackLab project.`;
+    return `${fromIdentity.name} wants to collaborate with you on a DHIVE project.`;
 }
 
 function upsertContact(contacts = [], contact = {}) {
     const nextContact = {
         userId: contact.userId || "",
-        name: contact.name || "HackLab Member",
+        name: contact.name || "DHIVE Member",
         email: contact.email || "",
         avatar: contact.avatar || "images/avatar.png",
         role: contact.role || "student",

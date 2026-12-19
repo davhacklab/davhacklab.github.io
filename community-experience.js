@@ -45,7 +45,7 @@ function normalizeAnswer(answer, questionId, index, currentUserId = "", currentU
     return {
         id: answer?.id || `${questionId}-answer-${index + 1}`,
         authorId: answer?.authorId || "anonymous",
-        authorName: answer?.authorName || "HackLab Member",
+        authorName: answer?.authorName || "DHIVE Member",
         authorRole: normalizeAuthorRole(answer, currentUserId, currentUserRole),
         authorAvatar: answer?.authorAvatar || "images/avatar.png",
         text: String(answer?.text || "").trim(),
@@ -58,7 +58,7 @@ function normalizeQuestion(question, index, currentUserId = "", currentUserRole 
     return {
         id: questionId,
         authorId: question?.authorId || "anonymous",
-        authorName: question?.authorName || "HackLab Member",
+        authorName: question?.authorName || "DHIVE Member",
         authorRole: normalizeAuthorRole(question, currentUserId, currentUserRole),
         authorAvatar: question?.authorAvatar || "images/avatar.png",
         title: String(question?.title || "").trim() || "Untitled question",
@@ -299,7 +299,7 @@ export function mountCommunityExperience({
 
     if (composerAvatar && user) {
         composerAvatar.src = user.photoURL || "images/avatar.png";
-        composerAvatar.alt = `${getDisplayName(user, "HackLab Member")} avatar`;
+        composerAvatar.alt = `${getDisplayName(user, "DHIVE Member")} avatar`;
     }
 
     let generalPosts = Array.isArray(DEFAULT_COMMUNITY_POSTS)
@@ -500,7 +500,7 @@ export function mountCommunityExperience({
         replyPreviewEl.innerHTML = `
             <div class="composer-reply-card">
                 <div class="composer-reply-head">
-                    <span class="composer-reply-label">Replying to ${escapeHtml(activeReplyTarget.authorName || "HackLab Member")}</span>
+                    <span class="composer-reply-label">Replying to ${escapeHtml(activeReplyTarget.authorName || "DHIVE Member")}</span>
                     <button type="button" class="composer-reply-clear" data-action="clear-reply-target">Cancel</button>
                 </div>
                 <p class="composer-reply-text">${escapeHtml(activeReplyTarget.text || "Original message")}</p>
@@ -522,7 +522,7 @@ export function mountCommunityExperience({
         activeReplyTarget = {
             postId: post.id,
             authorId: post.authorId || "",
-            authorName: post.authorName || "HackLab Member",
+            authorName: post.authorName || "DHIVE Member",
             text: getReplyPreviewText(post)
         };
 
@@ -648,7 +648,7 @@ export function mountCommunityExperience({
         const replyMarkup = post.replyToPostId
             ? `
                 <div class="post-reply-context">
-                    <span class="post-reply-label">Replying to ${escapeHtml(post.replyToAuthorName || "HackLab Member")}</span>
+                    <span class="post-reply-label">Replying to ${escapeHtml(post.replyToAuthorName || "DHIVE Member")}</span>
                     <p class="post-reply-text">${escapeHtml(post.replyToText || "Original message")}</p>
                 </div>
             `
@@ -672,7 +672,7 @@ export function mountCommunityExperience({
                 <div class="post-author-row">
                     <img src="${escapeHtml(post.authorAvatar || "images/avatar.png")}" alt="${escapeHtml(post.authorName)}" class="post-avatar" />
                     <div class="author-heading">
-                        <h4 class="author-name">${escapeHtml(post.authorName || "HackLab Member")}</h4>
+                        <h4 class="author-name">${escapeHtml(post.authorName || "DHIVE Member")}</h4>
                         ${roleBadge}
                     </div>
                 </div>
@@ -756,7 +756,7 @@ export function mountCommunityExperience({
                 id: `reply-${post.id}`,
                 type: "reply",
                 timestamp: new Date(post.createdAt || 0).getTime(),
-                title: `${post.authorName || "A HackLab member"} replied to your post`,
+                title: `${post.authorName || "A DHIVE member"} replied to your post`,
                 meta: `${formatRelativeTime(post.createdAt)} - ${getNotificationSnippet(post.text || post.mediaLabel, "Open the community lane to read it.")}`
             }));
 
@@ -771,7 +771,7 @@ export function mountCommunityExperience({
                     id: `answer-${question.id}-${answer.id}`,
                     type: "answer",
                     timestamp: new Date(answer.createdAt || 0).getTime(),
-                    title: `${answer.authorName || "A HackLab member"} answered your doubt`,
+                    title: `${answer.authorName || "A DHIVE member"} answered your doubt`,
                     meta: `${formatRelativeTime(answer.createdAt)} - ${getNotificationSnippet(answer.text, question.title || "Open AskForge to review the answer.")}`
                 }));
         });
@@ -1152,7 +1152,7 @@ export function mountCommunityExperience({
             const createdPost = await createCommunityPost({
                 feed: "general",
                 authorId: user.uid,
-                authorName: getDisplayName(user, role === "teacher" ? "HackLab Teacher" : "HackLab Member"),
+                authorName: getDisplayName(user, role === "teacher" ? "DHIVE Teacher" : "DHIVE Member"),
                 authorRole: role === "teacher" ? "teacher" : "student",
                 authorAvatar: user.photoURL || "images/avatar.png",
                 text,
@@ -1281,7 +1281,7 @@ export function mountCommunityExperience({
             const nextQuestion = normalizeQuestion({
                 id: makeId("askforge-question"),
                 authorId: user.uid,
-                authorName: getDisplayName(user, role === "teacher" ? "HackLab Teacher" : "HackLab Member"),
+                authorName: getDisplayName(user, role === "teacher" ? "DHIVE Teacher" : "DHIVE Member"),
                 authorRole: role === "teacher" ? "teacher" : "student",
                 authorAvatar: user.photoURL || "images/avatar.png",
                 title,
@@ -1342,7 +1342,7 @@ export function mountCommunityExperience({
             const nextAnswer = normalizeAnswer({
                 id: makeId("askforge-answer"),
                 authorId: user.uid,
-                authorName: getDisplayName(user, role === "teacher" ? "HackLab Teacher" : "HackLab Member"),
+                authorName: getDisplayName(user, role === "teacher" ? "DHIVE Teacher" : "DHIVE Member"),
                 authorRole: role === "teacher" ? "teacher" : "student",
                 authorAvatar: user.photoURL || "images/avatar.png",
                 text,

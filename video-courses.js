@@ -44,7 +44,7 @@ function normalizeCourses(value) {
         .map((course, index) => ({
             id: course.id || `video-course-${index + 1}`,
             title: course.title || "Untitled course",
-            playlistLabel: course.playlistLabel || "HackLab Playlist",
+            playlistLabel: course.playlistLabel || "DHIVE Playlist",
             lessonCount: course.lessonCount || "New course",
             accessLabel: course.accessLabel || "FREE",
             description: course.description || "A teacher-curated video course will appear here.",
@@ -55,7 +55,7 @@ function normalizeCourses(value) {
             ctaLabel: course.ctaLabel || "Enroll for free",
             courseUrl: course.courseUrl || "course-player.html",
             playerEmbedUrl: course.playerEmbedUrl || "https://www.youtube.com/embed/ER9SspLe4Hg?si=psSOzWKeyWVhl3t9",
-            authorsLine: course.authorsLine || "By HackLab Mentors",
+            authorsLine: course.authorsLine || "By DHIVE Mentors",
             overviewParagraphs: Array.isArray(course.overviewParagraphs) ? course.overviewParagraphs : [],
             sections: normalizeCourseSections(course)
         }));
@@ -80,7 +80,7 @@ function renderCourseCard(course) {
             </div>
             <div class="card-info">
                 <div class="course-label-row">
-                    <span class="course-tag">${escapeHtml(course.playlistLabel || "HackLab Playlist")}</span>
+                    <span class="course-tag">${escapeHtml(course.playlistLabel || "DHIVE Playlist")}</span>
                     <span class="course-tag course-tag-muted">${escapeHtml(course.lessonCount || "New course")}</span>
                 </div>
                 <h3>${escapeHtml(course.title || "Untitled course")}</h3>

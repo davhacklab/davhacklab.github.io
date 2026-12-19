@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" >
+          <defs>
+            <radialGradient id="m-body" cx="36%" cy="26%" r="85%">
+              <stop offset="0" stop-color="#9cc7ff" />
+              <stop offset=".42" stop-color="#4a93ff" />
+              <stop offset="1" stop-color="#0a5cf5" />
+            </radialGradient>
+            <linearGradient id="m-arm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4a93ff" />
+              <stop offset="1" stop-color="#0b63ff" />
+            </linearGradient>
+          </defs>
+          <g class="m-float">
+            <g class="m-arms">
+              <ellipse class="m-arm m-arm--1" cx="34" cy="158" rx="28" ry="17" transform="rotate(-14 34 158)" fill="url(#m-arm)" />
+              <ellipse class="m-arm m-arm--2" cx="72" cy="172" rx="26" ry="20" fill="url(#m-arm)" />
+              <ellipse class="m-arm m-arm--3" cx="112" cy="177" rx="28" ry="21" fill="url(#m-arm)" />
+              <ellipse class="m-arm m-arm--4" cx="152" cy="172" rx="26" ry="20" fill="url(#m-arm)" />
+              <ellipse class="m-arm m-arm--5" cx="188" cy="158" rx="28" ry="17" transform="rotate(14 188 158)" fill="url(#m-arm)" />
+              <path d="M52 165c4-5 12-6 18-3M92 172c5-5 14-5 20-1M134 168c5-4 12-4 17 0" fill="none" stroke="#a8ccff" stroke-width="3" stroke-linecap="round" opacity=".55" />
+            </g>
+            <path class="m-body" d="M22 142C12 72 56 14 111 14c55 0 99 58 89 128-8 24-48 31-89 31s-81-7-89-31Z" fill="url(#m-body)" />
+            <path d="M48 84c8-34 36-54 66-58-24 14-42 38-48 74Z" fill="#c4dcff" opacity=".55" />
+            <path d="M172 38c28 28 32 82 20 108-16-24-24-64-20-108Z" fill="#0044cc" opacity=".5" />
+            <path d="M108 30c9-5 21 2 18 11-3 9-17 9-20 0-2-6 4-10 9-8" fill="none" stroke="#e1eeff" stroke-width="2.6" stroke-linecap="round" opacity=".85" />
+
+            <g class="m-eyes">
+              <g class="m-eye m-eye--l">
+                <path class="m-ball" d="M56 100C70 91 88 99 98 116c3 15-7 25-20 24-16-1-25-18-22-40Z" fill="#17171c" />
+                <circle class="m-glint" cx="80" cy="119" r="5.5" fill="#fff" />
+              </g>
+              <g class="m-eye m-eye--r">
+                <path class="m-ball" d="M168 100c-14-9-32-1-42 16-3 15 7 25 20 24 16-1 25-18 22-40Z" fill="#17171c" />
+                <circle class="m-glint" cx="144" cy="119" r="5.5" fill="#fff" />
+              </g>
+            </g>
+            
+            <path class="m-mouth m-mouth--grumpy" d="M103 150q9-9 18 0" fill="none" stroke="#17171c" stroke-width="3.6" stroke-linecap="round" />
+            
+            
+            
+          </g>
+        </svg>

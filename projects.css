@@ -1,11 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
 :root {
-    --panel: rgba(22, 16, 49, 0.66);
+    --panel: rgba(16, 33, 49, 0.66);
     --panel-line: rgba(255, 255, 255, 0.14);
     --text-soft: rgba(255, 255, 255, 0.72);
     --text-faint: rgba(255, 255, 255, 0.48);
-    --shadow: 0 24px 60px rgba(8, 5, 24, 0.35);
+    --shadow: 0 24px 60px rgba(5, 15, 24, 0.35);
 }
 
 * {
@@ -18,14 +18,14 @@ html,
 body {
     width: 100%;
     min-height: 100%;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
 }
 
 body {
     position: relative;
     background: url("images/dashboard.jpg") no-repeat center center fixed;
     background-size: cover;
-    color: #fff;
+    color: #ffffff;
     min-height: 100vh;
     overflow: hidden;
 }
@@ -35,9 +35,9 @@ body::before {
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(circle at 18% 16%, rgba(124, 58, 237, 0.2), transparent 30%),
-        radial-gradient(circle at 84% 18%, rgba(79, 209, 197, 0.12), transparent 22%),
-        linear-gradient(180deg, rgba(8, 6, 20, 0.12), rgba(8, 6, 20, 0.28));
+        radial-gradient(circle at 18% 16%, rgba(58, 150, 237, 0.2), transparent 30%),
+        radial-gradient(circle at 84% 18%, rgba(79, 146, 209, 0.12), transparent 22%),
+        linear-gradient(180deg, rgba(6, 13, 20, 0.12), rgba(6, 13, 20, 0.28));
     pointer-events: none;
 }
 
@@ -108,7 +108,7 @@ body::before {
     align-items: center;
     gap: 10px;
     padding: 10px 13px;
-    border-radius: 12px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.14);
     color: rgba(255, 255, 255, 0.82);
@@ -120,13 +120,13 @@ body::before {
 
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.13);
-    color: #fff;
+    color: #ffffff;
 }
 
 .nav-item.active {
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.45);
-    color: #fff;
+    color: #ffffff;
     font-weight: 600;
 }
 
@@ -163,7 +163,7 @@ body::before {
 
 .sidebar-doubt:hover {
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
 }
 
 .sidebar-doubt-icon,
@@ -194,9 +194,9 @@ body::before {
     gap: 10px;
     background: rgba(255, 255, 255, 0.06);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
-    color: #fff;
+    color: #ffffff;
     padding: 12px 16px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
@@ -206,7 +206,7 @@ body::before {
 
 .logout-btn:hover {
     background: rgba(255, 255, 255, 0.12);
-    border-color: #fff;
+    border-color: #ffffff;
 }
 
 .logout-btn-icon,
@@ -256,7 +256,7 @@ body::before {
 .center-column::-webkit-scrollbar-thumb,
 .right-sidebar::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .glass-panel {
@@ -272,9 +272,9 @@ body::before {
     grid-template-columns: minmax(0, 1.25fr) 280px;
     gap: 20px;
     padding: 28px;
-    border-radius: 30px;
+    border-radius: 4px;
     background:
-        linear-gradient(135deg, rgba(31, 22, 72, 0.95), rgba(91, 44, 191, 0.84) 56%, rgba(79, 209, 197, 0.18)),
+        linear-gradient(135deg, rgba(22, 48, 72, 0.95), rgba(44, 120, 191, 0.84) 56%, rgba(79, 146, 209, 0.18)),
         var(--panel);
 }
 
@@ -285,8 +285,8 @@ body::before {
 .card-status {
     font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .eyebrow,
@@ -321,7 +321,7 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 9px 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.14);
     font-size: 12px;
@@ -329,9 +329,9 @@ body::before {
 }
 
 .hero-pill-accent {
-    background: rgba(255, 209, 102, 0.18);
-    border-color: rgba(255, 209, 102, 0.36);
-    color: #fff2c5;
+    background: rgba(102, 181, 255, 0.18);
+    border-color: rgba(102, 181, 255, 0.36);
+    color: #c5e3ff;
 }
 
 .hero-stats {
@@ -344,7 +344,7 @@ body::before {
     flex-direction: column;
     gap: 4px;
     padding: 18px;
-    border-radius: 22px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -371,9 +371,9 @@ body::before {
     display: block;
     width: 100%;
     padding: 22px 24px;
-    border-radius: 28px;
+    border-radius: 4px;
     background:
-        linear-gradient(135deg, rgba(31, 22, 72, 0.9), rgba(91, 44, 191, 0.68) 58%, rgba(79, 209, 197, 0.12)),
+        linear-gradient(135deg, rgba(22, 48, 72, 0.9), rgba(44, 120, 191, 0.68) 58%, rgba(79, 146, 209, 0.12)),
         var(--panel);
 }
 
@@ -402,10 +402,10 @@ body::before {
 .upload-toggle-btn {
     min-height: 42px;
     padding: 0 16px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #ffffff;
     font: inherit;
     font-size: 12px;
     font-weight: 800;
@@ -434,7 +434,7 @@ body::before {
 .selected-collaborators-panel {
     margin-bottom: 18px;
     padding: 16px;
-    border-radius: 22px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -466,8 +466,8 @@ body::before {
 .selected-collab-chip {
     justify-content: flex-start;
     padding: 8px 10px 8px 8px;
-    border-radius: 999px;
-    background: rgba(10, 8, 28, 0.34);
+    border-radius: 4px;
+    background: rgba(8, 18, 28, 0.34);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -487,10 +487,10 @@ body::before {
 .selected-collab-chip button {
     min-height: 34px;
     padding: 0 12px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+    color: #ffffff;
     font: inherit;
     font-size: 11px;
     font-weight: 700;
@@ -508,7 +508,7 @@ body::before {
     flex-direction: column;
     gap: 9px;
     padding: 14px;
-    border-radius: 20px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -516,8 +516,8 @@ body::before {
 .upload-field > span {
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: rgba(255, 255, 255, 0.56);
 }
 
@@ -526,9 +526,9 @@ body::before {
 .upload-field > select {
     width: 100%;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 16px;
-    background: rgba(10, 8, 28, 0.32);
-    color: #fff;
+    border-radius: 4px;
+    background: rgba(8, 18, 28, 0.32);
+    color: #ffffff;
     font: inherit;
     outline: none;
     padding: 14px 16px;
@@ -542,7 +542,7 @@ body::before {
 .upload-field > input:focus,
 .upload-field > textarea:focus,
 .upload-field > select:focus {
-    border-color: rgba(167, 139, 250, 0.42);
+    border-color: rgba(139, 196, 250, 0.42);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -583,7 +583,7 @@ body::before {
     justify-content: center;
     min-height: 50px;
     padding: 0 20px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.78);
@@ -600,14 +600,14 @@ body::before {
 }
 
 .upload-lane-option input:checked + span {
-    background: linear-gradient(180deg, rgba(144, 110, 255, 0.34), rgba(112, 80, 241, 0.24));
-    border-color: rgba(210, 196, 255, 0.45);
-    color: #fff;
+    background: linear-gradient(180deg, rgba(110, 185, 255, 0.34), rgba(80, 163, 241, 0.24));
+    border-color: rgba(196, 226, 255, 0.45);
+    color: #ffffff;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .upload-lane-option.is-custom span {
-    border-color: rgba(167, 139, 250, 0.26);
+    border-color: rgba(139, 196, 250, 0.26);
 }
 
 .upload-lane-tools {
@@ -621,7 +621,7 @@ body::before {
 .upload-lane-save {
     min-height: 40px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.07);
     color: rgba(255, 255, 255, 0.88);
@@ -653,17 +653,17 @@ body::before {
     min-width: 180px;
     min-height: 40px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    background: rgba(10, 8, 28, 0.3);
-    color: #fff;
+    background: rgba(8, 18, 28, 0.3);
+    color: #ffffff;
     font: inherit;
     font-size: 12.5px;
     outline: none;
 }
 
 .upload-lane-custom input:focus {
-    border-color: rgba(167, 139, 250, 0.42);
+    border-color: rgba(139, 196, 250, 0.42);
     background: rgba(255, 255, 255, 0.08);
 }
 
@@ -677,10 +677,10 @@ body::before {
 .upload-submit-btn {
     min-height: 50px;
     padding: 0 20px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: none;
-    background: #fff;
-    color: #5b3cc4;
+    background: #ffffff;
+    color: #3a82c6;
     font: inherit;
     font-size: 13px;
     font-weight: 800;
@@ -694,7 +694,7 @@ body::before {
 }
 
 .upload-message.success {
-    color: #bff7f1;
+    color: #bfdcf7;
 }
 
 .upload-message.error {
@@ -707,14 +707,14 @@ body::before {
     gap: 14px;
     min-height: 48px;
     padding: 8px 12px;
-    border-radius: 18px;
+    border-radius: 4px;
     background:
         linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
-        rgba(38, 22, 92, 0.72);
+        rgba(22, 58, 92, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.16);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 18px 36px rgba(10, 8, 28, 0.16);
+    box-shadow: 0 18px 36px rgba(8, 18, 28, 0.16);
     transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -723,9 +723,9 @@ body::before {
 }
 
 .search-bar:focus-within {
-    border-color: rgba(167, 139, 250, 0.44);
+    border-color: rgba(139, 196, 250, 0.44);
     transform: translateY(-1px);
-    box-shadow: 0 24px 42px rgba(10, 8, 28, 0.22);
+    box-shadow: 0 24px 42px rgba(8, 18, 28, 0.22);
 }
 
 .search-icon {
@@ -735,8 +735,8 @@ body::before {
     width: 28px;
     height: 28px;
     flex-shrink: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(255, 255, 255, 0.08));
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(58, 150, 237, 0.24), rgba(255, 255, 255, 0.08));
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: rgba(255, 255, 255, 0.68);
 }
@@ -751,7 +751,7 @@ body::before {
     background: transparent;
     border: none;
     outline: none;
-    color: #fff;
+    color: #ffffff;
     font-size: 12.5px;
     font-family: inherit;
     font-weight: 600;
@@ -774,12 +774,12 @@ body::before {
     min-height: 48px;
     min-width: 88px;
     padding: 8px 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04)),
-        rgba(38, 22, 92, 0.58);
+        rgba(22, 58, 92, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 18px 34px rgba(10, 8, 28, 0.14);
+    box-shadow: 0 18px 34px rgba(8, 18, 28, 0.14);
     font-size: 12px;
     font-weight: 700;
     color: rgba(255, 255, 255, 0.8);
@@ -791,16 +791,16 @@ body::before {
 .filter-pill:hover {
     transform: translateY(-1px);
     border-color: rgba(255, 255, 255, 0.24);
-    color: #fff;
+    color: #ffffff;
 }
 
 .filter-pill.active {
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(167, 139, 250, 0.14)),
-        rgba(58, 38, 132, 0.82);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(139, 196, 250, 0.14)),
+        rgba(38, 87, 132, 0.82);
     border-color: rgba(255, 255, 255, 0.28);
-    color: #fff;
-    box-shadow: 0 20px 40px rgba(91, 60, 196, 0.22);
+    color: #ffffff;
+    box-shadow: 0 20px 40px rgba(58, 130, 198, 0.22);
 }
 
 .featured-project {
@@ -809,10 +809,10 @@ body::before {
     grid-template-columns: minmax(0, 1fr) 290px;
     gap: 22px;
     padding: 28px;
-    border-radius: 30px;
+    border-radius: 4px;
     overflow: hidden;
     background:
-        linear-gradient(140deg, rgba(31, 22, 72, 0.92), rgba(52, 29, 124, 0.88) 62%, rgba(91, 60, 196, 0.72)),
+        linear-gradient(140deg, rgba(22, 48, 72, 0.92), rgba(29, 78, 124, 0.88) 62%, rgba(58, 130, 198, 0.72)),
         var(--panel);
 }
 
@@ -824,7 +824,7 @@ body::before {
     width: 240px;
     height: 240px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(167, 139, 250, 0.3), transparent 68%);
+    background: radial-gradient(circle, rgba(139, 196, 250, 0.3), transparent 68%);
     pointer-events: none;
 }
 
@@ -883,7 +883,7 @@ body::before {
     flex-direction: column;
     gap: 4px;
     padding: 14px 16px;
-    border-radius: 20px;
+    border-radius: 4px;
     background:
         linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
         rgba(255, 255, 255, 0.04);
@@ -894,8 +894,8 @@ body::before {
 .featured-meta-label {
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: rgba(255, 255, 255, 0.54);
 }
 
@@ -903,7 +903,7 @@ body::before {
     font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: #ffffff;
 }
 
 .projects-grid {
@@ -913,8 +913,8 @@ body::before {
 }
 
 .project-card {
-    border-radius: 22px;
-    background: rgba(22, 16, 49, 0.78);
+    border-radius: 4px;
+    background: rgba(16, 33, 49, 0.78);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
     border: 1px solid rgba(255, 255, 255, 0.12);
@@ -949,13 +949,13 @@ body::before {
     display: inline-flex;
     align-items: center;
     padding: 7px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
 }
 
 .card-tag {
-    background: rgba(79, 209, 197, 0.12);
-    border: 1px solid rgba(79, 209, 197, 0.22);
-    color: #bff7f1;
+    background: rgba(79, 146, 209, 0.12);
+    border: 1px solid rgba(79, 146, 209, 0.22);
+    color: #bfdcf7;
 }
 
 .card-status {
@@ -985,12 +985,12 @@ body::before {
     margin-bottom: 12px;
     font-size: 12px;
     font-weight: 700;
-    color: rgba(190, 228, 255, 0.92);
+    color: rgba(190, 224, 255, 0.92);
     text-decoration: none;
 }
 
 .project-link-anchor:hover {
-    color: #fff;
+    color: #ffffff;
 }
 
 .project-link-anchor::before {
@@ -998,8 +998,8 @@ body::before {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #7dd3fc;
-    box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.14);
+    background: #7dbffc;
+    box-shadow: 0 0 0 4px rgba(125, 191, 252, 0.14);
 }
 
 .project-details {
@@ -1014,7 +1014,7 @@ body::before {
     cursor: pointer;
     font-size: 11.5px;
     font-weight: 700;
-    color: #d6cbff;
+    color: #cbe6ff;
     user-select: none;
 }
 
@@ -1032,7 +1032,7 @@ body::before {
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
+    color: #ffffff;
     font-size: 12px;
     line-height: 1;
 }
@@ -1080,11 +1080,11 @@ body::before {
 }
 
 .checkout-btn {
-    background: #fff;
-    color: #5b3cc4;
+    background: #ffffff;
+    color: #3a82c6;
     border: none;
     padding: 8px 15px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 11.5px;
     font-weight: 700;
     cursor: pointer;
@@ -1100,7 +1100,7 @@ body::before {
 .project-delete-btn {
     min-height: 36px;
     padding: 0 14px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 157, 122, 0.32);
     background: rgba(255, 157, 122, 0.12);
     color: #ffd4c6;
@@ -1117,7 +1117,7 @@ body::before {
     gap: 18px;
     overflow-y: auto;
     border-left: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(30, 10, 80, 0.16);
+    background: rgba(13, 46, 77, 0.16);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
@@ -1139,22 +1139,22 @@ body::before {
     height: 18px;
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.86);
-    box-shadow: inset 0 0 0 4px rgba(124, 58, 237, 0.5);
+    box-shadow: inset 0 0 0 4px rgba(58, 150, 237, 0.5);
 }
 
 .right-search {
-    border-radius: 20px;
+    border-radius: 4px;
 }
 
 .progress-widget,
 .action-item {
-    background: rgba(22, 16, 49, 0.72);
+    background: rgba(16, 33, 49, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: var(--shadow);
 }
 
 .progress-widget {
-    border-radius: 24px;
+    border-radius: 4px;
     padding: 20px;
 }
 
@@ -1170,7 +1170,7 @@ body::before {
     justify-content: space-between;
     gap: 12px;
     padding: 12px 14px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1191,11 +1191,11 @@ body::before {
     align-items: center;
     gap: 14px;
     padding: 18px 18px;
-    border-radius: 22px;
+    border-radius: 4px;
     text-decoration: none;
-    color: #fff;
+    color: #ffffff;
     transition: transform 0.2s ease, border-color 0.2s ease;
-    background: rgba(22, 16, 49, 0.72);
+    background: rgba(16, 33, 49, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: var(--shadow);
 }
@@ -1212,10 +1212,10 @@ body::before {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(56, 189, 248, 0.12));
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(58, 150, 237, 0.22), rgba(56, 155, 248, 0.12));
     border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #f3eeff;
+    color: #eef7ff;
 }
 
 .action-icon svg {
@@ -1249,7 +1249,7 @@ body::before {
     min-width: 34px;
     height: 34px;
     padding: 0 10px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 11px;
@@ -1264,8 +1264,8 @@ body::before {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: #6a4bff;
-    color: #fff;
+    background: #4ba8ff;
+    color: #ffffff;
     flex-shrink: 0;
 }
 
@@ -1299,8 +1299,8 @@ body::before {
 
 .action-item-view.is-active {
     background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(167, 139, 250, 0.14)),
-        rgba(22, 16, 49, 0.82);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(139, 196, 250, 0.14)),
+        rgba(16, 33, 49, 0.82);
     border-color: rgba(255, 255, 255, 0.2);
 }
 
@@ -1311,8 +1311,8 @@ body::before {
 
 .action-item-highlight {
     background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(167, 139, 250, 0.14)),
-        rgba(22, 16, 49, 0.78);
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(139, 196, 250, 0.14)),
+        rgba(16, 33, 49, 0.78);
     border-color: rgba(255, 255, 255, 0.18);
 }
 
@@ -1320,7 +1320,7 @@ body::before {
     width: fit-content;
     min-height: 32px;
     padding: 0 12px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: rgba(255, 255, 255, 0.06);
     color: rgba(255, 255, 255, 0.88);
@@ -1337,9 +1337,9 @@ body::before {
 }
 
 .project-save-btn.is-saved {
-    background: rgba(167, 139, 250, 0.18);
-    border-color: rgba(210, 196, 255, 0.28);
-    color: #fff;
+    background: rgba(139, 196, 250, 0.18);
+    border-color: rgba(196, 226, 255, 0.28);
+    color: #ffffff;
 }
 
 .collab-widget[hidden] {
@@ -1347,7 +1347,7 @@ body::before {
 }
 
 .collab-widget {
-    border-radius: 24px;
+    border-radius: 4px;
     padding: 20px;
 }
 
@@ -1377,7 +1377,7 @@ body::before {
 .collab-availability-toggle {
     flex-shrink: 0;
     padding: 8px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
     font-size: 11px;
@@ -1407,7 +1407,7 @@ body::before {
     width: 46px;
     height: 26px;
     padding: 3px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.18);
     transition: background 0.2s ease, border-color 0.2s ease;
@@ -1418,13 +1418,13 @@ body::before {
     height: 18px;
     border-radius: 50%;
     background: #ffffff;
-    box-shadow: 0 6px 14px rgba(8, 5, 24, 0.24);
+    box-shadow: 0 6px 14px rgba(5, 15, 24, 0.24);
     transition: transform 0.2s ease;
 }
 
 .collab-switch input:checked + .collab-switch-track {
-    background: rgba(79, 209, 197, 0.26);
-    border-color: rgba(79, 209, 197, 0.36);
+    background: rgba(79, 146, 209, 0.26);
+    border-color: rgba(79, 146, 209, 0.36);
 }
 
 .collab-switch input:checked + .collab-switch-track .collab-switch-knob {
@@ -1443,7 +1443,7 @@ body::before {
     gap: 10px;
     min-height: 48px;
     padding: 8px 12px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -1453,7 +1453,7 @@ body::before {
     background: transparent;
     border: none;
     outline: none;
-    color: #fff;
+    color: #ffffff;
     font: inherit;
     font-size: 12.5px;
     font-weight: 600;
@@ -1476,7 +1476,7 @@ body::before {
     align-items: center;
     gap: 12px;
     padding: 14px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -1497,16 +1497,16 @@ body::before {
     margin-top: 6px;
     font-size: 11px;
     font-weight: 700;
-    color: rgba(191, 247, 241, 0.88);
+    color: rgba(191, 220, 247, 0.88);
 }
 
 .collab-request-btn {
     min-height: 42px;
     padding: 0 16px;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.16);
-    background: #fff;
-    color: #6a4bff;
+    background: #ffffff;
+    color: #4ba8ff;
     font: inherit;
     font-size: 12px;
     font-weight: 800;
@@ -1521,24 +1521,24 @@ body::before {
 
 .collab-request-btn.is-requested {
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #ffffff;
 }
 
 .collab-request-btn.is-accepted {
-    background: rgba(79, 209, 197, 0.16);
-    border-color: rgba(79, 209, 197, 0.28);
-    color: #d8fffb;
+    background: rgba(79, 146, 209, 0.16);
+    border-color: rgba(79, 146, 209, 0.28);
+    color: #d8ecff;
 }
 
 .collab-request-btn.is-added {
-    background: rgba(255, 209, 102, 0.18);
-    border-color: rgba(255, 209, 102, 0.28);
-    color: #fff2c5;
+    background: rgba(102, 181, 255, 0.18);
+    border-color: rgba(102, 181, 255, 0.28);
+    color: #c5e3ff;
 }
 
 .collab-empty {
     padding: 16px;
-    border-radius: 18px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 12px;
