@@ -51,7 +51,7 @@ let bootstrapPollingActive = false;
 const contentWatchers = new Map();
 const inflightGetRequests = new Map();
 let contentWatcherNotifyFrame = null;
-const FILE_MODE_API_MESSAGE = "HackLab API is disabled in file mode. Run npm.cmd start and open http://127.0.0.1:3000/ for live data.";
+const FILE_MODE_API_MESSAGE = "DHIVE API is disabled in file mode. Run npm.cmd start and open http://127.0.0.1:3000/ for live data.";
 const LOCAL_COLLAB_DIRECTORY_STORAGE_KEY = "hacklab.collaboration.directory.cache";
 const FIREBASE_COLLECTIONS = {
     community: "portalCommunity",
@@ -367,7 +367,7 @@ async function readFirebaseValue(path) {
 async function writeFirebaseValue(path, value) {
     const normalizedPath = String(path || "").replace(/^\/+/, "");
     if (normalizedPath === "users" || normalizedPath.startsWith("users/")) {
-        console.warn("HackLab no longer writes to Firebase users/; use Astra or studentProfiles instead.");
+        console.warn("DHIVE no longer writes to Firebase users/; use Astra or studentProfiles instead.");
         return cloneData(value);
     }
 
@@ -420,20 +420,20 @@ function watchFirebaseValue(path, fallbackValue, callback) {
 }
 
 
-export function getDisplayName(user, fallback = "HackLab Member") {
+export function getDisplayName(user, fallback = "DHIVE Member") {
     if (!user) {
         if (typeof window !== "undefined") {
             const cached = window.localStorage?.getItem("hacklab.userDisplayName");
-            if (cached && cached !== "HackLab Student" && cached !== "HackLab Member") return cached;
+            if (cached && cached !== "HackLab Student" && !["HackLab Member", "DHIVE Member"].includes(cached)) return cached;
         }
         return fallback;
     }
-    if (user.displayName && user.displayName !== "HackLab Student" && user.displayName !== "HackLab Member") {
+    if (user.displayName && user.displayName !== "HackLab Student" && !["HackLab Member", "DHIVE Member"].includes(user.displayName)) {
         return user.displayName;
     }
     if (typeof window !== "undefined") {
         const cached = window.localStorage?.getItem("hacklab.userDisplayName");
-        if (cached && cached !== "HackLab Student" && cached !== "HackLab Member") return cached;
+        if (cached && cached !== "HackLab Student" && !["HackLab Member", "DHIVE Member"].includes(cached)) return cached;
     }
     if (user.email) {
         const username = user.email.split("@")[0];
@@ -1045,7 +1045,7 @@ function normalizeCommunityPost(post, feed = "general") {
         id: post.id || createClientId("community"),
         feed: post.feed || feed,
         authorId: post.authorId || "anonymous",
-        authorName: post.authorName || "HackLab Member",
+        authorName: post.authorName || "DHIVE Member",
         authorRole,
         authorAvatar: post.authorAvatar || "images/avatar.png",
         text: post.text || "",
@@ -1070,11 +1070,11 @@ function normalizeCollaborationRequest(request = {}) {
     return {
         id: request.id || createClientId("collab"),
         fromUserId: request.fromUserId || "",
-        fromUserName: request.fromUserName || "HackLab Member",
+        fromUserName: request.fromUserName || "DHIVE Member",
         fromUserEmail: request.fromUserEmail || "",
         fromUserAvatar: request.fromUserAvatar || "images/avatar.png",
         toUserId: request.toUserId || "",
-        toUserName: request.toUserName || "HackLab Member",
+        toUserName: request.toUserName || "DHIVE Member",
         toUserEmail: request.toUserEmail || "",
         toUserAvatar: request.toUserAvatar || "images/avatar.png",
         lane: request.lane || "",
@@ -1088,7 +1088,7 @@ function normalizeCollaborationRequest(request = {}) {
 function normalizeCollaborationContact(contact = {}) {
     return {
         userId: contact.userId || "",
-        name: contact.name || "HackLab Member",
+        name: contact.name || "DHIVE Member",
         email: contact.email || "",
         avatar: contact.avatar || "images/avatar.png",
         role: contact.role || "student",
@@ -1098,7 +1098,7 @@ function normalizeCollaborationContact(contact = {}) {
 
 function normalizeCollaborationProfile(profile = {}) {
     return {
-        name: profile.name || "HackLab Member",
+        name: profile.name || "DHIVE Member",
         email: profile.email || "",
         avatar: profile.avatar || "images/avatar.png",
         role: profile.role || "student"
@@ -1675,7 +1675,7 @@ export async function loadCollaborationState(userId, fallbackValue = { userId, i
 
             const baseState = normalizeCollaborationState(savedState || fallbackValue, userId);
             const normalizedProfile = normalizeCollaborationProfile({
-                name: baseState.profile?.name && baseState.profile.name !== "HackLab Member"
+                name: baseState.profile?.name && !["HackLab Member", "DHIVE Member"].includes(baseState.profile.name)
                     ? baseState.profile.name
                     : (authUser ? getDisplayName(authUser, baseState.profile?.name) : baseState.profile?.name),
                 email: baseState.profile?.email || authUser?.email || "",

@@ -1464,7 +1464,7 @@ function renderHeroBanner() {
         heroMeta.innerHTML = `
             <span class="banner-meta-chip">${escapeHtml(formatCompactDate(nextEvent.date) || "Date TBA")}</span>
             <span class="banner-meta-chip">${escapeHtml(nextEvent.timeRange || "Time TBA")}</span>
-            <span class="banner-meta-chip">${escapeHtml(nextEvent.mentor || "HackLab Teacher")}</span>
+            <span class="banner-meta-chip">${escapeHtml(nextEvent.mentor || "DHIVE Teacher")}</span>
         `;
     }
     if (heroPrimaryBtn) {
@@ -1565,7 +1565,7 @@ function renderSchedules() {
                 </div>
                 <p class="schedule-summary">${escapeHtml(eventItem.summary || "Session details will appear here.")}</p>
                 <div class="schedule-item-meta">
-                    <span>${escapeHtml(eventItem.mentor || "HackLab Teacher")}</span>
+                    <span>${escapeHtml(eventItem.mentor || "DHIVE Teacher")}</span>
                     <span>${escapeHtml(formatEventDate(eventItem.date, eventItem.timeRange) || "Schedule pending")}</span>
                 </div>
                 <div class="schedule-item-actions">
@@ -1708,13 +1708,13 @@ function renderCollaborationPanel() {
             <article class="collab-inbox-item" data-collab-request-id="${escapeHtml(request.id)}">
                 <div class="collab-inbox-copy">
                     <div class="collab-inbox-user">
-                        <img src="${escapeHtml(request.fromUserAvatar || "images/avatar.png")}" alt="${escapeHtml(request.fromUserName || "HackLab Member")}" />
+                        <img src="${escapeHtml(request.fromUserAvatar || "images/avatar.png")}" alt="${escapeHtml(request.fromUserName || "DHIVE Member")}" />
                         <div>
-                            <strong>${escapeHtml(request.fromUserName || "HackLab Member")}</strong>
+                            <strong>${escapeHtml(request.fromUserName || "DHIVE Member")}</strong>
                             <span>${escapeHtml(request.fromUserEmail || request.lane || "Project collaboration")}</span>
                         </div>
                     </div>
-                    <p>${escapeHtml(request.note || `${request.fromUserName || "A HackLab member"} wants to collaborate with you.`)}</p>
+                    <p>${escapeHtml(request.note || `${request.fromUserName || "A DHIVE member"} wants to collaborate with you.`)}</p>
                 </div>
                 <button type="button" class="collab-accept-btn" data-collab-accept="${escapeHtml(request.id)}">
                     Accept
@@ -1742,7 +1742,7 @@ function renderCollaborationPanel() {
                 <span class="collab-network-chip">
                     <img src="${escapeHtml(contact.avatar || "images/avatar.png")}" alt="${escapeHtml(contact.name || "Collaborator")}" />
                     <span class="collab-network-copy">
-                        <span>${escapeHtml(contact.name || "HackLab Collaborator")}</span>
+                        <span>${escapeHtml(contact.name || "DHIVE Collaborator")}</span>
                         <span class="collab-network-email">${escapeHtml(contact.email || "Email hidden")}</span>
                     </span>
                 </span>

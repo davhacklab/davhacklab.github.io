@@ -10,7 +10,7 @@ html,
 body {
   width: 100%;
   height: 100%;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   letter-spacing: -0.4px;
   overflow: hidden;
 }
@@ -18,7 +18,7 @@ body {
 body {
   background: url("images/dashboard.jpg") no-repeat center center fixed;
   background-size: cover;
-  color: #fff;
+  color: #ffffff;
   min-height: 100vh;
 }
 
@@ -90,7 +90,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 10px 13px;
-  border-radius: 12px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.8);
@@ -102,13 +102,13 @@ body {
 
 .nav-item:hover {
   background: rgba(255, 255, 255, 0.13);
-  color: #fff;
+  color: #ffffff;
 }
 
 .nav-item.active {
   background: rgba(255, 255, 255, 0.2);
   border: 1.5px solid rgba(255, 255, 255, 0.45);
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
 }
 
@@ -145,7 +145,7 @@ body {
 
 .sidebar-doubt:hover {
   background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  color: #ffffff;
 }
 
 .sidebar-doubt-icon,
@@ -177,19 +177,19 @@ body {
   gap: 10px;
   background: rgba(255, 255, 255, 0.06);
   border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: #fff;
+  color: #ffffff;
   padding: 12px 16px;
-  border-radius: 50px;
+  border-radius: 4px;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   transition: all 0.2s;
 }
 
 .logout-btn:hover {
   background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
+  border-color: #ffffff;
 }
 
 .logout-btn-icon,
@@ -242,7 +242,7 @@ body {
 .page-title {
   font-size: 21px;
   font-weight: 700;
-  color: #fff;
+  color: #ffffff;
   letter-spacing: -0.7px;
 }
 
@@ -267,11 +267,11 @@ body {
 
 /* Shared Glass Panel Style */
 .glass-panel {
-  background: rgba(86, 61, 190, 0.5); /* Purple frosted glass */
+  background: rgba(56, 128, 195, 0.5); /* Purple frosted glass */
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 20px;
+  border-radius: 4px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
@@ -294,7 +294,7 @@ body {
 .video-container iframe {
   width: 100%;
   height: 100%;
-  border-radius: 20px; /* Applies to inner iframe */
+  border-radius: 4px; /* Applies to inner iframe */
 }
 
 .assignment-stage {
@@ -305,10 +305,10 @@ body {
   background:
     radial-gradient(
       circle at top left,
-      rgba(255, 209, 102, 0.18),
+      rgba(102, 181, 255, 0.18),
       transparent 28%
     ),
-    linear-gradient(145deg, rgba(22, 16, 49, 0.96), rgba(32, 23, 70, 0.94));
+    linear-gradient(145deg, rgba(16, 33, 49, 0.96), rgba(23, 47, 70, 0.94));
 }
 
 .assignment-stage[hidden] {
@@ -317,7 +317,7 @@ body {
 
 .assignment-stage-inner {
   width: 100%;
-  border-radius: 24px;
+  border-radius: 4px;
   padding: 28px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -330,10 +330,10 @@ body {
   justify-content: center;
   min-height: 34px;
   padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(255, 209, 102, 0.18);
-  border: 1px solid rgba(255, 209, 102, 0.28);
-  color: #fff2c5;
+  border-radius: 4px;
+  background: rgba(102, 181, 255, 0.18);
+  border: 1px solid rgba(102, 181, 255, 0.28);
+  color: #c5e3ff;
   font-size: 12px;
   font-weight: 700;
 }
@@ -363,7 +363,7 @@ body {
   display: inline-flex;
   align-items: center;
   padding: 8px 12px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 12px;
@@ -383,10 +383,10 @@ body {
 .assignment-review-note {
   margin-top: 16px;
   padding: 14px 16px;
-  border-radius: 16px;
-  background: rgba(79, 209, 197, 0.12);
-  border: 1px solid rgba(79, 209, 197, 0.2);
-  color: #d9fffb;
+  border-radius: 4px;
+  background: rgba(79, 146, 209, 0.12);
+  border: 1px solid rgba(79, 146, 209, 0.2);
+  color: #d9edff;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -398,7 +398,7 @@ body {
 .assignment-submission-panel {
   margin-top: 24px;
   padding: 18px;
-  border-radius: 20px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   display: grid;
@@ -414,17 +414,17 @@ body {
   font-size: 12px;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.82);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .assignment-submission-field input {
   width: 100%;
   padding: 13px 14px;
-  border-radius: 14px;
+  border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(9, 8, 24, 0.32);
-  color: #fff;
+  background: rgba(8, 16, 24, 0.32);
+  color: #ffffff;
   font: inherit;
 }
 
@@ -434,8 +434,8 @@ body {
 
 .assignment-submission-field input:focus {
   outline: none;
-  border-color: rgba(255, 209, 102, 0.42);
-  box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.1);
+  border-color: rgba(102, 181, 255, 0.42);
+  box-shadow: 0 0 0 3px rgba(102, 181, 255, 0.1);
 }
 
 .assignment-submission-field input:disabled {
@@ -464,7 +464,7 @@ body {
 }
 
 .assignment-submission-feedback[data-state="success"] {
-  color: #b8fff0;
+  color: #b8ddff;
 }
 
 .assignment-submission-feedback[data-state="error"] {
@@ -472,10 +472,10 @@ body {
 }
 
 .assignment-submit-btn {
-  border: 1px solid rgba(255, 209, 102, 0.24);
-  background: rgba(255, 209, 102, 0.14);
-  color: #fff2c5;
-  border-radius: 14px;
+  border: 1px solid rgba(102, 181, 255, 0.24);
+  background: rgba(102, 181, 255, 0.14);
+  color: #c5e3ff;
+  border-radius: 4px;
   padding: 11px 16px;
   font: inherit;
   font-size: 12px;
@@ -485,7 +485,7 @@ body {
 }
 
 .assignment-submit-btn:hover {
-  background: rgba(255, 209, 102, 0.22);
+  background: rgba(102, 181, 255, 0.22);
 }
 
 .assignment-submit-btn:disabled {
@@ -496,7 +496,7 @@ body {
 /* Tabs */
 .tabs-container {
   display: flex;
-  border-radius: 50px;
+  border-radius: 4px;
   padding: 0;
   overflow: hidden;
 }
@@ -507,7 +507,7 @@ body {
   padding: 14px 0;
   font-size: 14px;
   font-weight: 500;
-  color: #fff;
+  color: #ffffff;
   text-decoration: none;
   border-right: 1px solid rgba(255, 255, 255, 0.15);
   border: none;
@@ -549,8 +549,8 @@ body {
 .video-meta-kicker {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: rgba(255, 255, 255, 0.58);
   margin-bottom: 6px;
 }
@@ -567,7 +567,7 @@ body {
   justify-content: center;
   min-height: 38px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 12px;
@@ -587,10 +587,10 @@ body {
 .content-complete-btn {
   min-height: 38px;
   padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 209, 102, 0.3);
-  background: rgba(255, 209, 102, 0.18);
-  color: #fff2c5;
+  border-radius: 4px;
+  border: 1px solid rgba(102, 181, 255, 0.3);
+  background: rgba(102, 181, 255, 0.18);
+  color: #c5e3ff;
   font: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -598,7 +598,7 @@ body {
 }
 
 .content-complete-btn:hover {
-  background: rgba(255, 209, 102, 0.24);
+  background: rgba(102, 181, 255, 0.24);
 }
 
 /* Course Info */
@@ -662,13 +662,13 @@ body {
 }
 
 .s-tab.active {
-  color: #fff;
+  color: #ffffff;
   font-weight: 600;
-  border-bottom-color: #fff;
+  border-bottom-color: #ffffff;
 }
 
 .s-tab:hover {
-  color: #fff;
+  color: #ffffff;
   background: rgba(255, 255, 255, 0.04);
 }
 
@@ -732,7 +732,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 4px;
-  color: #fff;
+  color: #ffffff;
 }
 
 .sh-info span {
@@ -770,7 +770,7 @@ body {
 .content-item-button {
   width: 100%;
   padding: 12px;
-  border-radius: 14px;
+  border-radius: 4px;
   border: 1px solid transparent;
   background: transparent;
   color: inherit;
@@ -792,8 +792,8 @@ body {
 }
 
 .content-item-button.assignment-item {
-  background: rgba(255, 209, 102, 0.08);
-  border-color: rgba(255, 209, 102, 0.16);
+  background: rgba(102, 181, 255, 0.08);
+  border-color: rgba(102, 181, 255, 0.16);
 }
 
 .item-cb {
@@ -810,8 +810,8 @@ body {
 }
 
 .item-cb:checked {
-  background: #fff;
-  border-color: #fff;
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 .item-details {
@@ -842,14 +842,14 @@ body {
   min-width: 52px;
   min-height: 28px;
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.76);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -860,9 +860,9 @@ body {
 }
 
 .lesson-status-pill.assignment {
-  background: rgba(255, 209, 102, 0.18);
-  border-color: rgba(255, 209, 102, 0.28);
-  color: #fff2c5;
+  background: rgba(102, 181, 255, 0.18);
+  border-color: rgba(102, 181, 255, 0.28);
+  color: #c5e3ff;
 }
 
 .content-empty {
@@ -899,21 +899,21 @@ body {
   align-items: center;
   min-height: 28px;
   padding: 0 12px;
-  border-radius: 999px;
-  background: rgba(79, 209, 197, 0.14);
-  border: 1px solid rgba(79, 209, 197, 0.24);
-  color: #d7fffb;
+  border-radius: 4px;
+  background: rgba(79, 146, 209, 0.14);
+  border: 1px solid rgba(79, 146, 209, 0.24);
+  color: #d7ecff;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .ai-summary-refresh {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
   color: rgba(255, 255, 255, 0.86);
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 8px 12px;
   font: inherit;
   font-size: 11px;
@@ -957,10 +957,10 @@ body {
 }
 
 .ai-summary-action-btn {
-  border: 1px solid rgba(255, 209, 102, 0.28);
-  background: rgba(255, 209, 102, 0.14);
-  color: #fff2c5;
-  border-radius: 999px;
+  border: 1px solid rgba(102, 181, 255, 0.28);
+  background: rgba(102, 181, 255, 0.14);
+  color: #c5e3ff;
+  border-radius: 4px;
   padding: 10px 14px;
   font: inherit;
   font-size: 12px;
@@ -969,7 +969,7 @@ body {
 }
 
 .ai-summary-action-btn:hover {
-  background: rgba(255, 209, 102, 0.22);
+  background: rgba(102, 181, 255, 0.22);
 }
 
 .panel-placeholder {

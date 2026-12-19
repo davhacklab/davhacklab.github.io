@@ -330,7 +330,8 @@ class JsonStore {
     }
 
     async init() {
-        await fsPromises.mkdir(path.dirname(this.filePath), { recursive: true });
+        // read-only hosting cannot create the folder or file; the store then lives in memory
+        await fsPromises.mkdir(path.dirname(this.filePath), { recursive: true }).catch(() => {});
         await this.ensureData();
     }
 
@@ -348,7 +349,7 @@ class JsonStore {
             }
         } else {
             this.data = buildInitialState();
-            await this.persist();
+            await this.persist().catch((error) => console.warn("Local store is in memory only:", error.message));
         }
 
         this.data.content ||= {};

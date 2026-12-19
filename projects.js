@@ -352,7 +352,7 @@ function restoreProjectDraft() {
             if (!collaborator?.id) return;
             selectedCollaborators.set(collaborator.id, {
                 id: collaborator.id,
-                name: collaborator.name || "HackLab Collaborator",
+                name: collaborator.name || "DHIVE Collaborator",
                 email: collaborator.email || "",
                 avatar: collaborator.avatar || "images/avatar.png"
             });
@@ -411,7 +411,7 @@ function renderSelectedCollaborators() {
     selectedCollaboratorsList.innerHTML = collaborators.map((collaborator) => `
         <div class="selected-collab-chip">
             <img src="${escapeHtml(collaborator.avatar || "images/avatar.png")}" alt="${escapeHtml(collaborator.name || "Collaborator")}" />
-            <span>${escapeHtml(collaborator.name || "HackLab Collaborator")}</span>
+            <span>${escapeHtml(collaborator.name || "DHIVE Collaborator")}</span>
             <button type="button" data-remove-collaborator="${escapeHtml(collaborator.id)}">Remove</button>
         </div>
     `).join("");
@@ -789,7 +789,7 @@ function renderCollaborateWidget() {
 
         pushSuggestion({
             id: contact.userId,
-            name: contact.name || recentProject?.ownerName || "HackLab Collaborator",
+            name: contact.name || recentProject?.ownerName || "DHIVE Collaborator",
             email: contact.email || "",
             avatar: contact.avatar || recentProject?.ownerAvatar || "images/avatar.png",
             focus: recentProject?.category || "Accepted collaborator",
@@ -1177,7 +1177,7 @@ async function handleCollaborationAction(button) {
     if (!button || !currentUser?.uid) return;
 
     const collaboratorId = button.dataset.collabId;
-    const collaboratorName = button.dataset.collabName || "HackLab Collaborator";
+    const collaboratorName = button.dataset.collabName || "DHIVE Collaborator";
     const collaboratorEmail = button.dataset.collabEmail || "";
     const collaboratorAvatar = button.dataset.collabAvatar || "images/avatar.png";
     if (!collaboratorId) return;

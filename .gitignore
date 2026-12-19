@@ -8,3 +8,24 @@ secure-connect-*.zip
 davhacklab.github.io-main/
 .postman/
 postman/
+
+# DHIVE redesign: local backups and raw image originals (kept on disk only)
+.claude/*
+!.claude/launch.json
+!.claude/serve.py
+!.claude/logo/
+!.claude/ref/
+.claude/logo/__pycache__/
+.claude/logo/m.png
+.claude/ref/*
+!.claude/ref/build_index.py
+!.claude/ref/mark-symbol.txt
+!.claude/ref/make_assets.py
+!.claude/ref/make_stage.py
+
+# Private: student data and database connection files. Never commit these.
+server/data/local-store.json
+tmp-secure-bundle/
+*.jks
+*.pfx
+server.*.log

@@ -9,7 +9,7 @@
 html, body {
     width: 100%;
     height: 100%;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
     letter-spacing: -0.4px;
     overflow: hidden;
 }
@@ -17,7 +17,7 @@ html, body {
 body {
     background: url("images/dashboard.jpg") no-repeat center center fixed;
     background-size: cover;
-    color: #fff;
+    color: #ffffff;
     min-height: 100vh;
 }
 
@@ -65,7 +65,7 @@ body {
     gap: 8px;
     font-size: 11px;
     font-weight: 500;
-    color: rgba(255,255,255,0.45);
+    color: rgba(255, 255, 255,0.45);
     margin: 14px 0 18px;
     letter-spacing: 0.5px;
 }
@@ -75,7 +75,7 @@ body {
     content: "";
     flex: 1;
     height: 1px;
-    background: rgba(255,255,255,0.25);
+    background: rgba(255, 255, 255,0.25);
 }
 
 .sidebar-nav {
@@ -89,10 +89,10 @@ body {
     align-items: center;
     gap: 10px;
     padding: 10px 13px;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.07);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: rgba(255,255,255,0.8);
+    border-radius: 4px;
+    background: rgba(255, 255, 255,0.07);
+    border: 1px solid rgba(255, 255, 255,0.14);
+    color: rgba(255, 255, 255,0.8);
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 500;
@@ -100,14 +100,14 @@ body {
 }
 
 .nav-item:hover {
-    background: rgba(255,255,255,0.13);
-    color: #fff;
+    background: rgba(255, 255, 255,0.13);
+    color: #ffffff;
 }
 
 .nav-item.active {
-    background: rgba(255,255,255,0.2);
-    border: 1.5px solid rgba(255,255,255,0.45);
-    color: #fff;
+    background: rgba(255, 255, 255,0.2);
+    border: 1.5px solid rgba(255, 255, 255,0.45);
+    color: #ffffff;
     font-weight: 600;
 }
 
@@ -131,7 +131,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255, 255, 255,0.5);
     text-decoration: none;
     font-size: 12px;
     font-weight: 500;
@@ -141,8 +141,8 @@ body {
 }
 
 .sidebar-doubt:hover {
-    background: rgba(255,255,255,0.06);
-    color: #fff;
+    background: rgba(255, 255, 255,0.06);
+    color: #ffffff;
 }
 
 .sidebar-doubt-icon,
@@ -171,21 +171,21 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: rgba(255,255,255,0.06);
-    border: 1.5px solid rgba(255,255,255,0.35);
-    color: #fff;
+    background: rgba(255, 255, 255,0.06);
+    border: 1.5px solid rgba(255, 255, 255,0.35);
+    color: #ffffff;
     padding: 12px 16px;
-    border-radius: 50px;
+    border-radius: 4px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
     transition: all 0.2s;
 }
 
 .logout-btn:hover {
-    background: rgba(255,255,255,0.12);
-    border-color: #fff;
+    background: rgba(255, 255, 255,0.12);
+    border-color: #ffffff;
 }
 
 .logout-btn-icon,
@@ -221,7 +221,7 @@ body {
 .main-content::-webkit-scrollbar { width: 4px; }
 .main-content::-webkit-scrollbar-track { background: transparent; }
 .main-content::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.18);
+    background: rgba(255, 255, 255,0.18);
     border-radius: 10px;
 }
 
@@ -231,18 +231,18 @@ body {
 .page-title {
     font-size: 21px;
     font-weight: 700;
-    color: #fff;
+    color: #ffffff;
     letter-spacing: -0.7px;
 }
 
 .page-title .divider {
-    color: rgba(255,255,255,0.3);
+    color: rgba(255, 255, 255,0.3);
     font-weight: 300;
     margin: 0 8px;
 }
 
 .page-title .accent {
-    color: rgba(180, 160, 255, 0.9);
+    color: rgba(160, 209, 255, 0.9);
     font-weight: 600;
 }
 
@@ -266,7 +266,7 @@ body {
    Bottom: Purple frosted glass with white text
    ========================================================= */
 .course-card.glass {
-    border-radius: 20px;
+    border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -306,7 +306,7 @@ body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #1a1a2e;
+    background: #1a242e;
 }
 
 .thumb-img-wrap img {
@@ -327,17 +327,17 @@ body {
     position: absolute;
     top: 10px;
     right: 10px;
-    background: rgba(80, 70, 220, 0.9);
+    background: rgba(70, 147, 220, 0.9);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #fff;
+    color: #ffffff;
     font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     padding: 4px 12px;
-    border-radius: 50px;
-    text-transform: uppercase;
+    border-radius: 4px;
+    text-transform: none;
     z-index: 5;
 }
 
@@ -355,9 +355,9 @@ body {
     height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2.5px solid #fff;
+    border: 2.5px solid #ffffff;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    background: #e2e8f0;
+    background: #dde9f5;
 }
 
 .card-profiles img:nth-child(2) {
@@ -367,7 +367,7 @@ body {
 /* ===== CARD INFO (Purple frosted glass bottom) ===== */
 .card-info {
     /* Purple glass effect matching the reference exactly */
-    background: rgba(86, 61, 190, 0.85); /* Deep vibrant purple */
+    background: rgba(56, 128, 195, 0.85); /* Deep vibrant purple */
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     padding: 24px 18px 22px;
@@ -390,14 +390,14 @@ body {
     display: inline-flex;
     align-items: center;
     padding: 6px 10px;
-    border-radius: 999px;
+    border-radius: 4px;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: rgba(255, 255, 255, 0.88);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .course-tag-muted {
@@ -428,20 +428,20 @@ body {
     align-self: center;
     background: #ffffff;
     border: none;
-    color: #563dbe; /* matched to background purple */
+    color: #3880c3; /* matched to background purple */
     font-size: 14px;
     font-weight: 700;
     padding: 10px 32px;
-    border-radius: 50px;
+    border-radius: 4px;
     cursor: pointer;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
     letter-spacing: -0.1px;
     transition: all 0.25s ease;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
 }
 
 .enroll-btn:hover {
-    background: #f0edff;
+    background: #edf6ff;
     transform: scale(1.04);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
@@ -461,7 +461,7 @@ body {
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
     letter-spacing: -0.3px;
     display: flex;
     align-items: center;
@@ -469,7 +469,7 @@ body {
     transition: color 0.2s;
 }
 
-.load-more-btn:hover { color: #fff; }
+.load-more-btn:hover { color: #ffffff; }
 
 .load-more-wrap[hidden] {
     display: none;

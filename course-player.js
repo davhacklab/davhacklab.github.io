@@ -196,7 +196,7 @@ function renderAiSummaryPanel(course, content) {
     }
 
     if (courseAiSourceBadgeEl) {
-        courseAiSourceBadgeEl.textContent = aiPack.source === "teacher" ? "Teacher curated" : "HackLab AI";
+        courseAiSourceBadgeEl.textContent = aiPack.source === "teacher" ? "Teacher curated" : "DHIVE AI";
     }
 
     courseAiSummaryTextEl.textContent = aiPack.summary;
@@ -436,7 +436,7 @@ function renderCourse() {
         syncSelection(course);
         updateUrl();
 
-        document.title = `${course.title} - HackLab`;
+        document.title = `${course.title} - DHIVE`;
 
         const { lesson } = getCurrentContent(course);
         renderCoursePanels(course, lesson);
