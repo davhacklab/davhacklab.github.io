@@ -522,10 +522,13 @@ function boot() {
     narrow = asp < 1;
     cam.aspect = asp;
     cam.position.z = narrow ? Math.min(19, 5.7 / (2 * tan * asp)) : Math.max(10, 10.6 / (2 * tan * asp));
+    // a phone held sideways: he moves right, his words take the left
+    const short = H < 520 && W > H;
+    if (short) cam.setViewOffset(W, H, -W * 0.21, 0, W, H); else cam.clearViewOffset();
     cam.updateProjectionMatrix();
     viewH = 2 * cam.position.z * tan; viewW = viewH * asp;
     scene.fog.near = cam.position.z + 1; scene.fog.far = cam.position.z + 19;
-    kx = Math.min(1, viewW / 11.4); ky = narrow ? 1.05 : 1; cy = narrow ? viewH * 0.14 : 0.8;
+    kx = short ? 0.62 : Math.min(1, viewW / 11.4); ky = narrow ? 1.05 : 1; cy = short ? 0.25 : narrow ? viewH * 0.14 : 0.8;
     ms = narrow ? 0.78 : 0.9; baseZ = cam.position.z;
     bgU.uAsp.value = asp;
     buildShapes();

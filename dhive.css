@@ -4056,3 +4056,66 @@ html { scrollbar-color: rgba(170, 210, 255, 0.28) #03101f; }
 .brand__mark { width: 7.2rem; }
 .intro__mark { width: 13rem; }
 .footer__word svg { width: 1.12em; height: 0.37em; }
+
+/* =================================================================
+   RESPONSIVE: last word on phones, sideways phones and tablets
+   ================================================================= */
+.chapter__bar nav { scrollbar-width: none; }
+.chapter__bar nav::-webkit-scrollbar { display: none; }
+
+/* links big enough for a thumb */
+@media (max-width: 1024px) {
+  .chapter__bar a, .footer__col a, .directory a, .card__link, .sea__more { display: inline-flex; align-items: center; min-height: 4.4rem; }
+  .chapter__bar .wrap { padding-top: 0; padding-bottom: 0; }
+  .footer__col a { display: flex; margin: 0; }
+  .directory a, .sea__more { border-bottom: 0; text-decoration: underline; text-underline-offset: 0.5rem; text-decoration-thickness: 1px; }
+  .directory p { margin-bottom: 0.8rem; }
+}
+@media (max-width: 420px) {
+  .chapter__name { display: none; }
+  .chapter__bar nav { width: 100%; justify-content: space-between; gap: 1rem; }
+  .chapter__bar a { font-size: 1.4rem; }
+}
+
+/* the little octopus sits bottom right, clear of left-aligned text */
+@media (max-width: 1024px) {
+  .mascot { left: auto; right: 1.2rem; bottom: 1.2rem; width: 5.6rem; }
+  .mascot__say, .mascot__menu { left: auto; right: 62%; border-radius: 4px 4px 0 4px; }
+  .mascot__hide { right: auto; left: -0.6rem; }
+  .footer__bottom { padding-right: 7rem; }
+}
+
+/* tablets use their width */
+@media (min-width: 640px) and (max-width: 1100px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .directory { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .directory > div { padding: 2.6rem 2rem 2rem 0; }
+  .directory > div + div { padding-left: 2rem; border-top: 0; border-left: 1px solid var(--rule); }
+  #about .patrons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem; }
+  #about .patrons .person { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; align-content: start; }
+  #about .team { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 2.4rem; }
+  #about .team h4 { font-size: 2.2rem; }
+  #about .team .person__role { font-size: 1.5rem; }
+  #about .team .person__bio { font-size: 1.45rem; }
+}
+
+/* a phone held sideways */
+@media (orientation: landscape) and (max-height: 520px) {
+  .nav { height: 5.6rem; }
+  .chapter__bar { position: static; }
+  .dh__title { top: calc(var(--wt) - 3.2rem); }
+  .hero.dh .sea__pre { font-size: 1.8rem; }
+  .dh__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem; top: calc(var(--wb) + 1.6rem); padding-right: 6rem; }
+  .hero.dh .sea__lede { font-size: 1.5rem; line-height: 1.45; }
+  .dh__scroll { display: none; }
+  .octo__say { left: var(--pad); right: auto; bottom: 0; width: 42%; height: 100%; justify-items: start; align-content: center; text-align: left; }
+  .octo__say::before { left: -10%; bottom: 0; width: 120%; height: 100%; translate: none; }
+  .say b { font-size: clamp(2.6rem, 4.4vw, 4rem); }
+  .say > span { margin: 1rem 0 0; font-size: 1.45rem; }
+  .hero.dh + .overview { min-height: 0; }
+}
+
+/* on a phone his speech bubble would cover the text; tapping him still opens the menu */
+@media (max-width: 640px) { .mascot__say { display: none; } }
+@media (max-width: 350px) { .chapter__bar nav { gap: 0.6rem; } .chapter__bar a { font-size: 1.25rem; } }
+@media (min-width: 1025px) and (max-width: 1600px) { .footer__bottom { padding-left: 4rem; } }

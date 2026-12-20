@@ -19,18 +19,19 @@
 
   function layout() {
     vw = window.innerWidth;
-    vh = window.innerHeight;
+    vh = sec.querySelector(".dh__pin").clientHeight; // not innerHeight: that jumps when a phone's address bar hides
     svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
     svg.setAttribute("preserveAspectRatio", "none");
     grad.setAttribute("y2", vh);
     const narrow = vw < 700;
-    const pad = parseFloat(getComputedStyle(document.documentElement).fontSize) * (narrow ? 2 : Math.min(8.4, Math.max(2, vw * 0.058 / 10)));
+    const pad = sec.querySelector(".dh__title").offsetLeft; // line up with the text
     const t0 = texts[0];
     texts.forEach(function (t) { t.setAttribute("font-size", 100); t.setAttribute("x", 0); t.setAttribute("y", 0); });
     const len = t0.getComputedTextLength() || 300;
-    const fs = 100 * (vw - pad * 2) / len;
+    const short = vh < 520 && vw > vh; // a phone held sideways
+    const fs = Math.min(100 * (vw - pad * 2) / len, short ? vh * 0.36 / 0.727 : Infinity);
     const cap = fs * 0.727;
-    const base = vh * (narrow ? 0.4 : 0.5) + cap / 2;
+    const base = vh * (short ? 0.45 : narrow ? 0.4 : 0.5) + cap / 2;
     const x = pad - fs * 0.02;
     texts.forEach(function (t) { t.setAttribute("font-size", fs.toFixed(2)); t.setAttribute("x", x.toFixed(2)); t.setAttribute("y", base.toFixed(2)); });
     let e;
