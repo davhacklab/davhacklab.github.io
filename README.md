@@ -1,40 +1,32 @@
-# HackLab
+# DHIVE
 
-Student innovation community — learn, build, and collaborate.
+The student coding club at DAV CPS Haridwar: learn, build and share.
 
-## Stack
+| Part | Where |
+| --- | --- |
+| Pages | HTML, CSS and JavaScript in this folder |
+| Server | `server/`, Node.js: serves the pages and `/api` |
+| Data | MySQL or MariaDB |
+| Login | Firebase Authentication |
 
-| Layer    | Service                                                   |
-| -------- | --------------------------------------------------------- |
-| Frontend | GitHub Pages                                              |
-| Database | [DataStax Astra](https://astra.datastax.com) via Node API |
-| Auth     | Firebase Authentication                                   |
-
-## Local development
+## Run it
 
 ```bash
 npm install
-cp .env.example .env   # add your Astra + Firebase values
-npm run dev
+cp .env.example .env   # fill in an empty MySQL database
+npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000)
+Open http://localhost:3000
 
-## Production deploy (GitHub + Astra)
+## Check it
 
-See **[GITHUB_DEPLOY.md](./GITHUB_DEPLOY.md)** for the full guide (GitHub Pages + Render API).
+```bash
+node scripts/check-home.mjs
+node scripts/check-text.mjs
+node scripts/check-teacher.mjs
+DB_NAME=dhive_test DB_USER=... DB_PASSWORD=... node scripts/check-api.mjs   # who may do what; empties that test database
+```
 
-Quick summary:
-
-1. Push this repo to GitHub
-2. Deploy API with **Render** (`render.yaml`)
-3. Set GitHub secret `HACKLAB_API_URL` to your Render URL
-4. Enable **GitHub Pages** from Actions
-
-## Scripts
-
-| Command                | Purpose                          |
-| ---------------------- | -------------------------------- |
-| `npm run dev`          | Local server + Astra             |
-| `npm run build`        | Build `dist/` for GitHub Pages   |
-| `npm run build:folder` | Legacy Netlify folder (optional) |
+To put it online, see [MILESWEB_DEPLOY.md](./MILESWEB_DEPLOY.md). `GITHUB_DEPLOY.md` and `NETLIFY_DEPLOY.md`
+describe the old setup and no longer work.

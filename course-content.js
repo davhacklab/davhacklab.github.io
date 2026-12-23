@@ -1,4 +1,6 @@
-export const DEFAULT_COURSE_EMBED_URL = "https://www.youtube.com/embed/ER9SspLe4Hg?si=psSOzWKeyWVhl3t9";
+import { CLUB_PICTURE, getOwnPicture, safeUrl } from "./portal-data.js";
+
+const DEFAULT_COURSE_EMBED_URL = "https://www.youtube.com/embed/ER9SspLe4Hg?si=psSOzWKeyWVhl3t9";
 
 function normalizeTextLines(value, fallbackValue = []) {
     if (Array.isArray(value)) {
@@ -18,14 +20,14 @@ function normalizeTextLines(value, fallbackValue = []) {
 }
 
 export function normalizeEmbedUrl(url) {
-    const input = String(url || "").trim();
+    const input = safeUrl(url, "");
     if (!input) return DEFAULT_COURSE_EMBED_URL;
 
     if (/youtube\.com\/embed\//i.test(input) || /player\.vimeo\.com/i.test(input)) {
         return input;
     }
 
-    const shortMatch = input.match(/youtu\.be\/([a-zA-Z0-9_-]+)/i);
+    const shortMatch = input.match(/(?:youtu\.be|youtube\.com\/(?:shorts|live))\/([\w-]+)/i);
     if (shortMatch) {
         return `https://www.youtube.com/embed/${shortMatch[1]}`;
     }
@@ -42,23 +44,22 @@ export function isAssignmentContent(item = {}) {
     return String(item.type || "").trim().toLowerCase() === "assignment";
 }
 
-export function isVideoContent(item = {}) {
+function isVideoContent(item = {}) {
     return !isAssignmentContent(item);
 }
 
-export function normalizeCourseContentItem(item = {}, sectionIndex = 0, itemIndex = 0, fallbackPlayerUrl = DEFAULT_COURSE_EMBED_URL) {
+function normalizeCourseContentItem(item = {}, sectionIndex = 0, itemIndex = 0, fallbackPlayerUrl = DEFAULT_COURSE_EMBED_URL) {
     const type = isAssignmentContent(item) ? "assignment" : "video";
     const title = item.title || `${type === "assignment" ? "Assignment" : "Lesson"} ${itemIndex + 1}`;
     const duration = type === "assignment"
         ? (item.duration || item.assignmentLabel || "Assignment")
-        : (item.duration || "19 min");
+        : (item.duration || "Video");
 
     return {
         id: item.id || `${type}-${sectionIndex + 1}-${itemIndex + 1}`,
         type,
         title,
         duration,
-        completed: Boolean(item.completed),
         videoUrl: type === "assignment"
             ? ""
             : normalizeEmbedUrl(item.videoUrl || fallbackPlayerUrl),
@@ -73,7 +74,7 @@ export function normalizeCourseContentItem(item = {}, sectionIndex = 0, itemInde
     };
 }
 
-export function normalizeCourseSections(course = {}) {
+function normalizeCourseSections(course = {}) {
     const fallbackPlayerUrl = normalizeEmbedUrl(course.playerEmbedUrl || DEFAULT_COURSE_EMBED_URL);
 
     if (!Array.isArray(course.sections) || !course.sections.length) {
@@ -86,8 +87,6 @@ export function normalizeCourseSections(course = {}) {
                     normalizeCourseContentItem({
                         id: "lesson-1-1",
                         title: course.title || "Course introduction",
-                        duration: "19 min",
-                        completed: true,
                         videoUrl: fallbackPlayerUrl
                     }, 0, 0, fallbackPlayerUrl)
                 ]
@@ -115,85 +114,42 @@ export function normalizeCourseSections(course = {}) {
         });
 }
 
-export function normalizeCourse(course = {}, index = 0) {
-    const playerEmbedUrl = normalizeEmbedUrl(course.playerEmbedUrl || DEFAULT_COURSE_EMBED_URL);
+export function isOwnCourse(courseUrl = "course-player.html") {
+    return /course-player\.html/i.test(courseUrl);
+}
+
+function normalizeCourse(course = {}, index = 0) {
     const description = course.description || "A teacher-curated video course will appear here.";
+    const courseUrl = course.courseUrl || "course-player.html";
+    // A course on another site needs no video here, and must not show the picture of ours.
+    const playerEmbedUrl = course.playerEmbedUrl || isOwnCourse(courseUrl) ? normalizeEmbedUrl(course.playerEmbedUrl) : "";
+    const sections = normalizeCourseSections({ ...course, playerEmbedUrl });
+    const lessons = sections.reduce((sum, section) => sum + section.lessons.length, 0);
 
     return {
         id: course.id || `video-course-${index + 1}`,
         title: course.title || "Untitled course",
         playlistLabel: course.playlistLabel || "DHIVE Playlist",
-        lessonCount: course.lessonCount || "New course",
+        // Our own courses are counted, so the number stays right. A course on another site keeps what its teacher wrote.
+        lessonCount: isOwnCourse(courseUrl) ? `${lessons} lesson${lessons === 1 ? "" : "s"}` : course.lessonCount || "",
         accessLabel: course.accessLabel || "FREE",
         description,
-        imageUrl: course.imageUrl || "images/session.png",
-        mentorAvatars: Array.isArray(course.mentorAvatars) && course.mentorAvatars.length
-            ? course.mentorAvatars
-            : ["images/avi.png", "images/tejas.png"],
+        imageUrl: course.imageUrl || "",
+        mentorAvatars: Array.isArray(course.mentorAvatars) ? course.mentorAvatars : [],
         ctaLabel: course.ctaLabel || "Enroll for free",
-        courseUrl: course.courseUrl || "course-player.html",
+        courseUrl,
         playerEmbedUrl,
         authorsLine: course.authorsLine || "By DHIVE Mentors",
         overviewParagraphs: normalizeTextLines(course.overviewParagraphs, [description]),
         sessionNotes: normalizeTextLines(course.sessionNotes),
-        sections: normalizeCourseSections({
-            ...course,
-            playerEmbedUrl
-        })
+        sections
     };
 }
 
 export function normalizeCourses(value, fallbackValue = []) {
-    const source = Array.isArray(value) && value.length
-        ? value
-        : (Array.isArray(fallbackValue) ? fallbackValue : []);
-
-    return source
+    return (Array.isArray(value) ? value : fallbackValue)
         .filter(Boolean)
         .map((course, index) => normalizeCourse(course, index));
-}
-
-export function findCourseSection(course, sectionId) {
-    return Array.isArray(course?.sections)
-        ? course.sections.find((section) => section.id === sectionId) || null
-        : null;
-}
-
-export function findCourseLesson(course, sectionId, lessonId) {
-    const section = findCourseSection(course, sectionId);
-    if (!section) return { section: null, lesson: null };
-
-    const lesson = Array.isArray(section.lessons)
-        ? section.lessons.find((item) => item.id === lessonId) || null
-        : null;
-
-    return { section, lesson };
-}
-
-export function findCourseContent(course, sectionId, contentId) {
-    return findCourseLesson(course, sectionId, contentId);
-}
-
-export function getFirstCourseLesson(course) {
-    const sections = Array.isArray(course?.sections) ? course.sections : [];
-
-    for (const section of sections) {
-        if (Array.isArray(section.lessons) && section.lessons.length) {
-            return {
-                section,
-                lesson: section.lessons[0]
-            };
-        }
-    }
-
-    return {
-        section: sections[0] || null,
-        lesson: null
-    };
-}
-
-export function getFirstCourseContent(course) {
-    return getFirstCourseLesson(course);
 }
 
 export function getCourseItems(course = {}) {
@@ -238,6 +194,13 @@ export function isCourseContentCompleted(profile = {}, courseId = "", contentId 
     return progress.completedContentIds.includes(contentId);
 }
 
+// Where a student goes on: the first lesson that is neither done nor waiting for the teacher.
+export function getNextItem(course, profile) {
+    const open = getCourseItems(course).map(({ item }) => item).filter((item) => !isCourseContentCompleted(profile, course.id, item.id));
+    const sent = new Set(profile.assignments.filter(({ status }) => status === "submitted").map(({ id }) => id));
+    return open.find(({ id }) => !sent.has(id)) || open[0];
+}
+
 export function setCourseContentCompletion(profile = {}, courseId = "", item = {}, isComplete = true) {
     if (!courseId || !item?.id) {
         return JSON.parse(JSON.stringify(profile || {}));
@@ -279,22 +242,16 @@ export function getCourseCompletionPercent(course = {}, profile = {}) {
     const items = getCourseItems(course).map(({ item }) => item);
     if (!items.length) return 0;
 
-    const completedCount = items.filter((item) => {
-        if (isCourseContentCompleted(profile, course.id, item.id)) {
-            return true;
-        }
-
-        return Boolean(item.completed);
-    }).length;
+    const completedCount = items.filter((item) => isCourseContentCompleted(profile, course.id, item.id)).length;
 
     return Math.round((completedCount / items.length) * 100);
 }
 
-export function getCompletedCourseCount(courses = [], profile = {}) {
+function getCompletedCourseCount(courses = [], profile = {}) {
     return courses.filter((course) => getCourseCompletionPercent(course, profile) >= 100).length;
 }
 
-export function getCompletedCourseAssignmentCount(courses = [], profile = {}) {
+function getCompletedCourseAssignmentCount(courses = [], profile = {}) {
     return courses.reduce((count, course) => {
         return count + getCourseItems(course)
             .map(({ item }) => item)
@@ -303,7 +260,7 @@ export function getCompletedCourseAssignmentCount(courses = [], profile = {}) {
     }, 0);
 }
 
-export function buildCourseProgressEntries(courses = [], profile = {}) {
+function buildCourseProgressEntries(courses = [], profile = {}) {
     return courses.map((course) => ({
         id: `progress-${course.id}`,
         courseId: course.id,
@@ -378,4 +335,43 @@ export function syncProfileCourseStats(profile = {}, courses = []) {
     nextProfile.stats.completedCourses = completedCoursesOverride ?? (Number(nextProfile.stats.completedCourses) || 0);
     nextProfile.stats.completedAssignments = completedAssignmentsOverride ?? (Number(nextProfile.stats.completedAssignments) || 0);
     return nextProfile;
+}
+
+// A student's level as ocean depth. The zones are the real ones, so 250 m is the twilight zone: an intermediate learner.
+export const DEPTH_ZONES = [
+    { from: 0, name: "Sunlight zone", level: "Beginner" },
+    { from: 200, name: "Twilight zone", level: "Intermediate" },
+    { from: 1000, name: "Midnight zone", level: "Advanced" },
+    { from: 4000, name: "The abyss", level: "Expert" }
+];
+
+export function formatMetres(metres) {
+    return `${new Intl.NumberFormat("en-IN").format(metres)} m`;
+}
+
+// Counted from what is already saved every time, so there is no second number that can go wrong.
+// A part with a `stat` is one a teacher can set by hand.
+export function getDepth(profile, courses = [], ownProjects = 0) {
+    const { stats } = syncProfileCourseStats(profile, courses);
+    const lessons = courses.reduce((sum, course) => sum + getCourseItems(course)
+        .filter(({ item }) => isVideoContent(item) && isCourseContentCompleted(profile, course.id, item.id)).length, 0);
+    const parts = [
+        { label: "Lessons finished", count: lessons, each: 10, kinds: ["lesson"] },
+        { label: "Tasks and assignments done", stat: "completedAssignments", count: stats.completedAssignments, each: 25, kinds: ["assignment", "task"] },
+        { label: "Courses finished", stat: "completedCourses", count: stats.completedCourses, each: 50, kinds: [] },
+        { label: "Projects shared", stat: "submittedProjects", count: getTeacherManagedStat(profile, "submittedProjects") ?? ownProjects, each: 50, kinds: [] },
+        { label: "Sessions joined", stat: "attendedEvents", count: Number(stats.attendedEvents) || 0, each: 15, kinds: ["session"] }
+    ];
+    const metres = parts.reduce((sum, part) => sum + part.count * part.each, 0);
+    const at = DEPTH_ZONES.findLastIndex((zone) => metres >= zone.from);
+    const next = DEPTH_ZONES[at + 1];
+    return { metres, parts, zone: DEPTH_ZONES[at], next, toNext: next ? next.from - metres : 0 };
+}
+
+// A teacher's own picture first, then the one of the video. That one is 4:3 with black bars, so show it as 16:9.
+export function getCoursePicture(course = {}) {
+    const own = getOwnPicture(course.imageUrl);
+    if (own) return own;
+    const video = String(course.playerEmbedUrl || "").match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/)?.[1];
+    return video ? `https://i.ytimg.com/vi/${video}/hqdefault.jpg` : CLUB_PICTURE;
 }

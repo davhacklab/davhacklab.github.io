@@ -1,914 +1,411 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teacher Dashboard - DHIVE</title>
-  <link rel="icon" type="image/png" href="images/logo.png" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="teacher-dashboard.css" />
-    <link rel="stylesheet" href="page-transitions.css">
-    <script src="page-transitions.js" defer></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Home - DHIVE</title>
+    <meta name="theme-color" content="#020a17" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
     <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="community.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="events.css" />
+    <link rel="stylesheet" href="teacher-dashboard.css" />
+    <link rel="stylesheet" href="page-transitions.css" />
+    <script src="page-transitions.js" defer></script>
     <link rel="stylesheet" href="theme.css" />
+    <script src="menu.js"></script>
   </head>
 
-<body>
-  <div class="dashboard-wrapper">
-    <aside class="sidebar">
-      <div class="sidebar-top">
-        <div class="sidebar-logo">
-          <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-          <div class="logo-copy">
-            <span class="logo-text">DHIVE</span>
-            <span class="role-pill">Teacher</span>
-          </div>
-        </div>
-        <p class="sidebar-label">Teacher Dashboard</p>
-        <nav class="sidebar-nav">
-          <a href="#overview" class="nav-item active" data-tab="overview">
-            <img src="images/overview.png" alt="" class="nav-icon" />
-            <span>Overview</span>
-          </a>
-          <a href="#resources" class="nav-item" data-tab="resources">
-            <img src="images/resources-nav.png" alt="" class="nav-icon" />
-            <span>Resources</span>
-          </a>
-          <a href="#events" class="nav-item" data-tab="events">
-            <img src="images/events-nav.png" alt="" class="nav-icon" />
-            <span>Events</span>
-          </a>
-          <a href="#community" class="nav-item" data-tab="community">
-            <img src="images/community-nav.png" alt="" class="nav-icon" />
-            <span>Community</span>
-          </a>
-          <a href="#projects" class="nav-item" data-tab="projects">
-            <img src="images/projects-nav.png" alt="" class="nav-icon" />
-            <span>Projects</span>
-          </a>
-          <a href="#articles" class="nav-item" data-tab="articles">
-            <img src="images/article-nav.png" alt="" class="nav-icon" />
-            <span>Articles</span>
-          </a>
+  <body>
+    <a class="skip-link" href="#content">Skip to the page</a>
+    <div class="dashboard-wrapper">
+      <header class="site-bar">
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Wide menu" aria-expanded="false"><svg aria-hidden="true"><use href="images/icons.svg#menu" /></svg></button>
+        <a href="#overview" class="site-logo" aria-label="DHIVE home"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#overview" class="nav-item active" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#home" /></svg><span>Home</span></a>
+          <a href="#resources" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#book" /></svg><span>Resources</span></a>
+          <a href="#events" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#calendar" /></svg><span>Events</span></a>
+          <a href="#community" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#users" /></svg><span>Community</span></a>
+          <a href="#projects" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#box" /></svg><span>Projects</span></a>
+          <a href="#articles" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#file" /></svg><span>Articles</span></a>
         </nav>
+        <div class="site-tools">
+          <button type="button" class="account" popovertarget="accountMenu"><span class="sr-only">Your account</span><img src="images/avatar.png" alt="" width="36" height="36" /><span class="account-text"><span class="account-name"></span><span class="site-role">Teacher</span></span></button>
+          <div class="account-menu" id="accountMenu" popover>
+            <a href="index.html"><svg aria-hidden="true"><use href="images/icons.svg#home" /></svg>Club website</a>
+            <button type="button" id="logoutBtn"><svg aria-hidden="true"><use href="images/icons.svg#logout" /></svg>Log out</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="content" tabindex="-1">
+        <main class="home club" data-panel="overview">
+          <div class="sea" id="sea" aria-hidden="true">
+            <canvas></canvas>
+            <img class="sea-mark" id="seaMark" src="images/dhive/mark.svg" alt="" width="92" height="30" />
+          </div>
+
+          <section class="now" id="now" aria-labelledby="nowTitle">
+            <h1 id="nowTitle" tabindex="-1"><span class="skeleton"></span><span class="skeleton"></span></h1>
+            <p id="nowText"></p>
+            <div class="now-actions" id="nowActions"></div>
+          </section>
+
+          <section class="open" aria-labelledby="openTitle">
+            <div class="open-head">
+              <h2 id="openTitle">Waiting for you</h2>
+              <button type="button" class="btn btn-ghost" data-do="show-list" id="openAll" hidden>See all</button>
+            </div>
+            <ul class="open-list" id="openList"></ul>
+          </section>
+
+          <section class="week" aria-labelledby="studentsTitle">
+            <div id="waterline">
+              <div class="toolbar">
+                <h2 id="studentsTitle">Your students</h2>
+                <label class="search-field"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><input type="search" id="studentSearch" placeholder="Find a student…" aria-label="Find a student" autocomplete="off" /></label>
+              </div>
+              <ol class="zones" id="zones"></ol>
+            </div>
+          </section>
+
+          <div class="shown">
+            <section aria-labelledby="noticeTitle">
+              <div class="part-head">
+                <h2 id="noticeTitle">Announcement</h2>
+                <button type="button" class="btn" data-do="edit-announcement" id="editAnnouncement">Edit</button>
+              </div>
+              <div id="notice"></div>
+            </section>
+            <section aria-labelledby="tasksTitle">
+              <div class="part-head">
+                <h2 id="tasksTitle">Tasks for everyone</h2>
+                <button type="button" class="btn" data-do="add" data-list="tasks">Add a task</button>
+              </div>
+              <ul class="rows entries" id="taskList"></ul>
+            </section>
+          </div>
+        </main>
+
+        <main class="main-content" data-panel="resources" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Resources</h1>
+              <p>The courses students watch, and everything else worth opening.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-large" data-do="add" data-list="resources">Add a resource</button>
+              <button type="button" class="btn btn-primary btn-large" data-do="add-course">Add a course</button>
+            </div>
+          </header>
+          <h2 class="list-title">Courses</h2>
+          <ul class="rows entries" id="courseList"></ul>
+          <h2 class="list-title">On the resources page</h2>
+          <ul class="rows entries" id="resourceList"></ul>
+        </main>
+
+        <main class="main-content" data-panel="events" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Events</h1>
+              <p>Sessions you add here show on the events page and in every student’s week.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary btn-large" data-do="add" data-list="events">Add a session</button>
+            </div>
+          </header>
+          <div class="toolbar">
+            <div class="tabs" id="eventTabs">
+              <button type="button" class="active" data-view="upcoming" aria-pressed="true">Coming up</button>
+              <button type="button" data-view="past" aria-pressed="false">Past</button>
+            </div>
+            <label class="search-field"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><input type="search" id="eventSearch" placeholder="Search events…" aria-label="Search events" autocomplete="off" /></label>
+          </div>
+          <ol class="agenda" id="agenda"></ol>
+        </main>
+
+        <main class="main-content" data-panel="community" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Community</h1>
+              <p>Answer questions, join in, and remove posts that should not be here.</p>
+            </div>
+          </header>
+          <div id="communityRoot"></div>
+        </main>
+
+        <main class="main-content" data-panel="projects" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Projects</h1>
+              <p>Everything the club has built. A project you add stands above all others.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary btn-large" data-do="add-project">Add a project</button>
+            </div>
+          </header>
+          <ul class="rows works" id="projectList"></ul>
+        </main>
+
+        <main class="main-content" data-panel="articles" hidden>
+          <header class="page-head">
+            <div>
+              <h1>Articles</h1>
+              <p>What mentors wrote. The first one stands on top of the students’ articles page.</p>
+            </div>
+            <div class="page-actions">
+              <button type="button" class="btn btn-primary btn-large" data-do="add" data-list="articles">Write an article</button>
+            </div>
+          </header>
+          <ul class="rows works" id="articleList"></ul>
+        </main>
       </div>
+    </div>
 
-      <div class="sidebar-bottom">
-        <a href="dashboard.html" class="sidebar-doubt">
-          <span class="sidebar-doubt-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M6.75 7.5H17.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              <path d="M6.75 12H17.25" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-              <path d="M6.75 16.5H12.75" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span>Open Student Dashboard</span>
-        </a>
-        <a href="community.html" class="sidebar-doubt">
-          <span class="sidebar-doubt-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M7 8.75C7 7.7835 7.7835 7 8.75 7H15.25C16.2165 7 17 7.7835 17 8.75V12.25C17 13.2165 16.2165 14 15.25 14H12.2L9.5 16.3V14H8.75C7.7835 14 7 13.2165 7 12.25V8.75Z"
-                stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span>Open Community</span>
-        </a>
-        <button class="logout-btn" id="logoutBtn">
-          <span class="logout-btn-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path d="M5 12H16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-              <path d="M12.5 8L16.5 12L12.5 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span>Log Out</span>
-        </button>
+    <!-- ---------- waiting work ---------- -->
+    <dialog class="sheet" id="listDialog" aria-labelledby="listTitle">
+      <div class="sheet-head">
+        <h2 id="listTitle" tabindex="-1" autofocus>Waiting for you</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
       </div>
-    </aside>
+      <ul class="open-list" id="listOpen"></ul>
+      <div id="listDoneSection">
+        <h3>Checked</h3>
+        <ul class="open-list" id="listDone"></ul>
+      </div>
+    </dialog>
 
-    <main class="main-content">
-      <section class="glass-panel teacher-summary-card" id="teacherSummaryCard">
-        <div class="teacher-summary-copy">
-          <p class="teacher-summary-eyebrow" id="teacherSummaryEyebrow">
-            Teacher progress
-          </p>
-          <h1 id="teacherSummaryTitle">
-            Guide what students see first across DHIVE.
-          </h1>
-          <p class="teacher-summary-text" id="teacherSummaryText">
-            Use this dashboard to keep the student-facing pages focused,
-            current, and easier to navigate.
-          </p>
-          <div class="teacher-summary-pills">
-            <span class="teacher-summary-pill teacher-summary-pill-accent" id="teacherSummaryChipA">
-              Live student-facing updates
-            </span>
-            <span class="teacher-summary-pill" id="teacherSummaryChipB">
-              Overview edits ready
-            </span>
-          </div>
+    <dialog class="sheet" id="workDialog" aria-labelledby="workTitle">
+      <div class="sheet-head">
+        <h2 id="workTitle" tabindex="-1" autofocus></h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <p id="workText"></p>
+      <div class="window-actions" id="workLink"></div>
+      <form class="form" id="workForm" novalidate>
+        <label>Points <input type="text" name="points" inputmode="numeric" maxlength="4" autocomplete="off" /><small id="workWorth"></small></label>
+        <label>Note for the student <textarea name="note" rows="3" maxlength="600" placeholder="What went well? What is the next step?…"></textarea></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary"></button>
+          <button type="button" class="btn" data-close-dialog>Close</button>
         </div>
+      </form>
+    </dialog>
 
-        <div class="teacher-summary-stats">
-          <div class="teacher-summary-stat">
-            <span class="teacher-summary-label" id="teacherSummaryStatOneLabel">
-              Tasks
-            </span>
-            <strong id="teacherSummaryStatOneValue">03</strong>
-            <span class="teacher-summary-sub" id="teacherSummaryStatOneSub">
-              overview items live
-            </span>
-          </div>
-          <div class="teacher-summary-stat">
-            <span class="teacher-summary-label" id="teacherSummaryStatTwoLabel">
-              Levels
-            </span>
-            <strong id="teacherSummaryStatTwoValue">03</strong>
-            <span class="teacher-summary-sub" id="teacherSummaryStatTwoSub">
-              difficulty lanes active
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section class="teacher-tab active" id="tab-overview" data-panel="overview">
-        <div class="section-heading">
+    <!-- ---------- one student ---------- -->
+    <dialog class="profile" id="studentDialog" aria-labelledby="studentName">
+      <div id="studentDepth"></div>
+      <div class="profile-side">
+        <button type="button" class="btn btn-ghost btn-icon profile-close" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+        <div class="profile-head">
+          <span class="initials" id="studentInitials" aria-hidden="true"></span>
           <div>
-            <p class="section-kicker">Overview controls</p>
-            <h2>Edit the tasks students see on their overview page</h2>
+            <h2 id="studentName" tabindex="-1" autofocus></h2>
+            <p id="studentHeadline"></p>
           </div>
-          <a href="dashboard.html" class="section-link">Open student overview</a>
         </div>
-
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Task editor</h3>
-            <form id="overviewTaskForm" class="admin-form">
-              <label class="field-group">
-                <span>Task title</span>
-                <input type="text" id="taskTitle" placeholder="Example: Edit the news reporter video" required />
-              </label>
-              <label class="field-group">
-                <span>Description</span>
-                <textarea id="taskDescription" rows="4" placeholder="Describe what the student needs to do."
-                  required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Accent lane</span>
-                  <select id="taskAccent">
-                    <option value="yellow">Beginner</option>
-                    <option value="red">Intermediate</option>
-                    <option value="brown">Expert</option>
-                  </select>
-                </label>
-                <label class="field-group">
-                  <span>Action label</span>
-                  <input type="text" id="taskActionLabel" value="Go Ahead" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Action link</span>
-                <input type="text" id="taskActionUrl" value="#" />
-              </label>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="taskCancelBtn">
-                  Cancel Edit
-                </button>
-                <button type="submit" class="primary-btn" id="taskSubmitBtn">
-                  Add Task
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Live student view</p>
-                <h3>Current overview tasks</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="overviewTaskList"></div>
-          </article>
+        <div id="studentFacts"></div>
+        <div id="studentWorkSection">
+          <h3>Handed in</h3>
+          <ul class="open-list" id="studentWork"></ul>
         </div>
-
-        <div class="section-heading teacher-subheading">
-          <div>
-            <p class="section-kicker">Announcement popup</p>
-            <h2>Control the first announcement students see when they enter the dashboard</h2>
+        <form class="form" id="studentForm" novalidate>
+          <h3 id="studentLevel"></h3>
+          <p>You count the sessions. Everything else counts by itself, until you type another number.</p>
+          <ul class="depth-parts" id="studentParts"></ul>
+          <label>What teachers say <input type="text" name="tags" maxlength="200" placeholder="Consistent, helps others…" autocomplete="off" /><small>A few words with commas between them. The student sees them in their profile.</small></label>
+          <p class="form-message" role="alert"></p>
+          <div class="window-actions">
+            <button type="submit" class="btn btn-primary">Save changes</button>
           </div>
-          <span class="section-link section-link-static">Student popup preview</span>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- ---------- what teachers write ---------- -->
+    <dialog class="sheet" id="announcementDialog" aria-labelledby="announcementFormTitle">
+      <div class="sheet-head">
+        <h2 id="announcementFormTitle">Announcement</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" id="announcementForm" novalidate>
+        <label class="switch"><span><strong>Show it to students</strong><span class="note">Each student sees it once, and again after you change it.</span></span><input type="checkbox" role="switch" name="isActive" /></label>
+        <label>Title <input type="text" name="title" maxlength="90" placeholder="Hackathon on Saturday…" autocomplete="off" autofocus data-required="Give the announcement a title." /></label>
+        <label>In short <textarea name="summary" rows="2" maxlength="260" placeholder="What is it, and for whom?…" data-required="Say in one or two sentences what it is about."></textarea></label>
+        <label>Details <textarea name="details" rows="4" maxlength="2000" placeholder="When, where, what to bring…" data-required="Add the details. One sentence is enough."></textarea><small>Every new line becomes its own paragraph.</small></label>
+        <div class="field-grid">
+          <label>Link <input type="text" name="ctaUrl" maxlength="400" inputmode="url" list="sitePages" placeholder="events.html…" autocomplete="off" spellcheck="false" data-link /></label>
+          <label>Button text <input type="text" name="ctaLabel" maxlength="28" placeholder="Open details" autocomplete="off" /></label>
         </div>
-
-        <div class="admin-grid announcement-admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Announcement editor</h3>
-            <form id="dashboardAnnouncementForm" class="admin-form">
-              <label class="field-group">
-                <span>Eyebrow text</span>
-                <input type="text" id="announcementEyebrow" placeholder="Latest announcement" />
-              </label>
-              <label class="field-group">
-                <span>Title</span>
-                <input type="text" id="announcementTitle" placeholder="DHIVE Demo Day has moved to Friday" required />
-              </label>
-              <label class="field-group">
-                <span>Short summary</span>
-                <textarea id="announcementSummary" rows="3"
-                  placeholder="Write the short line students should understand first." required></textarea>
-              </label>
-              <label class="field-group">
-                <span>Full details</span>
-                <textarea id="announcementDetails" rows="7"
-                  placeholder="Add all the important details students should read inside the white popup card."
-                  required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Image URL</span>
-                  <input type="text" id="announcementImageUrl" placeholder="images/class.png" />
-                </label>
-                <label class="field-group">
-                  <span>Button label</span>
-                  <input type="text" id="announcementCtaLabel" placeholder="Open event" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Button link</span>
-                <input type="text" id="announcementCtaUrl" placeholder="events.html or a public URL" />
-              </label>
-              <label class="toggle-field">
-                <span class="toggle-copy">
-                  <strong>Show popup on student entry</strong>
-                  <small>When this is on, students will see the announcement first when they open the dashboard.</small>
-                </span>
-                <span class="toggle-switch-wrap">
-                  <input type="checkbox" id="announcementIsActive" />
-                  <span class="toggle-switch" aria-hidden="true"></span>
-                </span>
-              </label>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="announcementResetBtn">
-                  Reset Form
-                </button>
-                <button type="submit" class="primary-btn" id="announcementSubmitBtn">
-                  Save Announcement
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card announcement-preview-shell">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student popup preview</p>
-                <h3>Announcement modal</h3>
-              </div>
-              <span class="editor-tag announcement-status-chip" id="announcementPreviewStatus">Popup off</span>
-            </div>
-            <div class="announcement-preview-stage">
-              <div class="announcement-preview-glass">
-                <div class="announcement-preview-card">
-                  <div class="announcement-preview-media">
-                    <img id="announcementPreviewImage" src="images/class.png" alt="Announcement preview" />
-                  </div>
-                  <div class="announcement-preview-content">
-                    <p class="announcement-preview-eyebrow" id="announcementPreviewEyebrow">Latest announcement</p>
-                    <h4 id="announcementPreviewTitle">No live dashboard popup yet</h4>
-                    <p class="announcement-preview-summary" id="announcementPreviewSummary">
-                      Save an active announcement here and students will see it as soon as they enter their dashboard.
-                    </p>
-                    <div class="announcement-preview-details" id="announcementPreviewDetails">
-                      <p>Use the form on the left to add the full message, image, and action button.</p>
-                    </div>
-                    <div class="announcement-preview-actions">
-                      <span class="announcement-preview-btn" id="announcementPreviewButton">Open details</span>
-                      <span class="announcement-preview-updated" id="announcementPreviewUpdated">Waiting for first publish</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
+        <label>Picture link <input type="text" name="imageUrl" maxlength="400" inputmode="url" placeholder="your-site.com/picture.jpg…" autocomplete="off" spellcheck="false" data-link /><small>Leave it empty for the club picture.</small></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary">Save announcement</button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
         </div>
+      </form>
+    </dialog>
 
-        <div class="admin-grid teacher-collab-grid">
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Teacher inbox</p>
-                <h3>Project collaboration requests</h3>
-              </div>
-              <span class="teacher-collab-count" id="teacherCollabCount">00</span>
-            </div>
-            <div class="stack-list teacher-collab-list" id="teacherCollabInbox"></div>
-          </article>
+    <dialog class="sheet" id="tasksDialog" aria-labelledby="tasksDialogTitle">
+      <div class="sheet-head">
+        <h2 id="tasksDialogTitle" data-new="Add a task" data-old="Edit the task"></h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" data-list="tasks" novalidate>
+        <label>Title <input type="text" name="title" maxlength="90" placeholder="Set up GitHub on your laptop…" autocomplete="off" autofocus data-required="Give the task a title." /></label>
+        <label>What should they do? <textarea name="description" rows="3" maxlength="400" placeholder="Make an account and follow three people from the club…" data-required="Say in one or two sentences what to do."></textarea></label>
+        <div class="field-grid">
+          <label>Link <input type="text" name="actionUrl" maxlength="400" inputmode="url" list="sitePages" placeholder="github.com…" autocomplete="off" spellcheck="false" data-link /></label>
+          <label>Button text <input type="text" name="actionLabel" maxlength="28" placeholder="Open" autocomplete="off" /></label>
         </div>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary" data-new="Add task" data-old="Save changes"></button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
+        </div>
+      </form>
+    </dialog>
 
-        <div class="section-heading teacher-subheading">
-          <div>
-            <p class="section-kicker">Student profile lane</p>
-            <h2>Review student details, verify assignment links, and add teacher tags that appear on the student dashboard</h2>
+    <dialog class="sheet" id="resourcesDialog" aria-labelledby="resourcesDialogTitle">
+      <div class="sheet-head">
+        <h2 id="resourcesDialogTitle" data-new="Add a resource" data-old="Edit the resource"></h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" data-list="resources" novalidate>
+        <label>Title <input type="text" name="title" maxlength="60" placeholder="Free coding books…" autocomplete="off" autofocus data-required="Give the resource a title." /></label>
+        <label>What is it good for? <textarea name="description" rows="3" maxlength="260" placeholder="Short books on every language, free to read online…" data-required="Say in one or two sentences what it is good for."></textarea></label>
+        <label>Link <input type="text" name="url" maxlength="400" inputmode="url" list="sitePages" placeholder="your-link.com…" autocomplete="off" spellcheck="false" data-link data-required="Add the link it opens." /></label>
+        <div class="field-grid">
+          <label>Small line <input type="text" name="badge" maxlength="80" placeholder="Read, about 20 minutes…" autocomplete="off" /></label>
+          <label>Button text <input type="text" name="footerRight" maxlength="28" placeholder="Open" autocomplete="off" /></label>
+        </div>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary" data-new="Add resource" data-old="Save changes"></button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet" id="eventsDialog" aria-labelledby="eventsDialogTitle">
+      <div class="sheet-head">
+        <h2 id="eventsDialogTitle" data-new="Add a session" data-old="Edit the session"></h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" data-list="events" novalidate>
+        <label>Title <input type="text" name="title" maxlength="90" placeholder="Build a chatbot in one hour…" autocomplete="off" autofocus data-required="Give the session a title." /></label>
+        <div class="field-grid field-grid-3">
+          <label>Date <input type="date" name="date" data-required="Pick the day of the session." /></label>
+          <label>Starts <input type="time" name="start" /></label>
+          <label>Ends <input type="time" name="end" /></label>
+        </div>
+        <label>What happens? <textarea name="summary" rows="3" maxlength="400" placeholder="We build it together. Bring your laptop…" data-required="Say in one or two sentences what happens."></textarea></label>
+        <div class="field-grid">
+          <label>Who runs it? <input type="text" name="mentor" maxlength="60" placeholder="DHIVE Teacher" autocomplete="off" /></label>
+          <label>Kind <input type="text" name="badge" maxlength="28" list="eventKinds" placeholder="Live" autocomplete="off" /></label>
+        </div>
+        <label>Link to join <input type="text" name="joinLink" maxlength="400" inputmode="url" placeholder="meet.google.com/abc-defg-hij…" autocomplete="off" spellcheck="false" data-link /></label>
+        <label>Goes with an assignment <select name="assignment"></select><small>Then students get a button to that assignment.</small></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary" data-new="Add session" data-old="Save changes"></button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="sheet sheet-wide" id="articlesDialog" aria-labelledby="articlesDialogTitle">
+      <div class="sheet-head">
+        <h2 id="articlesDialogTitle" data-new="Write an article" data-old="Edit the article"></h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" data-list="articles" novalidate>
+        <label>Title <input type="text" name="title" maxlength="140" placeholder="How to plan a project you will finish…" autocomplete="off" autofocus data-required="Give the article a title." /></label>
+        <label>Opening <textarea name="summary" rows="2" maxlength="400" placeholder="Why should a student read this? One or two sentences…" data-required="Write one or two opening sentences."></textarea><small>Everyone reads this in the list before they open the article.</small></label>
+        <div class="field-grid">
+          <label>Topic <input type="text" name="topic" maxlength="40" list="articleTopics" placeholder="Build Log" autocomplete="off" /></label>
+          <label>Written by <input type="text" name="author" maxlength="60" placeholder="DHIVE mentors" autocomplete="off" /></label>
+        </div>
+        <div class="editor-head">
+          <label for="articleBody">Article</label>
+          <div id="formatBar" role="group" aria-label="Format the text">
+            <button type="button" class="btn btn-ghost" data-format="bold">Bold</button>
+            <button type="button" class="btn btn-ghost" data-format="italic">Italic</button>
+            <button type="button" class="btn btn-ghost" data-format="heading">Heading</button>
+            <button type="button" class="btn btn-ghost" data-format="bullet">List</button>
+            <button type="button" class="btn btn-ghost" data-format="quote">Quote</button>
+            <button type="button" class="btn btn-ghost" data-format="code">Code</button>
+            <button type="button" class="btn btn-ghost" data-format="codeblock">Code block</button>
           </div>
-          <span class="section-link section-link-static">Live student profile sync</span>
         </div>
-
-        <div class="admin-grid student-admin-grid">
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student directory</p>
-                <h3>Profiles you can tag</h3>
-              </div>
-              <span class="editor-tag" id="studentDirectoryCount">00 students</span>
-            </div>
-            <div class="stack-list student-directory-list" id="studentDirectoryList"></div>
-          </article>
+        <textarea id="articleBody" name="body" rows="14" maxlength="60000" placeholder="Start with the problem. Show the steps. End with what worked…" data-required="The article itself is still empty."></textarea>
+        <label>Worth remembering <textarea name="supportNote" rows="2" maxlength="260" placeholder="The one thing a student should take from it…"></textarea></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary" data-new="Publish article" data-old="Save changes"></button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
         </div>
-      </section>
+      </form>
+    </dialog>
 
-      <section class="teacher-tab" id="tab-resources" data-panel="resources">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Resources controls</p>
-            <h2>Add new video, audio, or reading resources for students</h2>
-          </div>
-          <a href="resources.html" class="section-link">Open student resources</a>
+    <dialog class="sheet" id="courseDialog" aria-labelledby="courseDialogTitle">
+      <div class="sheet-head">
+        <h2 id="courseDialogTitle">Add a course</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" id="courseForm" novalidate>
+        <label>Title <input type="text" name="title" maxlength="90" placeholder="Python for games…" autocomplete="off" autofocus data-required="Give the course a title." /></label>
+        <label>What will they learn? <textarea name="description" rows="3" maxlength="400" placeholder="Build a small game and learn loops on the way…" data-required="Say in one or two sentences what they will learn."></textarea></label>
+        <label>Topic <input type="text" name="playlistLabel" maxlength="40" placeholder="Web development…" autocomplete="off" /></label>
+        <label>First video <input type="text" name="playerEmbedUrl" maxlength="400" inputmode="url" placeholder="youtube.com/watch?v=…" autocomplete="off" spellcheck="false" data-link /><small>It becomes the first lesson. You add the other lessons on the next page.</small></label>
+        <label>Course on another site <input type="text" name="courseUrl" maxlength="400" inputmode="url" placeholder="Only if it is not watched here…" autocomplete="off" spellcheck="false" data-link /></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary">Add course</button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
         </div>
+      </form>
+    </dialog>
 
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Resource editor</h3>
-            <form id="resourceForm" class="admin-form">
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Type</span>
-                  <select id="resourceType">
-                    <option value="video">Video</option>
-                    <option value="audio">Audio</option>
-                    <option value="reading">Reading</option>
-                  </select>
-                </label>
-                <label class="field-group">
-                  <span>Badge</span>
-                  <input type="text" id="resourceBadge" placeholder="Most active" required />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Meta</span>
-                  <input type="text" id="resourceMeta" placeholder="42 lessons" required />
-                </label>
-                <label class="field-group">
-                  <span>Open link</span>
-                  <input type="text" id="resourceUrl" value="#" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Title</span>
-                <input type="text" id="resourceTitle" placeholder="Video Courses" required />
-              </label>
-              <label class="field-group">
-                <span>Description</span>
-                <textarea id="resourceDescription" rows="4"
-                  placeholder="Write what students will get from this resource." required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Footer left</span>
-                  <input type="text" id="resourceFooterLeft" placeholder="Best for deep dives" />
-                </label>
-                <label class="field-group">
-                  <span>Footer right</span>
-                  <input type="text" id="resourceFooterRight" placeholder="Open path" />
-                </label>
-              </div>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="resourceCancelBtn">
-                  Cancel Edit
-                </button>
-                <button type="submit" class="primary-btn" id="resourceSubmitBtn">
-                  Add Resource
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student cards</p>
-                <h3>Published resources</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="resourceList"></div>
-          </article>
+    <dialog class="sheet" id="projectDialog" aria-labelledby="projectDialogTitle">
+      <div class="sheet-head">
+        <h2 id="projectDialogTitle">Add a project</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <form class="form" id="projectForm" novalidate>
+        <label>Name <input type="text" name="title" maxlength="90" placeholder="Library finder…" autocomplete="off" autofocus data-required="Give the project a name." /></label>
+        <label>What does it do? <textarea name="summary" rows="3" maxlength="260" placeholder="It shows which books are on the shelf right now…" data-required="Say in one or two sentences what it does."></textarea></label>
+        <label>Link <input type="text" name="projectLink" maxlength="220" inputmode="url" placeholder="your-project.com…" autocomplete="off" spellcheck="false" data-link /></label>
+        <label>Kind <input type="text" name="category" maxlength="28" list="projectKinds" placeholder="Student Build" autocomplete="off" /></label>
+        <p class="form-message" role="alert"></p>
+        <div class="window-actions">
+          <button type="submit" class="btn btn-primary">Add project</button>
+          <button type="button" class="btn" data-close-dialog>Cancel</button>
         </div>
+      </form>
+    </dialog>
 
-        <div class="section-heading teacher-subheading">
-          <div>
-            <p class="section-kicker">Video course playlist</p>
-            <h2>Create and edit the video courses and in-between assignments students open</h2>
-            <p class="section-heading-copy">
-              Assignments are created inside each course builder, between section videos, and can be linked straight into events.
-            </p>
-          </div>
-          <a href="video-courses.html" class="section-link">Open video courses</a>
-        </div>
+    <datalist id="sitePages">
+      <option value="video-courses.html">Courses</option>
+      <option value="article.html">Articles</option>
+      <option value="projects.html">Projects</option>
+      <option value="events.html">Events</option>
+      <option value="community.html">Community</option>
+      <option value="community.html#askforge">Ask a question</option>
+    </datalist>
+    <datalist id="eventKinds"><option value="Live"></option><option value="Workshop"></option><option value="Talk"></option><option value="Hackathon"></option></datalist>
+    <datalist id="articleTopics"><option value="Build Log"></option><option value="Design Journal"></option><option value="Coding Notes"></option><option value="Hackathon Prep"></option></datalist>
+    <datalist id="projectKinds"><option value="UI/UX"></option><option value="AI"></option><option value="Build Logs"></option><option value="Student Build"></option></datalist>
 
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Video course editor</h3>
-            <form id="videoCourseForm" class="admin-form">
-              <label class="field-group">
-                <span>Course title</span>
-                <input type="text" id="videoCourseTitle" placeholder="Introduction to JavaScript" required />
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Playlist label</span>
-                  <input type="text" id="videoCoursePlaylistLabel" placeholder="Frontend Playlist" required />
-                </label>
-                <label class="field-group">
-                  <span>Lessons label</span>
-                  <input type="text" id="videoCourseLessons" placeholder="12 lessons" required />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Access label</span>
-                  <input type="text" id="videoCourseAccessLabel" value="FREE" required />
-                </label>
-                <label class="field-group">
-                  <span>Open link</span>
-                  <input type="text" id="videoCourseUrl" value="course-player.html" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Description</span>
-                <textarea id="videoCourseDescription" rows="4"
-                  placeholder="Explain what students will learn in this course." required></textarea>
-              </label>
-              <label class="field-group">
-                <span>Player video embed URL</span>
-                <input type="text" id="videoCoursePlayerEmbedUrl"
-                  placeholder="https://www.youtube.com/embed/..." />
-              </label>
-              <label class="field-group">
-                <span>Authors line</span>
-                <input type="text" id="videoCourseAuthorsLine" placeholder="By Tejas Sharma and Aviral Tyagi" />
-              </label>
-              <label class="field-group">
-                <span>Overview paragraphs</span>
-                <textarea id="videoCourseOverviewText" rows="5"
-                  placeholder="Write one paragraph per line for the course overview area."></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Thumbnail image</span>
-                  <input type="text" id="videoCourseImage" value="images/session.png" />
-                </label>
-                <label class="field-group">
-                  <span>CTA label</span>
-                  <input type="text" id="videoCourseCtaLabel" value="Enroll for free" />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Mentor avatar one</span>
-                  <input type="text" id="videoCourseAvatarOne" value="images/avi.png" />
-                </label>
-                <label class="field-group">
-                  <span>Mentor avatar two</span>
-                  <input type="text" id="videoCourseAvatarTwo" value="images/tejas.png" />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Section one title</span>
-                  <input type="text" id="videoCourseSectionOneTitle" placeholder="Section 1: The Basics of JavaScript" />
-                </label>
-                <label class="field-group">
-                  <span>Section one meta</span>
-                  <input type="text" id="videoCourseSectionOneMeta" placeholder="4 lessons | 2 hr 51 min" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Section one lessons</span>
-                <textarea id="videoCourseSectionOneLessons" rows="4"
-                  placeholder="One lesson per line. Use: Lesson title | 19 min | done"></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Section two title</span>
-                  <input type="text" id="videoCourseSectionTwoTitle" placeholder="Section 2: The DOM of JavaScript" />
-                </label>
-                <label class="field-group">
-                  <span>Section two meta</span>
-                  <input type="text" id="videoCourseSectionTwoMeta" placeholder="3 lessons | 3 hr 05 min" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Section two lessons</span>
-                <textarea id="videoCourseSectionTwoLessons" rows="4"
-                  placeholder="One lesson per line. Use: Lesson title | 19 min | done"></textarea>
-              </label>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="videoCourseCancelBtn">
-                  Cancel Edit
-                </button>
-                <button type="submit" class="primary-btn" id="videoCourseSubmitBtn">
-                  Add Video Course
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Video course playlist</p>
-                <h3>Published video courses</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="videoCourseList"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="teacher-tab" id="tab-events" data-panel="events">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Events controls</p>
-            <h2>
-              Edit the upcoming session details students see on the events
-              page
-            </h2>
-          </div>
-          <a href="events.html" class="section-link">Open student events</a>
-        </div>
-
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Session editor</h3>
-            <form id="eventForm" class="admin-form">
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Badge</span>
-                  <input type="text" id="eventBadge" placeholder="Live" required />
-                </label>
-                <label class="field-group">
-                  <span>Mentor</span>
-                  <input type="text" id="eventMentor" placeholder="Aviral Tyagi" required />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Title</span>
-                <input type="text" id="eventTitle" placeholder="Introduction to Visual Design" required />
-              </label>
-              <label class="field-group">
-                <span>Summary</span>
-                <textarea id="eventSummary" rows="4" placeholder="Explain why students should care about this session."
-                  required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Date</span>
-                  <input type="date" id="eventDate" required />
-                </label>
-                <label class="field-group">
-                  <span>Time range</span>
-                  <input type="text" id="eventTimeRange" placeholder="5:00 PM - 6:00 PM" required />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Thumbnail image</span>
-                  <input type="text" id="eventImage" value="images/class.png" />
-                </label>
-                <label class="field-group">
-                  <span>Join link</span>
-                  <input type="text" id="eventJoinLink" value="#" />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Linked course</span>
-                  <select id="eventLinkedCourse">
-                    <option value="">No linked course</option>
-                  </select>
-                </label>
-                <label class="field-group">
-                  <span>Linked assignment</span>
-                  <select id="eventLinkedAssignment">
-                    <option value="">Open session only</option>
-                  </select>
-                </label>
-              </div>
-              <p class="form-helper">
-                Link a session to an in-course assignment if you want students to jump straight into that assignment from the events page.
-              </p>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="eventCancelBtn">
-                  Cancel Edit
-                </button>
-                <button type="submit" class="primary-btn" id="eventSubmitBtn">
-                  Add Session
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student lineup</p>
-                <h3>Upcoming session cards</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="eventList"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="teacher-tab" id="tab-community" data-panel="community">
-        <article class="glass-panel teacher-community-shell" id="teacherCommunityRoot">
-          <div class="community-layout">
-            <div class="feed-column">
-              <div class="feed-header">
-                <div class="toggle-tabs">
-                  <button class="t-tab active" data-tab="general" type="button">General</button>
-                  <button class="t-tab" data-tab="askforge" type="button">AskForge</button>
-                </div>
-              </div>
-
-              <div class="create-post-box single-row">
-                <div class="post-left">
-                  <img src="images/avi.png" alt="User" class="post-avatar" id="composerAvatar" />
-                  <input type="text" class="post-input" placeholder="How was your Day ?" />
-                </div>
-                <div class="post-right">
-                  <input type="file" id="imageUpload" style="display: none;" accept="image/*,video/*" />
-                  <button class="btn-icon" id="btnUploadGif" type="button">
-                    <span class="icon-gif" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" fill="none">
-                        <path d="M12 15.5V5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-                        <path d="M8.5 9L12 5.5L15.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path d="M5.5 15.5V17.25C5.5 18.2165 6.2835 19 7.25 19H16.75C17.7165 19 18.5 18.2165 18.5 17.25V15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-                      </svg>
-                    </span>
-                    <span>Upload</span>
-                  </button>
-                  <button class="btn-post" type="button">
-                    Post <span class="post-arrow">></span>
-                  </button>
-                </div>
-              </div>
-
-              <div id="view-general" class="feed-view active">
-                <div class="post-feed">
-                  <div class="post-card">
-                    <div class="post-author-row">
-                      <img src="images/tejas.png" alt="Tejas Sharma" class="post-avatar" />
-                      <div class="author-heading">
-                        <h4 class="author-name">Tejas Sharma</h4>
-                      </div>
-                    </div>
-                    <div class="post-bubble-container">
-                      <div class="post-bubble">
-                        <p class="post-text">Loading the live community feed...</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-                <div id="view-askforge" class="feed-view">
-                  <div class="askforge-header" id="askforge">
-                    <div class="search-summary">
-                      <h2 class="question-count">21,45,735 Questions</h2>
-                      <div class="filter-pills">
-                        <button class="filter-pill active" data-question-filter="newest" type="button">Newest</button>
-                        <button class="filter-pill" data-question-filter="unanswered" type="button">Unanswered</button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="question-composer">
-                    <div class="question-composer-head">
-                      <div>
-                        <p class="section-kicker">Ask Your Doubt</p>
-                        <p class="question-composer-note">Describe the error clearly so the community can understand it and answer faster.</p>
-                      </div>
-                    </div>
-                    <div class="question-form-grid">
-                      <input type="text" class="question-title-input" placeholder="Short title for your question (optional)" />
-                      <textarea class="question-description-input" placeholder="Describe the error, what you already tried, and where the issue happens."></textarea>
-                    </div>
-                    <div class="question-form-actions">
-                      <span class="question-form-message">Your doubt will appear below as soon as you post it.</span>
-                      <button class="ask-question-btn" type="button">Ask Question</button>
-                    </div>
-                  </div>
-
-                  <div class="question-list">
-                    <!-- Question cards rendered by teacher-dashboard.js from database -->
-                  </div>
-              </div>
-
-              <div id="view-answer" class="feed-view">
-                <!-- Answer detail view rendered by teacher-dashboard.js -->
-              </div>
-
-              <div class="widgets-column">
-                <div class="search-widget-new">
-                  <span class="search-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <circle cx="11" cy="11" r="5.75" stroke="currentColor" stroke-width="1.9"></circle>
-                      <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
-                    </svg>
-                  </span>
-                  <input type="text" placeholder="Search Anything" class="search-input" id="communitySearchInput" />
-                </div>
-
-                <div class="widget-box premium-card">
-                  <h3 class="widget-title">Notifications</h3>
-                  <div class="notif-list" aria-live="polite"></div>
-                </div>
-
-                <div class="widget-box premium-card">
-                  <h3 class="widget-title">#Trending Things</h3>
-                  <div class="trending-grid"></div>
-                </div>
-
-                <div class="widget-box premium-card">
-                  <h3 class="widget-title">Famous Doubts</h3>
-                  <div class="famous-doubts-list"></div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </section>
-
-      <section class="teacher-tab" id="tab-projects" data-panel="projects">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Projects lane</p>
-            <h2>
-              Publish spotlight projects that appear in the student projects
-              section
-            </h2>
-          </div>
-          <a href="projects.html" class="section-link">Open student projects</a>
-        </div>
-
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Spotlight project publisher</h3>
-            <form id="teacherProjectForm" class="admin-form">
-              <label class="field-group">
-                <span>Project title</span>
-                <input type="text" id="teacherProjectTitle" placeholder="VoicePal Assistant" required />
-              </label>
-              <label class="field-group">
-                <span>Summary</span>
-                <textarea id="teacherProjectSummary" rows="4"
-                  placeholder="Describe why this project deserves the spotlight on the student projects page."
-                  required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Category</span>
-                  <input type="text" id="teacherProjectCategory" value="Student Build" />
-                </label>
-                <label class="field-group">
-                  <span>Badge</span>
-                  <input type="text" id="teacherProjectBadge" value="Teacher Spotlight" />
-                </label>
-              </div>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Status</span>
-                  <input type="text" id="teacherProjectStatus" value="Spotlight" />
-                </label>
-                <label class="field-group">
-                  <span>Live project link</span>
-                  <input type="url" id="teacherProjectLink" placeholder="https://your-project.com" />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Image path</span>
-                <input type="text" id="teacherProjectImage" value="images/session.png" />
-              </label>
-              <div class="form-actions">
-                <button type="submit" class="primary-btn" id="teacherProjectSubmitBtn">
-                  Publish Spotlight Project
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student project lane</p>
-                <h3>Published public projects</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="teacherProjectList"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="teacher-tab" id="tab-articles" data-panel="articles">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Authority articles</p>
-            <h2>
-              Add and edit the highlighted articles every student should
-              notice first
-            </h2>
-          </div>
-          <a href="article.html" class="section-link">Open student articles</a>
-        </div>
-
-        <div class="admin-grid">
-          <article class="glass-panel form-card">
-            <h3>Authority article editor</h3>
-            <form id="articleAuthorityForm" class="admin-form">
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Author</span>
-                  <input type="text" id="authorityAuthor" placeholder="DHIVE Authority" required />
-                </label>
-                <label class="field-group">
-                  <span>Meta label</span>
-                  <input type="text" id="authorityMeta" placeholder="Mentor reviewed" required />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Title</span>
-                <input type="text" id="authorityTitle" placeholder="The authority article title" required />
-              </label>
-              <label class="field-group">
-                <span>Summary</span>
-                <textarea id="authoritySummary" rows="4" placeholder="Explain why every student should open this piece."
-                  required></textarea>
-              </label>
-              <label class="field-group">
-                <span>Reader takeaway</span>
-                <textarea id="authoritySupportNote" rows="3" placeholder="State the one lesson students should keep after reading."
-                  required></textarea>
-              </label>
-              <label class="field-group">
-                <span>Full article body</span>
-                <textarea id="authorityBody" rows="10" placeholder="Write the full authority article here. You can use headings, lists, quotes, and code-style formatting."
-                  required></textarea>
-              </label>
-              <div class="field-row">
-                <label class="field-group">
-                  <span>Topic</span>
-                  <input type="text" id="authorityTopic" placeholder="Presentation" required />
-                </label>
-                <label class="field-group">
-                  <span>Read time</span>
-                  <input type="text" id="authorityReadTime" placeholder="5 min read" required />
-                </label>
-              </div>
-              <label class="field-group">
-                <span>Reads label</span>
-                <input type="text" id="authorityReads" placeholder="1.2k reads" required />
-              </label>
-              <div class="form-actions">
-                <button type="button" class="ghost-btn" id="articleCancelBtn">
-                  Cancel Edit
-                </button>
-                <button type="submit" class="primary-btn" id="articleSubmitBtn">
-                  Add Authority Article
-                </button>
-              </div>
-            </form>
-          </article>
-
-          <article class="glass-panel list-card">
-            <div class="list-head">
-              <div>
-                <p class="section-kicker">Student highlights</p>
-                <h3>Published authority picks</h3>
-              </div>
-            </div>
-            <div class="stack-list" id="authorityArticleList"></div>
-          </article>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <script type="module" src="teacher-dashboard.js"></script>
-</body>
-
+    <script type="module" src="teacher-dashboard.js"></script>
+  </body>
 </html>

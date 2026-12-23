@@ -2,358 +2,172 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard - DHIVE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Home - DHIVE</title>
+    <meta name="theme-color" content="#020a17" />
     <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="dashboard.css" />
-    <script>
-      (function() {
-        try {
-          const cachedName = localStorage.getItem('hacklab.userDisplayName');
-          if (cachedName && cachedName !== 'HackLab Student' && cachedName !== 'HackLab Member' && cachedName !== 'DHIVE Member') {
-            document.addEventListener('DOMContentLoaded', function() {
-              const u = document.getElementById('userName');
-              const p = document.getElementById('profileName');
-              if (u) u.textContent = cachedName;
-              if (p) p.textContent = cachedName;
-            });
-          }
-        } catch (_) {}
-      })();
-    </script>
-      <link rel="stylesheet" href="page-transitions.css">
+    <link rel="stylesheet" href="page-transitions.css" />
     <script src="page-transitions.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
     <link rel="stylesheet" href="theme.css" />
+    <script src="menu.js"></script>
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to your dashboard</a>
     <div class="dashboard-wrapper">
-      <aside class="sidebar">
-        <div class="sidebar-top">
-          <div class="sidebar-logo">
-            <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-            <span class="logo-text">DHIVE</span>
+      <header class="site-bar">
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Wide menu" aria-expanded="false"><svg aria-hidden="true"><use href="images/icons.svg#menu" /></svg></button>
+        <a href="dashboard.html" class="site-logo" aria-label="DHIVE home"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+        <button type="button" class="btn site-search" id="searchOpen" aria-keyshortcuts="/"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><span>Search</span></button>
+        <nav class="site-nav" aria-label="Main">
+          <a href="dashboard.html" class="nav-item active" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#home" /></svg><span>Home</span></a>
+          <a href="resources.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#book" /></svg><span>Resources</span></a>
+          <a href="events.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#calendar" /></svg><span>Events</span></a>
+          <a href="community.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#users" /></svg><span>Community</span></a>
+          <a href="projects.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#box" /></svg><span>Projects</span></a>
+          <a href="article.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#file" /></svg><span>Articles</span></a>
+        </nav>
+        <div class="site-tools">
+          <a class="btn site-doubt" href="community.html#askforge"><svg aria-hidden="true"><use href="images/icons.svg#help" /></svg><span>Ask a doubt</span></a>
+          <button type="button" class="account" popovertarget="accountMenu"><span class="sr-only">Your account</span><img src="images/avatar.png" alt="" width="36" height="36" /><span class="account-text"><span class="account-name"></span><span class="account-depth" hidden></span></span></button>
+          <div class="account-menu" id="accountMenu" popover>
+            <a href="dashboard.html#profile"><svg aria-hidden="true"><use href="images/icons.svg#user" /></svg>Your profile</a>
+            <button type="button" id="logoutBtn"><svg aria-hidden="true"><use href="images/icons.svg#logout" /></svg>Log out</button>
           </div>
-          <p class="sidebar-label">Dashboard</p>
-          <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item active">
-              <img src="images/overview.png" alt="" class="nav-icon" />
-              <span>Overview</span>
-            </a>
-            <a href="resources.html" class="nav-item">
-              <img src="images/resources-nav.png" alt="" class="nav-icon" />
-              <span>Resources</span>
-            </a>
-            <a href="events.html" class="nav-item">
-              <img src="images/events-nav.png" alt="" class="nav-icon" />
-              <span>Events</span>
-            </a>
-            <a href="community.html" class="nav-item">
-              <img src="images/community-nav.png" alt="" class="nav-icon" />
-              <span>Community</span>
-            </a>
-            <a href="projects.html" class="nav-item">
-              <img src="images/projects-nav.png" alt="" class="nav-icon" />
-              <span>Projects</span>
-            </a>
-            <a href="article.html" class="nav-item">
-              <img src="images/article-nav.png" alt="" class="nav-icon" />
-              <span>Articles</span>
-            </a>
-          </nav>
+        </div>
+      </header>
+
+      <main class="home" id="main" tabindex="-1">
+        <div class="sea" id="sea" aria-hidden="true">
+          <canvas></canvas>
+          <img class="sea-mark" id="seaMark" src="images/dhive/mark.svg" alt="" width="92" height="30" />
         </div>
 
-        <div class="sidebar-bottom">
-          <a href="community.html#askforge" class="sidebar-doubt">
-            <span class="doubt-icon" aria-hidden="true"></span>
-            <span>Having a doubt</span>
-          </a>
-          <button class="logout-btn" id="logoutBtn" type="button">
-            <span class="logout-icon" aria-hidden="true"></span>
-            <span>Log Out</span>
-          </button>
-        </div>
-      </aside>
+        <section class="now" id="now" aria-labelledby="nowTitle">
+          <h1 id="nowTitle" tabindex="-1"><span class="skeleton"></span><span class="skeleton"></span></h1>
+          <p id="nowText"></p>
+          <div class="now-actions" id="nowActions"></div>
+        </section>
 
-      <main class="main-content">
-        <div class="greeting">
-          <h1>Hello <strong id="userName">Student</strong></h1>
-          <p id="dashboardGreetingCopy">
-            Your dashboard is syncing with your latest profile and teacher
-            updates.
-          </p>
-        </div>
-
-        <section class="banner-card">
-          <div class="banner-text">
-            <p class="banner-kicker" id="heroKicker">Teacher sync</p>
-            <h2 id="heroTitle">
-              Your next live learning moment will show up here.
-            </h2>
-            <p id="heroSummary">
-              As sessions are published, this hero area will turn into a quick
-              launch point for the next class.
-            </p>
-            <div class="banner-meta" id="heroMeta">
-              <span class="banner-meta-chip">Loading session details</span>
-            </div>
-            <div class="banner-actions">
-              <button class="btn-join" id="heroPrimaryBtn" type="button">
-                Open Events
-              </button>
-              <a
-                class="btn-arrow"
-                id="heroSecondaryLink"
-                href="events.html"
-                aria-label="Open events"
-              >
-                <img src="images/Arrow up-right.png" alt="" />
-              </a>
-            </div>
+        <section class="week" id="weekSection" aria-labelledby="weekTitle">
+          <h2 class="sr-only" id="weekTitle" aria-live="polite">Next 7 days</h2>
+          <ol class="days" id="days"></ol>
+          <div class="week-nav">
+            <button type="button" class="btn btn-ghost" id="weekPrev"><svg aria-hidden="true"><use href="images/icons.svg#left" /></svg><span>Previous 7 days</span></button>
+            <button type="button" class="btn btn-ghost" id="weekNext"><span>Next 7 days</span><svg aria-hidden="true"><use href="images/icons.svg#right" /></svg></button>
           </div>
         </section>
 
-        <section class="stats-row">
-          <div class="stat-card" data-route="video-courses.html" tabindex="0" role="link" aria-label="Open video courses">
-            <img src="images/learning 1.png" alt="" class="stat-icon" />
-            <div class="stat-number" id="completedCoursesCount">0</div>
-            <div class="stat-label">Courses</div>
-            <div class="stat-sub">(completed)</div>
+        <section class="open" id="openSection" aria-labelledby="openTitle">
+          <div class="open-head">
+            <h2 id="openTitle">Any time</h2>
+            <button type="button" class="btn btn-ghost" id="openAll" hidden>See all</button>
           </div>
-          <div class="stat-card" data-route="events.html" tabindex="0" role="link" aria-label="Open events">
-            <img src="images/events.png" alt="" class="stat-icon" />
-            <div class="stat-number" id="attendedEventsCount">0</div>
-            <div class="stat-label">Events</div>
-            <div class="stat-sub">(attended)</div>
-          </div>
-          <div class="stat-card" data-route="projects.html" tabindex="0" role="link" aria-label="Open projects">
-            <img src="images/projects.png" alt="" class="stat-icon" />
-            <div class="stat-number" id="submittedProjectsCount">0</div>
-            <div class="stat-label">Projects</div>
-            <div class="stat-sub">(submitted)</div>
-          </div>
-          <div class="stat-card" data-route="#action-queue" tabindex="0" role="link" aria-label="Open action queue">
-            <img src="images/assignments.png" alt="" class="stat-icon" />
-            <div class="stat-number" id="completedAssignmentsCount">0</div>
-            <div class="stat-label">Assignments</div>
-            <div class="stat-sub">(completed)</div>
-          </div>
-        </section>
-
-        <section class="rank-section">
-          <div class="rank-header">
-            <div class="rank-title">
-              <h3>Rank Enhancement Tasks</h3>
-              <p>Teacher-published checkpoints for your next jump</p>
-            </div>
-            <div class="rank-badges">
-              <span class="badge badge-green"
-                ><span class="badge-dot"></span>Beginner</span
-              >
-              <span class="badge badge-yellow"
-                ><span class="badge-dot"></span>Intermediate</span
-              >
-              <span class="badge badge-red"
-                ><span class="badge-dot"></span>Expert</span
-              >
-            </div>
-          </div>
-
-          <div id="taskCards"></div>
-        </section>
-
-        <section class="focus-section">
-          <div class="focus-grid">
-            <article class="focus-card">
-              <div class="focus-card-head">
-                <div>
-                  <p class="section-kicker">Learning focus</p>
-                  <h3>Progress tracker</h3>
-                </div>
-                <span class="focus-pill" id="progressSummaryPill"
-                  >00 active</span
-                >
-              </div>
-              <div class="progress-list" id="progressList"></div>
-            </article>
-
-            <article class="focus-card" id="action-queue">
-              <div class="focus-card-head">
-                <div>
-                  <p class="section-kicker">Assignments</p>
-                  <h3>Action queue</h3>
-                </div>
-                <span class="focus-pill" id="assignmentSummaryPill"
-                  >00 open</span
-                >
-              </div>
-              <div class="assignment-list" id="assignmentList"></div>
-            </article>
-          </div>
+          <ul class="open-list" id="openList"></ul>
         </section>
       </main>
-
-      <aside class="right-panel">
-        <section class="profile-card">
-          <div class="profile-header">
-            <h2>Profile</h2>
-            <button class="edit-icon-btn" id="profileEditBtn" type="button" aria-label="Edit profile">
-              <img src="images/Edit.png" alt="" class="edit-icon" />
-            </button>
-          </div>
-          <div class="profile-avatar-wrap">
-            <img
-              src="images/avatar.png"
-              alt="Student"
-              class="profile-avatar"
-              id="profileAvatar"
-            />
-          </div>
-          <div class="profile-name-wrap">
-            <h3 class="profile-name" id="profileName">Student</h3>
-            <span class="profile-verified-badge" id="profileVerifiedBadge" hidden aria-label="Verified" title="Verified">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path class="verified-shield" d="M12 1.8l2.62 2.2 3.39-.34 1.56 3.03 3.03 1.56-.34 3.39L24.2 12l-2.2 2.62.34 3.39-3.03 1.56-1.56 3.03-3.39-.34L12 24.2l-2.62-2.2-3.39.34-1.56-3.03-3.03-1.56.34-3.39L-.2 12l2.2-2.62-.34-3.39 3.03-1.56 1.56-3.03 3.39.34L12 1.8z"></path>
-                <path class="verified-check" d="M9.9 15.85L6.65 12.6l1.56-1.56 1.69 1.69 4.89-4.89 1.56 1.56-6.45 6.45z"></path>
-              </svg>
-            </span>
-          </div>
-          <p class="profile-subtitle" id="profileSubtitle">Starter Track</p>
-          <p class="profile-email" id="profileEmail">Loading profile</p>
-          <div class="profile-chip-row" id="profileQuickStats"></div>
-          <div class="profile-tags" id="profileTags"></div>
-        </section>
-
-        <section class="calendar-section">
-          <div class="calendar-header">
-            <button class="cal-nav" id="calPrev" type="button">&larr;</button>
-            <span class="cal-title" id="calTitle">March 2026</span>
-            <button class="cal-nav" id="calNext" type="button">&rarr;</button>
-          </div>
-          <div class="calendar-day-row" id="calendarDayRow"></div>
-        </section>
-
-        <section class="collab-inbox-panel">
-          <div class="collab-inbox-head">
-            <div>
-              <p class="section-kicker">Collaboration inbox</p>
-              <h3>Project requests</h3>
-            </div>
-            <span class="collab-inbox-count" id="collabInboxCount">00</span>
-          </div>
-          <div class="collab-inbox-list" id="collabInboxList"></div>
-          <div class="collab-network-list" id="collabNetworkList"></div>
-        </section>
-      </aside>
     </div>
 
-    <div class="profile-edit-modal" id="profileEditModal" hidden>
-      <div class="profile-edit-backdrop" data-profile-dismiss></div>
-      <div class="profile-edit-shell" role="dialog" aria-modal="true" aria-labelledby="profileEditTitle">
-        <button class="profile-edit-close" id="profileEditClose" type="button" aria-label="Close profile editor">
-          Close
-        </button>
-        <div class="profile-edit-surface">
-          <div class="profile-edit-head">
+    <dialog class="search" id="searchDialog" aria-label="Search DHIVE">
+      <div class="search-box">
+        <svg aria-hidden="true"><use href="images/icons.svg#search" /></svg>
+        <input type="search" id="searchInput" placeholder="Search courses, events, projects…" aria-label="Search courses, events and projects" autocomplete="off" spellcheck="false" />
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close search"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <ul class="search-results" id="searchResults"></ul>
+    </dialog>
+
+    <dialog class="sheet" id="listDialog" aria-labelledby="listTitle">
+      <div class="sheet-head">
+        <h2 id="listTitle" tabindex="-1" autofocus>Any time</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-dialog aria-label="Close"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+      </div>
+      <ul class="open-list" id="listOpen"></ul>
+      <div id="listDoneSection">
+        <h3>Done</h3>
+        <ul class="open-list" id="listDone"></ul>
+      </div>
+    </dialog>
+
+    <dialog class="profile" id="profileDialog" aria-labelledby="profileName">
+      <div id="depth"></div>
+
+      <div class="profile-side">
+        <button type="button" class="btn btn-ghost btn-icon profile-close" data-close-dialog aria-label="Close profile"><svg aria-hidden="true"><use href="images/icons.svg#close" /></svg></button>
+
+        <div id="profileView">
+          <div class="profile-head">
+            <img src="images/avatar.png" alt="" id="profileAvatar" width="64" height="64" />
             <div>
-              <p class="section-kicker">Personal details</p>
-              <h2 id="profileEditTitle">Update your profile</h2>
+              <h2 id="profileName" tabindex="-1" autofocus>Student</h2>
+              <p id="profileSubtitle"></p>
             </div>
-            <p class="profile-edit-copy" id="profileVerifyStatus">
-              Update your personal and contact details for your student profile.
-            </p>
           </div>
+          <p class="profile-tags" id="profileTags" hidden></p>
+          <button type="button" class="btn profile-edit" data-action="edit-profile">Edit profile</button>
 
-          <form class="profile-edit-form" id="profileEditForm">
-            <div class="profile-edit-grid">
-              <label class="profile-field">
-                <span>Display name</span>
-                <input type="text" id="profileEditName" required />
-              </label>
-              <label class="profile-field">
-                <span>Contact email</span>
-                <input type="email" id="profileEditEmail" />
-              </label>
-              <label class="profile-field">
-                <span>Headline</span>
-                <input type="text" id="profileEditHeadline" placeholder="Frontend builder and presentation mentor" />
-              </label>
-              <label class="profile-field">
-                <span>School / Organization</span>
-                <input type="text" id="profileEditSchool" placeholder="DHIVE" />
-              </label>
-              <label class="profile-field">
-                <span>Track</span>
-                <input type="text" id="profileEditTrack" placeholder="UI/UX, Coding, AI" />
-              </label>
-              <label class="profile-field">
-                <span>Location</span>
-                <input type="text" id="profileEditLocation" placeholder="Noida, India" />
-              </label>
-              <label class="profile-field">
-                <span>Phone</span>
-                <input type="text" id="profileEditPhone" placeholder="+91 ..." />
-              </label>
-              <label class="profile-field">
-                <span>Portfolio</span>
-                <input type="url" id="profileEditPortfolio" placeholder="https://..." />
-              </label>
-            </div>
+          <h3 id="depthTitle"></h3>
+          <p id="depthText"></p>
+          <div class="window-actions" id="depthActions"></div>
 
-            <label class="profile-field">
-              <span>About</span>
-              <textarea id="profileEditBio" rows="5" placeholder="Share what you are building, learning, and looking to collaborate on."></textarea>
-            </label>
+          <ul class="depth-parts" id="depthParts"></ul>
 
-            <div class="profile-edit-actions">
-              <span class="profile-edit-feedback" id="profileEditFeedback"></span>
-              <button class="profile-edit-secondary" id="profileEditCancel" type="button">
-                Cancel
-              </button>
-              <button class="profile-edit-primary" type="submit">
-                Save details
-              </button>
-            </div>
-          </form>
+          <div id="partnerSection" hidden>
+            <h3>Project partners</h3>
+            <ul class="partner-list" id="partnerList"></ul>
+          </div>
+        </div>
+
+        <form class="form" id="profileEditForm" hidden>
+          <h2 id="profileEditTitle">Edit profile</h2>
+          <p>Teachers can see these details. Your name also shows on your posts and projects.</p>
+          <div class="field-grid">
+            <label>Name <input type="text" name="displayName" required minlength="2" maxlength="60" autocomplete="name" /></label>
+            <label>Email <input type="email" name="email" spellcheck="false" maxlength="120" autocomplete="email" /></label>
+            <label>Headline <input type="text" name="headline" maxlength="80" placeholder="I build small web games…" /></label>
+            <label>School <input type="text" name="school" maxlength="80" autocomplete="organization" /></label>
+            <label>Interest <input type="text" name="track" maxlength="60" placeholder="Design, coding, AI…" /></label>
+            <label>City <input type="text" name="location" maxlength="60" /></label>
+            <label>Phone <input type="tel" name="phone" maxlength="20" autocomplete="tel" /></label>
+            <label>Portfolio link <input type="url" name="portfolioUrl" maxlength="200" placeholder="https://your-site.com…" spellcheck="false" /></label>
+          </div>
+          <label>About you <textarea name="bio" rows="3" maxlength="600"></textarea></label>
+          <p class="form-message" id="profileEditMessage" role="status"></p>
+          <div class="window-actions">
+            <button type="submit" class="btn btn-primary" id="profileSaveBtn">Save profile</button>
+            <button type="button" class="btn" id="profileCancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="sheet announcement" id="announcementDialog" aria-labelledby="announcementTitle">
+      <img id="announcementImage" src="images/dhive/waterline.webp" alt="" width="680" height="220" />
+      <div>
+        <h2 id="announcementTitle" tabindex="-1" autofocus></h2>
+        <p id="announcementSummary"></p>
+        <div id="announcementDetails"></div>
+        <div class="window-actions">
+          <a class="btn btn-primary" id="announcementLink" href="events.html"></a>
+          <button type="button" class="btn" data-close-dialog>Close</button>
         </div>
       </div>
-    </div>
+    </dialog>
 
-    <div class="dashboard-announcement-modal" id="dashboardAnnouncementModal" hidden>
-      <div class="dashboard-announcement-backdrop" data-announcement-dismiss></div>
-      <div class="dashboard-announcement-shell" role="dialog" aria-modal="true" aria-labelledby="dashboardAnnouncementTitle">
-        <button class="dashboard-announcement-close" id="dashboardAnnouncementClose" type="button" aria-label="Close announcement">
-          Close
-        </button>
-        <div class="dashboard-announcement-surface">
-          <div class="dashboard-announcement-media">
-            <img id="dashboardAnnouncementImage" src="images/class.png" alt="Announcement image" />
-          </div>
-          <div class="dashboard-announcement-content">
-            <p class="dashboard-announcement-eyebrow" id="dashboardAnnouncementEyebrow">Latest announcement</p>
-            <h2 id="dashboardAnnouncementTitle">No announcement is live right now.</h2>
-            <p class="dashboard-announcement-summary" id="dashboardAnnouncementSummary">
-              Teacher updates will appear here first when a new dashboard announcement is published.
-            </p>
-            <div class="dashboard-announcement-details" id="dashboardAnnouncementDetails"></div>
-            <div class="dashboard-announcement-actions">
-              <button class="dashboard-announcement-primary" id="dashboardAnnouncementAction" type="button">
-                Open details
-              </button>
-              <button class="dashboard-announcement-secondary" id="dashboardAnnouncementDismiss" type="button">
-                Continue to dashboard
-              </button>
-            </div>
-            <p class="dashboard-announcement-updated" id="dashboardAnnouncementUpdated">
-              Waiting for the next teacher update
-            </p>
-          </div>
-        </div>
+    <div class="tour-card" id="tourCard" role="dialog" aria-labelledby="tourTitle" aria-describedby="tourText" hidden>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="window-actions">
+        <button type="button" class="btn btn-primary" id="tourNext">Next</button>
+        <button type="button" class="btn" id="tourSkip">Skip</button>
       </div>
     </div>
 

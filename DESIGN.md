@@ -55,3 +55,27 @@ coral lights both and draws a dotted line between them. The scuba diver was remo
 - `og:image` uses the live address https://davhacklab.github.io/. Change it in build_index.py if the domain changes.
 - Logo: the user's supplied one-shape mark, traced to vector (`.claude/logo/trace.py`, viewBox 0 0 270.4 89.1) in `images/dhive/mark.svg`, `favicon.svg`, `images/logo.png`; 4K PNGs `images/dhive/logo-white-4k.png` and `logo-navy-4k.png`. Earlier marks in `.claude/backup/logo-v1` and `logo-v2`.
 - Cursor: the normal system cursor everywhere. No custom cursors.
+
+## Member pages (after sign-in)
+Idea: half above the water, half below. Above is the one thing to do now, below is what is coming. One screen, one answer.
+Colours, type and water follow the landing page; the menu on the left makes it an app (the user found a top bar too much like a landing page). Sign-in and the 404 page lie on the same sea.
+
+- `theme.css` is linked last and wins: tokens, the menu, the tabs on phones, page heads, buttons, forms, windows, lists.
+  Page stylesheets hold only what is special to a page. To override a shared rule there, start the selector with `body `.
+- Colour: night water (`--abyss`), white type, one light blue (`--accent`) that only means "here" or "now". Coral (`--coral`) only marks what is late, deleting and errors.
+  No other hues, no coloured pills, no dots, no labels in capitals. Corners 4px, windows 8px.
+- Buttons: one solid white button per view (`.btn-primary`), it does the main thing. The rest are quiet (`.btn`) or bare (`.btn-ghost`).
+  The label says what happens ("Join session", "Hand in"). In a window the main button comes first, on the left. Targets are at least 44px on phones.
+- Type: Inter Display for headings (the size switches Inter to it), Inter for text. Smallest text 13px, only the tab names on phones are smaller.
+- Student home (`dashboard.html`, `home-items.js`, `tide.js`): the headline is the most urgent item. `rank` in `home-items.js` decides, and `scripts/check-home.mjs` checks it.
+  Seven days lie under the wave; picking one changes the headline and the DHIVE mark swims there. Busy days lift the water and glow, plankton lights up where it is stirred.
+  The user chose this wave over a mascot banner, and turned down a dashboard made of cards.
+- Teacher home (`teacher-dashboard.html`, `teacher-items.js`): the same sea. Above is the work to check, below is every student at their own depth.
+- Depth Meter (`depth-meter.js`, asked for by the user): the level in the profile is a depth. Sunlight zone 0 m Beginner, Twilight 200 m Intermediate,
+  Midnight 1,000 m Advanced, the abyss 4,000 m Expert. What earns metres is in `course-content.js`. The number also stands under the name in the menu.
+  This is the one dive instrument. The rule that the site must not read as a dive shop still holds.
+- Other pages: title above the same water, main button on the right, then plain rows with thin lines between them. No boxes around everything.
+- Menu (`.site-bar`, its width is `--side`): 236px or 88px with small words, switched by the button at its top (`menu.js`, remembered on the device). Between 901 and 1280px it starts slim and opens over the page. Tabs at the bottom below that. Search on top, account at the bottom. Sign-in and 404 have none.
+- Breakpoints: 900px and 1100px (one column). A long word breaks instead of widening the page.
+- Every list has a friendly empty text. A failed load shows one notice, and saving over a list that did not load is refused (`saveContent`).
+- Motion: 160 to 300 ms, on what was touched. With reduced motion the sea is a still picture. Without WebGL the page shows plain dark water. It stops drawing when it is off screen.

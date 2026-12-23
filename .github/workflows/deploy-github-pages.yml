@@ -1,8 +1,7 @@
 name: Deploy GitHub Pages
 
+# Only by hand: these pages need the server in server/, which GitHub Pages cannot run. See MILESWEB_DEPLOY.md.
 on:
-  push:
-    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -25,16 +24,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm install
 
       - name: Build static site
         run: npm run build
-        env:
-          HACKLAB_API_URL: ${{ secrets.HACKLAB_API_URL }}
-          HACKLAB_PAGES_BASE: ${{ vars.HACKLAB_PAGES_BASE }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

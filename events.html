@@ -14,205 +14,55 @@
     <script src="page-transitions.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
     <link rel="stylesheet" href="theme.css" />
+    <script src="menu.js"></script>
   </head>
 
   <body>
     <div class="dashboard-wrapper">
-      <aside class="sidebar">
-        <div class="sidebar-top">
-          <div class="sidebar-logo">
-            <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-            <span class="logo-text">DHIVE</span>
+      <header class="site-bar">
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Wide menu" aria-expanded="false"><svg aria-hidden="true"><use href="images/icons.svg#menu" /></svg></button>
+        <a href="dashboard.html" class="site-logo" aria-label="DHIVE home"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+        <a class="btn site-search" href="dashboard.html#search"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><span>Search</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="dashboard.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#home" /></svg><span>Home</span></a>
+          <a href="resources.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#book" /></svg><span>Resources</span></a>
+          <a href="events.html" class="nav-item active" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#calendar" /></svg><span>Events</span></a>
+          <a href="community.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#users" /></svg><span>Community</span></a>
+          <a href="projects.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#box" /></svg><span>Projects</span></a>
+          <a href="article.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#file" /></svg><span>Articles</span></a>
+        </nav>
+        <div class="site-tools">
+          <a class="btn site-doubt" href="community.html#askforge"><svg aria-hidden="true"><use href="images/icons.svg#help" /></svg><span>Ask a doubt</span></a>
+          <button type="button" class="account" popovertarget="accountMenu"><span class="sr-only">Your account</span><img src="images/avatar.png" alt="" width="36" height="36" /><span class="account-text"><span class="account-name"></span><span class="account-depth" hidden></span></span></button>
+          <div class="account-menu" id="accountMenu" popover>
+            <a href="dashboard.html#profile"><svg aria-hidden="true"><use href="images/icons.svg#user" /></svg>Your profile</a>
+            <button type="button" id="logoutBtn"><svg aria-hidden="true"><use href="images/icons.svg#logout" /></svg>Log out</button>
           </div>
-          <p class="sidebar-label">Dashboard</p>
-          <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item">
-              <img src="images/overview.png" alt="" class="nav-icon" />
-              <span>Overview</span>
-            </a>
-            <a href="resources.html" class="nav-item">
-              <img src="images/resources-nav.png" alt="" class="nav-icon" />
-              <span>Resources</span>
-            </a>
-            <a href="events.html" class="nav-item active">
-              <img src="images/events-nav.png" alt="" class="nav-icon" />
-              <span>Events</span>
-            </a>
-            <a href="community.html" class="nav-item">
-              <img src="images/community-nav.png" alt="" class="nav-icon" />
-              <span>Community</span>
-            </a>
-            <a href="projects.html" class="nav-item">
-              <img src="images/projects-nav.png" alt="" class="nav-icon" />
-              <span>Projects</span>
-            </a>
-            <a href="article.html" class="nav-item">
-              <img src="images/article-nav.png" alt="" class="nav-icon" />
-              <span>Articles</span>
-            </a>
-          </nav>
         </div>
-        <div class="sidebar-bottom">
-          <a href="community.html#askforge" class="sidebar-doubt">
-            <span class="sidebar-doubt-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M7 8.75C7 7.7835 7.7835 7 8.75 7H15.25C16.2165 7 17 7.7835 17 8.75V12.25C17 13.2165 16.2165 14 15.25 14H12.2L9.5 16.3V14H8.75C7.7835 14 7 13.2165 7 12.25V8.75Z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <span>Having a doubt?</span>
-          </a>
-          <button class="logout-btn" id="logoutBtn">
-            <span class="logout-btn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M5 12H16.5"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M12.5 8L16.5 12L12.5 16"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <span>Log Out</span>
-          </button>
-        </div>
-      </aside>
+      </header>
 
       <main class="main-content">
-        <section class="events-hero glass-panel">
-          <div class="hero-copy">
-            <p class="eyebrow">Live Calendar</p>
-            <h1>
-              See what is coming up and jump into the right session at the right
-              time.
-            </h1>
-            <p class="hero-text">
-              Events should feel energizing, not hidden. This layout keeps
-              upcoming sessions, live blocks, and weekly visibility all in one
-              polished space.
-            </p>
-            <div class="hero-pills">
-              <span class="hero-pill hero-pill-accent"
-                >Live sessions prioritized</span
-              >
-              <span class="hero-pill">Quick overview for the whole week</span>
-            </div>
+        <header class="page-head">
+          <div>
+            <h1>Events</h1>
+            <p>Club sessions, workshops and talks. The next one is always on top.</p>
           </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <span class="hero-stat-label">This week</span>
-              <strong id="eventsCount">04</strong>
-              <span class="hero-stat-sub" id="eventsCountLabel"
-                >active learning blocks</span
-              >
-            </div>
-            <div class="hero-stat">
-              <span class="hero-stat-label">Next live</span>
-              <strong id="eventsNextTime">6 PM</strong>
-              <span class="hero-stat-sub" id="eventsNextTitle"
-                >Visual Design workshop</span
-              >
-            </div>
-          </div>
-        </section>
+        </header>
 
-        <div class="events-header">
-          <div class="search-wrap glass-panel">
-            <span class="search-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="11" cy="11" r="5.75" stroke="currentColor" stroke-width="1.9" />
-                <path d="M16 16L20 20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-              </svg>
-            </span>
-            <input
-              type="text"
-              placeholder="Search sessions, mentors, or tracks"
-              class="search-input"
-            />
+        <div class="toolbar">
+          <div class="tabs" id="eventTabs">
+            <button type="button" class="active" data-view="upcoming" aria-pressed="true">Coming up</button>
+            <button type="button" data-view="past" aria-pressed="false">Past</button>
           </div>
-
-          <div class="toggle-wrap glass-panel">
-            <button class="toggle-btn active">Upcoming</button>
-            <button class="toggle-btn">Past</button>
-          </div>
-
-          <button class="filter-btn glass-panel">
-            <span class="filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M5 7H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                <path d="M8 12H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-                <path d="M10.5 17H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-              </svg>
-            </span>
-            <span>Filter</span>
-          </button>
+          <label class="search-field"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><input type="search" id="eventSearch" placeholder="Search events…" aria-label="Search events" autocomplete="off" /></label>
         </div>
 
-        <section class="events-main-grid">
-          <article class="calendar-stage glass-panel">
-            <div class="calendar-stage-head">
-              <div>
-                <p class="section-kicker">Weekly calendar</p>
-                <h2>Full event visibility</h2>
-              </div>
-              <span class="stage-note"
-                >Best viewed for daily planning and live-session timing.</span
-              >
-            </div>
-            <div class="calendar-container">
-              <iframe
-                src="https://calendar.google.com/calendar/embed?height=450&wkst=1&ctz=Asia%2FKolkata&showPrint=0&src=ZGF2aGFja2xhYkBnbWFpbC5jb20&src=ZW4uaW5kaWFuI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&color=%23039be5&color=%230b8043"
-                style="border: none"
-                width="100%"
-                height="100%"
-                frameborder="0"
-                scrolling="no"
-              ></iframe>
-            </div>
-          </article>
+        <ol class="agenda" id="agenda"></ol>
 
-          <aside class="agenda-sidebar">
-            <article class="agenda-card glass-panel" id="liveAgendaCard">
-              <p class="section-kicker">Right now</p>
-              <h3>No live session</h3>
-              <p>
-                When a session is live, details will appear here.
-              </p>
-            </article>
-
-            <article class="agenda-card glass-panel">
-              <p class="section-kicker">Next up</p>
-              <div class="mini-agenda-list" id="nextAgendaList">
-                <!-- Populated by events.js from database -->
-              </div>
-            </article>
-          </aside>
-        </section>
-
-        <section class="details-section">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker" id="eventsSectionKicker">Upcoming lineup</p>
-              <h2 class="section-title" id="eventsSectionTitle">
-                Sessions worth keeping open in your calendar
-              </h2>
-            </div>
-          </div>
-
-          <div class="sessions-grid" id="eventsSessionsGrid">
-            <!-- Session cards rendered by events.js from database -->
+        <section class="calendar" aria-labelledby="calendarTitle">
+          <h2 id="calendarTitle">Club calendar</h2>
+          <div class="calendar-container">
+            <iframe title="DHIVE Google Calendar" loading="lazy" src="https://calendar.google.com/calendar/embed?height=450&wkst=1&ctz=Asia%2FKolkata&showPrint=0&src=ZGF2aGFja2xhYkBnbWFpbC5jb20&src=ZW4uaW5kaWFuI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&color=%23039be5&color=%230b8043"></iframe>
           </div>
         </section>
       </main>

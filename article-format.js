@@ -1,19 +1,4 @@
-function escapeHtmlLocal(value) {
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function slugifyHeading(value = "") {
-    return String(value || "")
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "") || `section-${Date.now()}`;
-}
+import { escapeHtml } from "./portal-data.js";
 
 function restoreInlineTokens(text, tokens) {
     return tokens.reduce((result, token, index) => {
@@ -51,11 +36,11 @@ function ensureBlockSpacing(value = "", start = 0, end = 0) {
 }
 
 function formatInlineMarkdown(value = "") {
-    let text = escapeHtmlLocal(value);
+    let text = escapeHtml(value); // everything below works on safe text, so nothing is escaped twice
     const tokens = [];
 
     text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (match, label, url) => {
-        const token = `<a href="${escapeHtmlLocal(url)}" target="_blank" rel="noopener noreferrer">${escapeHtmlLocal(label)}</a>`;
+        const token = `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
         const placeholder = `__ARTICLE_TOKEN_${tokens.length}__`;
         tokens.push(token);
         return placeholder;
@@ -71,6 +56,10 @@ function formatInlineMarkdown(value = "") {
     text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
     return restoreInlineTokens(text, tokens);
+}
+
+export function getReadTime(body) {
+    return `${Math.max(1, Math.ceil(body.split(/\s+/).length / 180))} min read`;
 }
 
 export function renderArticleBodyHtml(markdown = "") {
@@ -104,15 +93,14 @@ export function renderArticleBodyHtml(markdown = "") {
                 index += 1;
             }
 
-            blocks.push(`<pre><code>${escapeHtmlLocal(codeLines.join("\n"))}</code></pre>`);
+            blocks.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
             continue;
         }
 
         const headingMatch = rawLine.match(/^(#{1,3})\s+(.+)$/);
         if (headingMatch) {
-            const level = Math.min(3, headingMatch[1].length);
-            const headingText = headingMatch[2].trim();
-            blocks.push(`<h${level} id="${slugifyHeading(headingText)}">${formatInlineMarkdown(headingText)}</h${level}>`);
+            const level = headingMatch[1].length === 3 ? 3 : 2; // the page title is the only h1
+            blocks.push(`<h${level}>${formatInlineMarkdown(headingMatch[2].trim())}</h${level}>`);
             index += 1;
             continue;
         }
@@ -171,18 +159,6 @@ export function renderArticleBodyHtml(markdown = "") {
     }
 
     return blocks.join("");
-}
-
-export function extractArticleOutline(markdown = "") {
-    const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
-    return lines
-        .map((line) => line.match(/^(#{1,3})\s+(.+)$/))
-        .filter(Boolean)
-        .map((match) => ({
-            id: slugifyHeading(match[2].trim()),
-            title: match[2].trim(),
-            level: Math.min(3, match[1].length)
-        }));
 }
 
 export function applyMarkdownFormat(textarea, format = "bold") {
@@ -251,4 +227,22 @@ export function applyMarkdownFormat(textarea, format = "bold") {
     textarea.focus();
     textarea.setSelectionRange(nextSelectionStart, nextSelectionEnd);
     textarea.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+export function normalizeArticles(items = [], roleFallback = "student") {
+    return items.map((article) => ({
+        id: article.id || "",
+        role: article.role === "authority" ? "authority" : roleFallback,
+        title: article.title || "Untitled article",
+        summary: article.summary || "",
+        supportNote: article.supportNote || "",
+        body: article.body || article.summary || "No full article has been written yet.",
+        author: article.author || "Student",
+        authorId: article.authorId || "",
+        meta: article.meta || (roleFallback === "authority" ? "DHIVE mentors" : "Student"),
+        topic: article.topic || "Build Log",
+        readTime: article.readTime || "",
+        avatar: article.avatar || (roleFallback === "authority" ? "images/logo.png" : "images/avatar.png"),
+        createdAt: article.createdAt || ""
+    })).sort((left, right) => new Date(right.createdAt || 0).getTime() - new Date(left.createdAt || 0).getTime());
 }

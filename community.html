@@ -14,281 +14,42 @@
     <script src="page-transitions.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
     <link rel="stylesheet" href="theme.css" />
+    <script src="menu.js"></script>
   </head>
 
   <body>
     <div class="dashboard-wrapper">
-      <button
-        class="community-menu-toggle"
-        id="communityMenuToggle"
-        type="button"
-        aria-label="Open navigation"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div
-        class="community-sidebar-backdrop"
-        id="communitySidebarBackdrop"
-        hidden
-      ></div>
-
-      <aside class="sidebar" id="communitySidebar">
-        <div class="sidebar-top">
-          <div class="sidebar-logo">
-            <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-            <span class="logo-text">DHIVE</span>
+      <header class="site-bar">
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Wide menu" aria-expanded="false"><svg aria-hidden="true"><use href="images/icons.svg#menu" /></svg></button>
+        <a href="dashboard.html" class="site-logo" aria-label="DHIVE home"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+        <a class="btn site-search" href="dashboard.html#search"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><span>Search</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="dashboard.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#home" /></svg><span>Home</span></a>
+          <a href="resources.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#book" /></svg><span>Resources</span></a>
+          <a href="events.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#calendar" /></svg><span>Events</span></a>
+          <a href="community.html" class="nav-item active" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#users" /></svg><span>Community</span></a>
+          <a href="projects.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#box" /></svg><span>Projects</span></a>
+          <a href="article.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#file" /></svg><span>Articles</span></a>
+        </nav>
+        <div class="site-tools">
+          <a class="btn site-doubt" href="community.html#askforge"><svg aria-hidden="true"><use href="images/icons.svg#help" /></svg><span>Ask a doubt</span></a>
+          <button type="button" class="account" popovertarget="accountMenu"><span class="sr-only">Your account</span><img src="images/avatar.png" alt="" width="36" height="36" /><span class="account-text"><span class="account-name"></span><span class="account-depth" hidden></span></span></button>
+          <div class="account-menu" id="accountMenu" popover>
+            <a href="dashboard.html#profile"><svg aria-hidden="true"><use href="images/icons.svg#user" /></svg>Your profile</a>
+            <button type="button" id="logoutBtn"><svg aria-hidden="true"><use href="images/icons.svg#logout" /></svg>Log out</button>
           </div>
-          <p class="sidebar-label">Dashboard</p>
-          <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item">
-              <img src="images/overview.png" alt="" class="nav-icon" />
-              <span>Overview</span>
-            </a>
-            <a href="resources.html" class="nav-item">
-              <img src="images/resources-nav.png" alt="" class="nav-icon" />
-              <span>Resources</span>
-            </a>
-            <a href="events.html" class="nav-item">
-              <img src="images/events-nav.png" alt="" class="nav-icon" />
-              <span>Events</span>
-            </a>
-            <a href="community.html" class="nav-item active">
-              <img src="images/community-nav.png" alt="" class="nav-icon" />
-              <span>Community</span>
-            </a>
-            <a href="projects.html" class="nav-item">
-              <img src="images/projects-nav.png" alt="" class="nav-icon" />
-              <span>Projects</span>
-            </a>
-            <a href="article.html" class="nav-item">
-              <img src="images/article-nav.png" alt="" class="nav-icon" />
-              <span>Articles</span>
-            </a>
-          </nav>
         </div>
-        <div class="sidebar-bottom">
-          <a href="community.html#askforge" class="sidebar-doubt">
-            <span class="sidebar-doubt-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M7 8.75C7 7.7835 7.7835 7 8.75 7H15.25C16.2165 7 17 7.7835 17 8.75V12.25C17 13.2165 16.2165 14 15.25 14H12.2L9.5 16.3V14H8.75C7.7835 14 7 13.2165 7 12.25V8.75Z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <span>Having a doubt?</span>
-          </a>
-          <button class="logout-btn" id="logoutBtn">
-            <span class="logout-btn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M5 12H16.5"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M12.5 8L16.5 12L12.5 16"
-                  stroke="currentColor"
-                  stroke-width="1.9"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </span>
-            <span>Log Out</span>
-          </button>
-        </div>
-      </aside>
+      </header>
 
       <main class="main-content">
-        <div class="community-mobile-bar">
-          <div class="community-mobile-brand">
-            <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-            <div class="community-mobile-brand-copy">
-              <span class="community-mobile-kicker">DHIVE</span>
-              <span class="community-mobile-title">Community</span>
-            </div>
+        <header class="page-head">
+          <div>
+            <h1>Community</h1>
+            <p>Show what you are building. Ask when something breaks.</p>
           </div>
-        </div>
+        </header>
 
-        <div class="community-layout">
-          <div class="feed-column">
-            <div class="feed-header">
-              <div class="toggle-tabs">
-                <button class="t-tab active" data-tab="general">General</button>
-                <button class="t-tab" data-tab="askforge">AskForge</button>
-              </div>
-            </div>
-
-            <div class="create-post-box single-row">
-              <div class="post-left">
-                <img
-                  src="images/avi.png"
-                  alt="User"
-                  class="post-avatar"
-                  id="composerAvatar"
-                />
-                <input
-                  type="text"
-                  class="post-input"
-                  placeholder="How was your Day ?"
-                />
-              </div>
-              <div class="post-right">
-                <input
-                  type="file"
-                  id="imageUpload"
-                  style="display: none"
-                  accept="image/*,video/*"
-                />
-                <button class="btn-icon" id="btnUploadGif">
-                  <span class="icon-gif" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 15.5V5.5"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                      ></path>
-                      <path
-                        d="M8.5 9L12 5.5L15.5 9"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      ></path>
-                      <path
-                        d="M5.5 15.5V17.25C5.5 18.2165 6.2835 19 7.25 19H16.75C17.7165 19 18.5 18.2165 18.5 17.25V15.5"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                      ></path>
-                    </svg>
-                  </span>
-                  <span>Upload</span>
-                </button>
-                <button class="btn-post">
-                  Post <span class="post-arrow">></span>
-                </button>
-              </div>
-            </div>
-
-            <div id="view-general" class="feed-view active">
-              <div class="post-feed"></div>
-            </div>
-
-            <div id="view-askforge" class="feed-view">
-              <div class="askforge-header" id="askforge">
-                <div class="search-summary">
-                  <h2 class="question-count" id="askforgeQuestionCount">Questions</h2>
-                  <div class="filter-pills">
-                    <button
-                      class="filter-pill active"
-                      data-question-filter="newest"
-                    >
-                      Newest
-                    </button>
-                    <button
-                      class="filter-pill"
-                      data-question-filter="unanswered"
-                    >
-                      Unanswered
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="question-composer">
-                <div class="question-composer-head">
-                  <div>
-                    <p class="section-kicker">Ask Your Doubt</p>
-                    <p class="question-composer-note">
-                      Describe the error clearly so the community can understand
-                      it and answer faster.
-                    </p>
-                  </div>
-                  <button class="ask-question-btn" type="button">
-                    Ask Question
-                  </button>
-                </div>
-                <div class="question-form-grid">
-                  <input
-                    type="text"
-                    class="question-title-input"
-                    placeholder="Short title for your question (optional)"
-                  />
-                  <textarea
-                    class="question-description-input"
-                    placeholder="Describe the error, what you already tried, and where the issue happens."
-                  ></textarea>
-                </div>
-                <div class="question-form-actions">
-                  <span class="question-form-message"
-                    >Your doubt will appear below as soon as you post it.</span
-                  >
-                </div>
-              </div>
-
-              <div class="question-list">
-                <!-- Question cards rendered by community-experience.js from database -->
-              </div>
-            </div>
-
-            <div id="view-answer" class="feed-view">
-              <!-- Answer detail view rendered by community-experience.js -->
-            </div>
-          </div>
-
-          <div class="widgets-column">
-            <div class="search-widget-new">
-              <span class="search-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <circle
-                    cx="11"
-                    cy="11"
-                    r="5.75"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                  ></circle>
-                  <path
-                    d="M16 16L20 20"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                  ></path>
-                </svg>
-              </span>
-              <input
-                type="text"
-                placeholder="Search Anything"
-                class="search-input"
-                id="communitySearchInput"
-              />
-            </div>
-
-            <div class="widget-box premium-card">
-              <h3 class="widget-title">Notifications</h3>
-              <div class="notif-list" aria-live="polite"></div>
-            </div>
-
-            <div class="widget-box premium-card">
-              <h3 class="widget-title">#Trending Things</h3>
-              <div class="trending-grid"></div>
-            </div>
-
-            <div class="widget-box premium-card">
-              <h3 class="widget-title">Famous Doubts</h3>
-              <div class="famous-doubts-list"></div>
-            </div>
-          </div>
-        </div>
+        <div id="communityRoot"></div>
       </main>
     </div>
 

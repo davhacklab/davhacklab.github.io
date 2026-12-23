@@ -2,151 +2,47 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Not Found - DHIVE</title>
-    <meta name="theme-color" content="#12032b" />
+    <!-- shown under any address, so every link has to start at the top of the site -->
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Page not found - DHIVE</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#020a17" />
     <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
-    <style>
-      :root {
-        color-scheme: dark;
-        --bg: #061828;
-        --bg-accent: #103960;
-        --panel: rgba(14, 41, 66, 0.78);
-        --line: rgba(255, 255, 255, 0.12);
-        --text: #f0f8ff;
-        --muted: rgba(240, 248, 255, 0.72);
-        --glow: rgba(98, 179, 255, 0.35);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: Inter, "Segoe UI", sans-serif;
-        color: var(--text);
-        background:
-          radial-gradient(circle at top right, rgba(75, 168, 255, 0.28), transparent 32%),
-          radial-gradient(circle at left center, rgba(0, 132, 255, 0.16), transparent 26%),
-          linear-gradient(160deg, var(--bg) 0%, #0a253e 55%, var(--bg-accent) 100%);
-        display: grid;
-        place-items: center;
-        padding: 24px;
-      }
-
-      .shell {
-        width: min(680px, 100%);
-        padding: 32px;
-        border-radius: 4px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        box-shadow: 0 30px 90px rgba(4, 13, 21, 0.45);
-        backdrop-filter: blur(16px);
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 26px;
-      }
-
-      .brand img {
-        width: 52px;
-        height: 52px;
-        border-radius: 4px;
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 24px var(--glow);
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px;
-        border-radius: 4px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        color: var(--muted);
-        font-size: 0.82rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 18px 0 12px;
-        font-size: clamp(2rem, 5vw, 3.4rem);
-        line-height: 1.04;
-      }
-
-      p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 1.02rem;
-        line-height: 1.7;
-        max-width: 54ch;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-        margin-top: 30px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 168px;
-        padding: 14px 20px;
-        border-radius: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: var(--text);
-        text-decoration: none;
-        font-weight: 700;
-        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-      }
-
-      .button:hover {
-        transform: translateY(-1px);
-        border-color: rgba(98, 179, 255, 0.55);
-      }
-
-      .button-primary {
-        background: linear-gradient(135deg, #4ba8ff 0%, #5bb0ff 100%);
-        color: #081c2f;
-        border: none;
-      }
-
-      .button-secondary {
-        background: rgba(255, 255, 255, 0.05);
-      }
-    </style>
-      <link rel="stylesheet" href="page-transitions.css">
-    <script src="page-transitions.js" defer></script>
-    <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,400..600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
     <link rel="stylesheet" href="theme.css" />
   </head>
+
   <body>
-    <main class="shell">
-      <div class="brand">
-        <img src="images/dhive/mark.svg" alt="DHIVE logo" />
-        <div>
-          <strong>DHIVE</strong>
+    <header class="site-bar">
+      <a href="index.html" class="site-logo" aria-label="DHIVE website"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+    </header>
+
+    <main class="home">
+      <div class="sea" id="sea" aria-hidden="true">
+        <canvas></canvas>
+        <img class="sea-mark" id="seaMark" src="images/dhive/mark.svg" alt="" width="92" height="30" />
+      </div>
+      <section class="now">
+        <h1><span>This page</span> <em>drifted away</em></h1>
+        <p>The link may be old, or the page has moved.</p>
+        <div class="now-actions">
+          <a class="btn btn-primary btn-large" href="dashboard.html">Open your home page</a>
+          <a class="btn btn-large" href="index.html">Club website</a>
         </div>
-      </div>
-      <span class="eyebrow">Page not found</span>
-      <h1>This page drifted out to sea.</h1>
-      <p>
-        The link may be old, or the page may have moved. Head back to the surface and start again from the home page.
-      </p>
-      <div class="actions">
-        <a class="button button-primary" href="index.html">Back to home</a>
-        <a class="button button-secondary" href="auth.html">Open sign in</a>
-      </div>
+      </section>
+      <div class="week"><div id="waterline"></div></div>
     </main>
+
+    <script type="module">
+      import { createTide } from "./tide.js";
+      createTide(document.getElementById("sea"), document.getElementById("waterline"), document.getElementById("seaMark")).show([0.3, 0.2, 0.34, 0.5, 0.76, 0.5, 0.3], 4);
+    </script>
   </body>
 </html>

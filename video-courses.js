@@ -1,173 +1,77 @@
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import {
     CONTENT_PATHS,
     DEFAULT_VIDEO_COURSES,
     auth,
     escapeHtml,
-    watchContent
+    safeUrl,
+    watchContent,
+    watchStudentProfile
 } from "./portal-data.js";
-import { guardStudentPortal } from "./account-access.js";
+import { getCourseItems, getCoursePicture, getNextItem, isCourseContentCompleted, normalizeCourses } from "./course-content.js";
+import { guardStudentPortal, setHtml } from "./account-access.js";
 
-const coursesGridEl = document.getElementById("coursesGrid");
-const pageSubtitleEl = document.getElementById("videoCoursesSubtitle");
-const loadMoreWrapEl = document.getElementById("videoCoursesLoadMoreWrap");
-const loadMoreBtnEl = document.getElementById("videoCoursesLoadMoreBtn");
+let courses = null;
+let profile = null;
 
-let activeCourses = [...DEFAULT_VIDEO_COURSES];
-let visibleCourseCount = 8;
-let courseWatcherAttached = false;
-
-function normalizeCourseSections(course = {}) {
-    if (!Array.isArray(course.sections)) return [];
-    return course.sections
-        .filter(Boolean)
-        .map((section, index) => ({
-            id: section.id || `section-${index + 1}`,
-            title: section.title || `Section ${index + 1}`,
-            meta: section.meta || "New section",
-            lessons: Array.isArray(section.lessons) ? section.lessons.map((lesson, lessonIndex) => ({
-                id: lesson.id || `lesson-${index + 1}-${lessonIndex + 1}`,
-                title: lesson.title || `Lesson ${lessonIndex + 1}`,
-                duration: lesson.duration || "19 min",
-                completed: Boolean(lesson.completed)
-            })) : []
-        }));
+// The player opens the first lesson that is not done yet. A teacher can also link to a course somewhere else.
+function getCourseLink(course) {
+    const url = safeUrl(course.courseUrl, "course-player.html");
+    return escapeHtml(/course-player\.html/i.test(url) ? `course-player.html?courseId=${encodeURIComponent(course.id)}` : url);
 }
 
-function normalizeCourses(value) {
-    if (!Array.isArray(value)) {
-        return [...DEFAULT_VIDEO_COURSES];
-    }
-
-    return value
-        .filter(Boolean)
-        .map((course, index) => ({
-            id: course.id || `video-course-${index + 1}`,
-            title: course.title || "Untitled course",
-            playlistLabel: course.playlistLabel || "DHIVE Playlist",
-            lessonCount: course.lessonCount || "New course",
-            accessLabel: course.accessLabel || "FREE",
-            description: course.description || "A teacher-curated video course will appear here.",
-            imageUrl: course.imageUrl || "images/session.png",
-            mentorAvatars: Array.isArray(course.mentorAvatars) && course.mentorAvatars.length
-                ? course.mentorAvatars
-                : ["images/avi.png", "images/tejas.png"],
-            ctaLabel: course.ctaLabel || "Enroll for free",
-            courseUrl: course.courseUrl || "course-player.html",
-            playerEmbedUrl: course.playerEmbedUrl || "https://www.youtube.com/embed/ER9SspLe4Hg?si=psSOzWKeyWVhl3t9",
-            authorsLine: course.authorsLine || "By DHIVE Mentors",
-            overviewParagraphs: Array.isArray(course.overviewParagraphs) ? course.overviewParagraphs : [],
-            sections: normalizeCourseSections(course)
-        }));
+function addProgress(course) {
+    const items = getCourseItems(course).map(({ item }) => item);
+    const done = items.filter((item) => isCourseContentCompleted(profile, course.id, item.id)).length;
+    const next = getNextItem(course, profile);
+    const facts = [course.playlistLabel, course.lessonCount];
+    return { course, done, next, part: done / items.length || 0, facts: (done ? [course.playlistLabel, next ? `${done} of ${items.length} done` : "Finished"] : facts).filter(Boolean).join(" · ") };
 }
 
-function renderCourseCard(course) {
-    const mentorMarkup = (course.mentorAvatars || [])
-        .slice(0, 2)
-        .map((avatarPath, index) => `
-            <img src="${escapeHtml(avatarPath || "images/avatar.png")}" alt="Mentor ${index + 1}" />
-        `)
-        .join("");
-
+function renderPicture({ course, part }) {
     return `
-        <article class="course-card glass" data-course-id="${escapeHtml(course.id)}">
-            <div class="card-thumb">
-                <div class="thumb-img-wrap">
-                    <img src="${escapeHtml(course.imageUrl || "images/session.png")}" alt="${escapeHtml(course.title)}" />
-                </div>
-                <span class="free-badge">${escapeHtml(course.accessLabel || "FREE")}</span>
-                <div class="card-profiles">${mentorMarkup}</div>
-            </div>
-            <div class="card-info">
-                <div class="course-label-row">
-                    <span class="course-tag">${escapeHtml(course.playlistLabel || "DHIVE Playlist")}</span>
-                    <span class="course-tag course-tag-muted">${escapeHtml(course.lessonCount || "New course")}</span>
-                </div>
-                <h3>${escapeHtml(course.title || "Untitled course")}</h3>
-                <p>${escapeHtml(course.description || "A teacher-curated video course will appear here.")}</p>
-                <button class="enroll-btn" type="button" data-course-id="${escapeHtml(course.id)}" data-course-url="${escapeHtml(course.courseUrl || "course-player.html")}">${escapeHtml(course.ctaLabel || "Enroll for free")}</button>
-            </div>
-        </article>
-    `;
+        <img src="${escapeHtml(getCoursePicture(course))}" alt="" width="480" height="270" loading="lazy" />
+        ${part ? `<span style="--done: ${Math.round(part * 100)}%"></span>` : ""}`;
 }
 
-function renderVideoCourses() {
-    if (!coursesGridEl) return;
+function render() {
+    if (!courses || !profile) return;
+    const all = courses.map(addProgress);
+    // Someone in the middle of a course goes on with it. Everybody else starts with the first one.
+    const [first] = all.filter(({ next }) => next).sort((left, right) => right.part - left.part);
+    const others = all.filter((entry) => entry !== first);
 
-    if (!activeCourses.length) {
-        coursesGridEl.innerHTML = `
-            <article class="course-card glass course-card-empty">
-                <div class="card-info">
-                    <div class="course-label-row">
-                        <span class="course-tag">Playlist pending</span>
-                    </div>
-                    <h3>No video courses published yet</h3>
-                    <p>Your teacher has not added any video courses right now. Check back soon for the first playlist.</p>
-                </div>
-            </article>
-        `;
-        if (pageSubtitleEl) {
-            pageSubtitleEl.textContent = "The video course playlist is empty right now.";
-        }
-        if (loadMoreWrapEl) {
-            loadMoreWrapEl.hidden = true;
-        }
-        return;
-    }
-
-    const visibleCourses = activeCourses.slice(0, visibleCourseCount);
-    coursesGridEl.innerHTML = visibleCourses.map(renderCourseCard).join("");
-
-    if (pageSubtitleEl) {
-        pageSubtitleEl.textContent = `${activeCourses.length} teacher-curated video course${activeCourses.length === 1 ? "" : "s"} ready to explore.`;
-    }
-
-    if (loadMoreWrapEl) {
-        loadMoreWrapEl.hidden = activeCourses.length <= visibleCourseCount;
-    }
+    setHtml(document.getElementById("courseList"), !all.length ? `
+        <p class="empty"><strong>No courses yet</strong>They show up here as soon as a mentor adds one.</p>` : `
+        ${first ? `
+        <section class="first-course">
+            <a class="course-picture" href="${getCourseLink(first.course)}" tabindex="-1" aria-hidden="true">${renderPicture(first)}</a>
+            <div>
+                <h2>${escapeHtml(first.course.title)}</h2>
+                <p>${escapeHtml(first.course.description)}</p>
+                <p class="note">${escapeHtml(first.done ? `${first.facts}. Next: ${first.next.title}` : first.facts)}</p>
+                <a class="btn btn-primary btn-large" id="firstCourse" href="${getCourseLink(first.course)}">${escapeHtml(first.done ? "Continue course" : first.course.ctaLabel)}</a>
+            </div>
+        </section>` : ""}
+        ${others.length ? `
+        <h2 class="courses-title">${first ? "More courses" : "You finished every course"}</h2>
+        <ul class="courses">${others.map((entry) => `
+            <li><a id="course-${escapeHtml(entry.course.id)}" href="${getCourseLink(entry.course)}">
+                <span class="course-picture">${renderPicture(entry)}</span>
+                <h3>${escapeHtml(entry.course.title)}</h3>
+                <p class="note">${escapeHtml(entry.facts)}</p>
+            </a></li>`).join("")}
+        </ul>` : ""}`);
 }
 
 onAuthStateChanged(auth, async (user) => {
-    if (!(await guardStudentPortal(user))) {
-        return;
-    }
-
-    if (!courseWatcherAttached) {
-        courseWatcherAttached = true;
-        watchContent(CONTENT_PATHS.videoCourses, DEFAULT_VIDEO_COURSES, (courses) => {
-            activeCourses = normalizeCourses(courses);
-            visibleCourseCount = Math.max(8, Math.min(visibleCourseCount, Math.max(activeCourses.length, 8)));
-            renderVideoCourses();
-        });
-    }
-});
-
-document.getElementById("logoutBtn")?.addEventListener("click", () => {
-    signOut(auth).then(() => {
-        window.location.href = "auth.html";
-    }).catch((error) => {
-        console.error("Logout Error:", error);
+    if (!(await guardStudentPortal(user)) || courses) return;
+    watchStudentProfile(user.uid, (saved) => {
+        profile = saved;
+        render();
     });
-});
-
-coursesGridEl?.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-course-url]");
-    if (!button) return;
-
-    const nextUrl = button.dataset.courseUrl || "";
-    const courseId = button.dataset.courseId || "";
-    if (nextUrl && nextUrl !== "#") {
-        if (/course-player\.html/i.test(nextUrl) && courseId) {
-            const separator = nextUrl.includes("?") ? "&" : "?";
-            window.location.href = `${nextUrl}${separator}courseId=${encodeURIComponent(courseId)}`;
-            return;
-        }
-
-        window.location.href = nextUrl;
-    }
-});
-
-loadMoreBtnEl?.addEventListener("click", () => {
-    visibleCourseCount += 4;
-    renderVideoCourses();
+    watchContent(CONTENT_PATHS.videoCourses, DEFAULT_VIDEO_COURSES, (saved) => {
+        courses = normalizeCourses(saved, DEFAULT_VIDEO_COURSES);
+        render();
+    });
 });

@@ -23,6 +23,15 @@
         ".claude/scuba"
       ],
       "port": 5174
+    },
+    {
+      "name": "mock",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".claude/mock/server.mjs",
+        "5175"
+      ],
+      "port": 5175
     }
   ]
 }

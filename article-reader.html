@@ -12,127 +12,51 @@
     <script src="page-transitions.js" defer></script>
     <link rel="icon" type="image/svg+xml" href="images/dhive/favicon.svg" />
     <link rel="stylesheet" href="theme.css" />
+    <script src="menu.js"></script>
   </head>
 
 <body>
     <div class="dashboard-wrapper">
-        <aside class="sidebar">
-            <div class="sidebar-top">
-                <div class="sidebar-logo">
-                    <img src="images/dhive/mark.svg" alt="DHIVE logo" class="logo-img" />
-                    <span class="logo-text">DHIVE</span>
-                </div>
-                <p class="sidebar-label">Dashboard</p>
-                <nav class="sidebar-nav">
-                    <a href="dashboard.html" class="nav-item">
-                        <img src="images/overview.png" alt="" class="nav-icon" />
-                        <span>Overview</span>
-                    </a>
-                    <a href="resources.html" class="nav-item">
-                        <img src="images/resources-nav.png" alt="" class="nav-icon" />
-                        <span>Resources</span>
-                    </a>
-                    <a href="events.html" class="nav-item">
-                        <img src="images/events-nav.png" alt="" class="nav-icon" />
-                        <span>Events</span>
-                    </a>
-                    <a href="community.html" class="nav-item">
-                        <img src="images/community-nav.png" alt="" class="nav-icon" />
-                        <span>Community</span>
-                    </a>
-                    <a href="projects.html" class="nav-item">
-                        <img src="images/projects-nav.png" alt="" class="nav-icon" />
-                        <span>Projects</span>
-                    </a>
-                    <a href="article.html" class="nav-item active">
-                        <img src="images/article-nav.png" alt="" class="nav-icon" />
-                        <span>Articles</span>
-                    </a>
-                </nav>
-            </div>
-            <div class="sidebar-bottom">
-                <a href="community.html#askforge" class="sidebar-doubt">
-                    <span class="sidebar-doubt-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M7 8.75C7 7.7835 7.7835 7 8.75 7H15.25C16.2165 7 17 7.7835 17 8.75V12.25C17 13.2165 16.2165 14 15.25 14H12.2L9.5 16.3V14H8.75C7.7835 14 7 13.2165 7 12.25V8.75Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                    <span>Having a doubt?</span>
-                </a>
-                <button class="logout-btn" id="logoutBtn">
-                    <span class="logout-btn-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none">
-                            <path d="M5 12H16.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
-                            <path d="M12.5 8L16.5 12L12.5 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                    </span>
-                    <span>Log Out</span>
-                </button>
-            </div>
-        </aside>
+        <header class="site-bar">
+        <button type="button" class="btn btn-ghost btn-icon menu-toggle" id="menuToggle" aria-label="Wide menu" aria-expanded="false"><svg aria-hidden="true"><use href="images/icons.svg#menu" /></svg></button>
+        <a href="dashboard.html" class="site-logo" aria-label="DHIVE home"><img src="images/dhive/mark.svg" alt="" width="46" height="15" /><span translate="no">DHIVE</span></a>
+        <a class="btn site-search" href="dashboard.html#search"><svg aria-hidden="true"><use href="images/icons.svg#search" /></svg><span>Search</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="dashboard.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#home" /></svg><span>Home</span></a>
+          <a href="resources.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#book" /></svg><span>Resources</span></a>
+          <a href="events.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#calendar" /></svg><span>Events</span></a>
+          <a href="community.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#users" /></svg><span>Community</span></a>
+          <a href="projects.html" class="nav-item"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#box" /></svg><span>Projects</span></a>
+          <a href="article.html" class="nav-item active" aria-current="page"><svg class="nav-icon" aria-hidden="true"><use href="images/icons.svg#file" /></svg><span>Articles</span></a>
+        </nav>
+        <div class="site-tools">
+          <a class="btn site-doubt" href="community.html#askforge"><svg aria-hidden="true"><use href="images/icons.svg#help" /></svg><span>Ask a doubt</span></a>
+          <button type="button" class="account" popovertarget="accountMenu"><span class="sr-only">Your account</span><img src="images/avatar.png" alt="" width="36" height="36" /><span class="account-text"><span class="account-name"></span><span class="account-depth" hidden></span></span></button>
+          <div class="account-menu" id="accountMenu" popover>
+            <a href="dashboard.html#profile"><svg aria-hidden="true"><use href="images/icons.svg#user" /></svg>Your profile</a>
+            <button type="button" id="logoutBtn"><svg aria-hidden="true"><use href="images/icons.svg#logout" /></svg>Log out</button>
+          </div>
+        </div>
+      </header>
 
-        <main class="main-content">
-            <div class="page-header">
-                <h1 class="page-title">Articles <span class="divider">|</span> <span class="accent">Reader</span></h1>
-            </div>
+      <main class="main-content">
+        <header class="page-head article-head">
+          <div>
+            <a class="btn btn-ghost back" href="article.html"><svg aria-hidden="true"><use href="images/icons.svg#left" /></svg>All articles</a>
+            <h1 id="articleTitle">Loading…</h1>
+            <p id="articleSummary"></p>
+            <div class="makers" id="articleByline"></div>
+          </div>
+        </header>
 
-            <div class="reader-layout">
-                <div class="reader-left">
-                    <section class="reader-hero glass-panel" id="readerHero"></section>
-
-                    <div class="reader-meta-strip glass-panel" id="readerMetaStrip"></div>
-
-                    <div class="tabs-container glass-panel">
-                        <button class="tab active" type="button" data-panel="article">Article</button>
-                        <button class="tab" type="button" data-panel="takeaway">Takeaway</button>
-                        <button class="tab" type="button" data-panel="about">About the writer</button>
-                    </div>
-
-                    <section class="reader-panel glass-panel active" data-panel="article">
-                        <div class="reader-panel-head">
-                            <p class="panel-kicker">Full article</p>
-                            <h2 id="readerArticleTitle">Loading article...</h2>
-                        </div>
-                        <div class="reader-prose" id="readerArticleBody"></div>
-                    </section>
-
-                    <section class="reader-panel glass-panel" data-panel="takeaway">
-                        <div class="reader-panel-head">
-                            <p class="panel-kicker">Reader takeaway</p>
-                            <h2>What should stay with you</h2>
-                        </div>
-                        <div class="reader-callout" id="readerTakeaway"></div>
-                    </section>
-
-                    <section class="reader-panel glass-panel" data-panel="about">
-                        <div class="reader-panel-head">
-                            <p class="panel-kicker">About the writer</p>
-                            <h2>Context behind this article</h2>
-                        </div>
-                        <div class="reader-about" id="readerAbout"></div>
-                    </section>
-                </div>
-
-                <aside class="reader-right">
-                    <div class="reader-sidebar glass-panel">
-                        <a href="article.html" class="back-link">Back to article feed</a>
-
-                        <div class="reader-sidebar-block">
-                            <span class="sidebar-block-label">Article outline</span>
-                            <div class="outline-list" id="readerOutline"></div>
-                        </div>
-
-                        <div class="reader-sidebar-block">
-                            <span class="sidebar-block-label">More to read</span>
-                            <div class="related-list" id="relatedArticles"></div>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </main>
+        <div class="split">
+          <article class="prose" id="articleText"></article>
+          <aside class="side" id="articleSide"></aside>
+        </div>
+      </main>
     </div>
 
     <script type="module" src="article-reader.js"></script>
-</body>
+  </body>
 
 </html>

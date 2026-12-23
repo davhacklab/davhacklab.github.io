@@ -1,10 +1,15 @@
 /**
- * DAV HackLab — Ultra-Smooth Lag-Free Page Transitions
+ * DHIVE — Ultra-Smooth Lag-Free Page Transitions
  * Uses native Cross-Document View Transitions API with graceful CSS fallbacks.
  */
 
 @view-transition {
     navigation: auto;
+}
+
+/* Without this the white of the browser shines through halfway. */
+::view-transition {
+    background: var(--abyss);
 }
 
 /* Snappy, fluid cross-fade and micro-elevation */
@@ -38,10 +43,35 @@
     }
 }
 
+/* The menu stands still while the page changes beside it, and its marker slides to the new page. */
+::view-transition-old(menu) {
+    display: none;
+}
+
+::view-transition-new(menu) {
+    animation: none;
+    height: 100%;
+    object-fit: none; /* when the menu gets wide or slim, it is uncovered, not stretched */
+    object-position: 0 0;
+    overflow: clip;
+}
+
+::view-transition-group(menu) {
+    background: rgb(5, 15, 28);
+}
+
+::view-transition-group(menu),
+::view-transition-group(menu-marker) {
+    animation-duration: 260ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
 /* Accessibility: respect user preferences for reduced motion */
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root),
-    ::view-transition-new(root) {
+    ::view-transition-new(root),
+    ::view-transition-group(menu),
+    ::view-transition-group(menu-marker) {
         animation: none !important;
     }
 }
