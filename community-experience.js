@@ -464,7 +464,7 @@ export function mountCommunityExperience({ root, user, role = "student", useHash
             await whileBusy(button, action);
         } catch (error) {
             console.error("Unable to save:", error);
-            showToast("That did not save. Check your internet and try again.");
+            showToast(error.notice || "That did not save. Check your internet and try again.");
         }
     }
 

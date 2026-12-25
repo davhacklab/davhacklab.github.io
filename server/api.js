@@ -1,9 +1,11 @@
 // Every request for data comes through here. Who is asking is read from the login token, never from what was sent.
 import { inTransaction } from "./database.js";
-import { HttpError, KINDS, OPEN_FIELDS, TEAM_FIELDS, checkId, checkPicture, pick, protectProfile } from "./fields.js";
+import { HttpError, KINDS, OPEN_FIELDS, TEAM_FIELDS, checkId, checkPicture, isClass, isRealName, pick, protectProfile } from "./fields.js";
+import { hasBadWords } from "./moderation.js";
 
 const CONTENT = new Set(["overviewTasks", "resources", "videoCourses", "events", "authorityArticles", "dashboardAnnouncement"]);
 const LIKED = new Set(["posts", "projects"]);
+const AUTHOR_NAME = { articles: "author", projects: "ownerName" };
 const MAX_BODY = 1024 * 1024;
 const MAX_PROFILE = 200000;
 const WRITES_PER_MINUTE = 60;
@@ -49,6 +51,21 @@ export function createApi({ db, verifyToken, teacherEmails }) {
         if (!me.isTeacher) throw new HttpError(403, "Only teachers can do this.");
     };
 
+    // Whoever writes something others can read has a confirmed email, a name and a class. Returns the name to show.
+    async function getWriter(me, sentName) {
+        if (!me.isVerified) throw new HttpError(403, "Confirm your email first. Nothing was posted yet.", "verify-email");
+        if (me.isTeacher) return sentName;
+        const { displayName, classSection } = (await getProfile(me.uid)).value || {};
+        if (!isRealName(displayName) || !isClass(classSection)) throw new HttpError(403, "Tell us your name and class first. Nothing was posted yet.", "add-identity");
+        return displayName;
+    }
+
+    function checkWords(fields) {
+        if (Object.values(fields).flat().some((value) => typeof value === "string" && hasBadWords(value))) {
+            throw new HttpError(422, "This has a gaali or a rude word in it. Take it out, then post again.", "bad-words");
+        }
+    }
+
     async function getRecord(kind, id, connection = db) {
         const [[row]] = await connection.execute("SELECT owner FROM records WHERE kind = ? AND id = ?", [kind, checkId(id)]);
         if (!row) throw new HttpError(404, "This is no longer here.");
@@ -76,7 +93,11 @@ export function createApi({ db, verifyToken, teacherEmails }) {
     async function addRecord(me, kind, body) {
         const { owner, fields } = KINDS[kind];
         const id = checkId(body.id);
-        const record = { ...pick(fields, body), id, [owner]: me.uid, createdAt: new Date().toISOString() };
+        const nameField = AUTHOR_NAME[kind] || "authorName";
+        const written = pick(fields, body);
+        written[nameField] = await getWriter(me, written[nameField]);
+        checkWords(written);
+        const record = { ...written, id, [owner]: me.uid, createdAt: new Date().toISOString() };
         const role = me.isTeacher ? "teacher" : "student";
         if (owner === "authorId" && kind !== "articles") record.authorRole = role;
         if (kind === "articles") record.role = "student";
@@ -147,6 +168,8 @@ export function createApi({ db, verifyToken, teacherEmails }) {
                 .flatMap((section) => section.lessons || []).filter(({ type }) => type === "assignment").map(({ id }) => id);
             next = protectProfile(next, saved.value || {}, new Set(assignmentIds));
         }
+        // Posts show this name, so it follows the same rules as a post.
+        if (!me.isTeacher && next.displayName !== saved.value?.displayName) checkWords({ name: next.displayName });
         const data = JSON.stringify(next);
         if (data.length > MAX_PROFILE) throw new HttpError(413, "That is too big to save.");
         const nextVersion = await saveVersion("profiles", ["user_id", uid], version, { email, data });
@@ -159,6 +182,8 @@ export function createApi({ db, verifyToken, teacherEmails }) {
     async function askToTeamUp(me, to, body) {
         if (checkId(to) === me.uid) throw new HttpError(400, "You cannot ask yourself.");
         const fields = pick(TEAM_FIELDS, body);
+        fields.fromUserName = await getWriter(me, fields.fromUserName);
+        checkWords(fields);
         const about = fields.projectTitle ? `on ${fields.projectTitle}` : fields.lane ? `in ${fields.lane}` : "on a DHIVE project";
         const data = JSON.stringify({ ...fields, fromUserEmail: me.email, note: `${fields.fromUserName} wants to collaborate with you ${about}.`, createdAt: new Date().toISOString() });
         // A new request, or a second try after a no. Anything else stays as it is.
@@ -183,6 +208,8 @@ export function createApi({ db, verifyToken, teacherEmails }) {
             if (method === "DELETE" && id && !extra) return removeRecord(me, name, id);
             if (method === "PATCH" && name === "posts" && id && !extra) {
                 const { text } = pick({ text: KINDS.posts.fields.text }, await getBody());
+                await getWriter(me);
+                checkWords({ text });
                 await inTransaction(db, async (connection) => {
                     const [[row]] = await connection.execute("SELECT owner, data FROM records WHERE kind = 'posts' AND id = ? FOR UPDATE", [checkId(id)]);
                     if (!row) throw new HttpError(404, "This post is no longer here.");
@@ -242,7 +269,9 @@ export function createApi({ db, verifyToken, teacherEmails }) {
                 if (method === "DELETE") return void await read("DELETE FROM team_open WHERE user_id = ?", [me.uid]);
                 if (method === "PUT") {
                     const { name: ownName, avatar } = pick(OPEN_FIELDS, await getBody());
-                    return void await read("REPLACE INTO team_open (user_id, name, avatar) VALUES (?, ?, ?)", [me.uid, ownName, avatar]);
+                    const shownName = await getWriter(me, ownName);
+                    checkWords({ shownName });
+                    return void await read("REPLACE INTO team_open (user_id, name, avatar) VALUES (?, ?, ?)", [me.uid, shownName, avatar]);
                 }
             }
             if (name === "requests" && id && method === "PUT") return askToTeamUp(me, id, await getBody());
@@ -265,7 +294,7 @@ export function createApi({ db, verifyToken, teacherEmails }) {
         } catch (error) {
             const isTaken = error.code === "ER_DUP_ENTRY";
             status = error.status || (isTaken ? 409 : error instanceof URIError ? 400 : 500);
-            reply = { error: isTaken ? "This is already saved." : error.status ? error.message : "Something went wrong here. Please try again." };
+            reply = { error: isTaken ? "This is already saved." : error.status ? error.message : "Something went wrong here. Please try again.", ...(error.status && error.code && { code: error.code }) };
             if (status === 500) console.error(request.method, request.url.split("?")[0], error);
         }
         // The rest of a refused upload is never read, so this connection cannot be used again.

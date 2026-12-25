@@ -1,8 +1,9 @@
 // What each kind of record may hold. Anything else that is sent gets dropped.
 export class HttpError extends Error {
-    constructor(status, message) {
+    constructor(status, message, code) {
         super(message);
         this.status = status;
+        this.code = code;
     }
 }
 
@@ -39,6 +40,10 @@ export function pick(fields, input) {
     if (!input || typeof input !== "object") throw new HttpError(400, "Nothing was sent.");
     return Object.fromEntries(Object.entries(fields).map(([name, check]) => [name, check(input[name], name)]));
 }
+
+// What a student must have told us before they may write: a name made of letters, and a class such as 9-B or 11 Science.
+export const isRealName = (name) => /^\p{L}[\p{L}\p{M} .'-]{1,59}$/u.test(name || "");
+export const isClass = (name) => /^(1[0-2]|[1-9])[ -]?[A-Za-z]{1,12}$/.test(name || "");
 
 export function checkId(id) {
     if (typeof id !== "string" || !/^[\w-]{1,128}$/.test(id)) throw new HttpError(400, "That id is not valid.");

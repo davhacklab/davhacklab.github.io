@@ -212,7 +212,7 @@ async function answerPerson(button) {
         });
     } catch (error) {
         console.error("Unable to save the team request:", error);
-        showToast("That did not work. Please try again.");
+        showToast(error.notice || "That did not work. Please try again.");
     }
 }
 
@@ -224,7 +224,7 @@ async function toggleOpenToTeam(event) {
         showToast(isOpen ? "Others can find you now" : "You are hidden from the list");
     } catch (error) {
         console.error("Unable to change the team-up switch:", error);
-        showToast("That did not save. Please try again.");
+        showToast(error.notice || "That did not save. Please try again.");
         event.target.checked = !isOpen;
     }
 }

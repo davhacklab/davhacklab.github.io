@@ -240,6 +240,7 @@ export const DEFAULT_STUDENT_PROFILE = {
     role: "student",
     email: "",
     headline: "",
+    classSection: "",
     school: "",
     track: "",
     location: "",

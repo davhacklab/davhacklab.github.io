@@ -12,7 +12,7 @@ import {
 import { safeUrl } from "./portal-data.js";
 
 const HOUR = 3600000;
-export const PROFILE_FIELDS = ["displayName", "email", "headline", "school", "track", "location", "phone", "portfolioUrl", "bio"];
+export const PROFILE_FIELDS = ["displayName", "classSection", "email", "headline", "school", "track", "location", "phone", "portfolioUrl", "bio"];
 
 // ---------- days ----------
 export function getDayKey(date) {

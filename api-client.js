@@ -16,7 +16,12 @@ export async function api(method, path, body) {
     });
     const reply = await response.json().catch(() => ({}));
     if (method !== "GET") checkForChanges(); // also after a refusal: then what is on screen is old
-    if (!response.ok) throw Object.assign(new Error(reply.error || "That did not work."), { code: `dhive/${response.status}`, status: response.status });
+    if (["verify-email", "add-identity"].includes(reply.code)) {
+        // Asks for what is missing right here, then sends the same thing again, so nobody loses what they wrote.
+        const { confirmIdentity } = await import("./identity.js");
+        if (await confirmIdentity(reply.code)) return api(method, path, body);
+    }
+    if (!response.ok) throw Object.assign(new Error(reply.error || "That did not work."), { code: `dhive/${response.status}`, status: response.status, notice: reply.code && reply.error });
     return reply;
 }
 

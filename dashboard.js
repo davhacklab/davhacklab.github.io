@@ -459,7 +459,7 @@ async function saveProfile(event) {
         showToast("Profile saved");
     } catch (error) {
         console.error("Unable to save the profile:", error);
-        $("profileEditMessage").textContent = "That did not save. Check your internet and try again.";
+        $("profileEditMessage").textContent = error.notice || "That did not save. Check your internet and try again.";
     } finally {
         button.disabled = false;
         button.removeAttribute("aria-busy");

@@ -35,9 +35,28 @@ const post = (id, more) => ({ id, authorName: "X", authorAvatar: "images/avatar.
 for (const path of ["records/posts", "content/events", "me", "changes", "profiles", "profiles/a", "team", "team/open", "pictures/p1"]) await status(`logged out: ${path}`, 401, "", "GET", path);
 await status("a made-up token", 401, "zzz", "GET", "me");
 
+// who may write
+const isAsked = (name, code, reply) => check(`${name} (${reply.status})`, reply.status === (code === "bad-words" ? 422 : 403) && reply.body.code === code);
+const introduce = (uid, displayName, classSection = "9-B") => db.query("REPLACE INTO profiles (user_id, email, data, version) VALUES (?, ?, ?, 1)", [uid, PEOPLE[uid].email, JSON.stringify({ displayName, classSection })]);
+isAsked("an unconfirmed email cannot post", "verify-email", await send("fake", "POST", "records/posts", post("p0")));
+isAsked("no name and class, no post", "add-identity", await send("a", "POST", "records/posts", post("p0")));
+await introduce("a", "Aarav", "");
+isAsked("a name without a class", "add-identity", await send("a", "POST", "records/posts", post("p0")));
+await introduce("a", "1234");
+isAsked("a name without letters", "add-identity", await send("a", "POST", "records/posts", post("p0")));
+isAsked("no question either", "add-identity", await send("a", "POST", "records/questions", post("q0", { title: "Why?" })));
+isAsked("no team request either", "add-identity", await send("a", "PUT", "team/requests/b", { fromUserName: "A", toUserName: "B" }));
+isAsked("not on the team list either", "add-identity", await send("a", "PUT", "team/open", { name: "A" }));
+await introduce("a", "Aarav"); await introduce("A", "Big"); await introduce("b", "Bela", "11 Science");
+isAsked("a gaali in a post", "bad-words", await send("a", "POST", "records/posts", post("p0", { text: "tu chutiya hai" })));
+isAsked("a gaali in an article", "bad-words", await send("a", "POST", "records/articles", { id: "s0", author: "A", title: "T", body: "f**k" }));
+isAsked("a gaali in a partner's name", "bad-words", await send("a", "POST", "records/projects", { id: "x0", ownerName: "A", title: "T", collaboratorNames: ["harami"] }));
+isAsked("a gaali as a name", "bad-words", await send("a", "PUT", "profiles/a", { version: 1, value: { displayName: "Harami" } }));
+check("nothing of that was saved", !(await db.query("SELECT id FROM records"))[0].length);
+
 // posts
-const made = await status("student posts", 200, "a", "POST", "records/posts", post("p1", { authorId: "b", authorRole: "teacher", createdAt: "1999", secret: 1 }));
-check("the server names the author, role and time", made.authorId === "a" && made.authorRole === "student" && made.createdAt.startsWith("20") && !("secret" in made));
+const made = await status("student posts", 200, "a", "POST", "records/posts", post("p1", { authorId: "b", authorName: "Ms Kapoor", authorRole: "teacher", createdAt: "1999", secret: 1 }));
+check("the server names the author, role and time", made.authorId === "a" && made.authorName === "Aarav" && made.authorRole === "student" && made.createdAt.startsWith("20") && !("secret" in made));
 await status("same id again", 409, "b", "POST", "records/posts", post("p1"));
 await status("empty post", 400, "a", "POST", "records/posts", post("p9", { text: " " }));
 await status("very long post", 400, "a", "POST", "records/posts", post("p9", { text: "x".repeat(2001) }));
@@ -47,6 +66,7 @@ await status("post with a picture", 200, "a", "POST", "records/posts", post("p2"
 check("the picture comes back", (await send("b", "GET", "pictures/p2")).body.dataUrl === "data:image/jpeg;base64,AAAA");
 await status("someone else edits a post", 403, "b", "PATCH", "records/posts/p1", { text: "no" });
 await status("a teacher edits a student's post", 403, "t", "PATCH", "records/posts/p1", { text: "no" });
+isAsked("a gaali added later", "bad-words", await send("a", "PATCH", "records/posts/p1", { text: "bhosdike" }));
 await status("owner edits", 200, "a", "PATCH", "records/posts/p1", { text: "changed 🌊" });
 await status("someone else deletes", 403, "b", "DELETE", "records/posts/p1");
 await status("ids differ by capital letters", 403, "A", "DELETE", "records/posts/p1");
@@ -88,6 +108,7 @@ check("an emptied list stays empty", Array.isArray(events.value) && !events.valu
 await status("a list that does not exist", 404, "t", "PUT", "content/other", { value: [], version: 0 });
 
 // profiles
+await db.query("DELETE FROM profiles");
 const work = { id: "as1", source: "course-assignment", status: "submitted", reviewStatus: "submitted", submissionUrl: "https://x.example" };
 const profile = (more) => ({ displayName: "A", assignments: [], ...more });
 let saved = await status("student makes a profile", 200, "a", "PUT", "profiles/a", { version: 0, value: profile({ email: "ms.kapoor@example.com", teacherTags: ["Star"], teacherManagedStats: { attendedEvents: 99 }, assignments: [work, { id: "task-1", source: "task", status: "completed" }] }) });
@@ -110,6 +131,8 @@ await send("t", "PUT", "profiles/t", { version: 0, value: profile() });
 check("teachers are not in the student list", (await send("t", "GET", "profiles")).body.map(({ userId }) => userId).join() === "a");
 
 // teaming up
+await introduce("a", "Aarav");
+await introduce("b", "Bela");
 const ask = { fromUserName: "A", toUserName: "B", projectTitle: "Game" };
 await status("ask yourself", 400, "a", "PUT", "team/requests/a", ask);
 await status("ask", 200, "a", "PUT", "team/requests/b", ask);

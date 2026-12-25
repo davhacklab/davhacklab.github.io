@@ -167,7 +167,7 @@ async function loadRequests() {
 // ---------- the students, each at their own depth ----------
 function renderStudents() {
     const query = $("studentSearch").value.trim().toLowerCase();
-    const shown = people.filter(({ name, profile }) => [name, profile.email, profile.school, profile.track, ...profile.teacherTags].join(" ").toLowerCase().includes(query));
+    const shown = people.filter(({ name, profile }) => [name, profile.email, profile.classSection, profile.school, profile.track, ...profile.teacherTags].join(" ").toLowerCase().includes(query));
     const zones = DEPTH_ZONES.map((zone) => ({ zone, own: shown.filter(({ depth }) => depth.zone === zone) })).filter(({ own }) => own.length || !query);
     $("studentsTitle").textContent = state.students?.length ? `Your ${people.length === 1 ? "student" : `${people.length} students`}` : "Your students";
     setHtml($("zones"), zones.map(({ zone, own }) => `
@@ -191,6 +191,7 @@ function getFacts({ profile }) {
     return [
         ["Email", profile.email, `mailto:${profile.email}`],
         ["Phone", profile.phone, `tel:${String(profile.phone).replace(/[^\d+]/g, "")}`],
+        ["Class", profile.classSection],
         ["School", profile.school],
         ["Interest", profile.track],
         ["City", profile.location],
